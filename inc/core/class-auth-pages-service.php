@@ -55,6 +55,50 @@ class Auth_Pages_Service {
     }
 
     /**
+     * 检查当前请求是否已通过启灵安全插件的自定义登录秘钥门禁。
+     *
+     * @return bool
+     */
+    private function is_qilingsecurity_login_gate_active() {
+        if ( ! class_exists( 'QS_Protection' ) || ! method_exists( 'QS_Protection', 'get_settings' ) ) {
+            return false;
+        }
+
+        $qs_settings = \QS_Protection::get_settings();
+        if ( ! is_array( $qs_settings ) || empty( $qs_settings['custom_login_url'] ) ) {
+            return false;
+        }
+
+        $secret_key = sanitize_key( (string) $qs_settings['custom_login_url'] );
+        if ( '' === $secret_key ) {
+            return false;
+        }
+
+        // QS_Protection 在 init:0 已拦截未携带有效秘钥或门禁 Cookie 的请求；此处仅识别带秘钥或已通过门禁的后台应急请求。
+        if ( isset( $_GET[ $secret_key ] ) ) {
+            return true;
+        }
+
+        $gate_cookie = 'qs_login_gate_' . md5( home_url( '/' ) );
+        return ! empty( $_COOKIE[ $gate_cookie ] );
+    }
+
+    /**
+     * 统一阻断默认 wp-login.php 暴露并返回 404。
+     *
+     * @return void
+     */
+    private function abort_default_wp_login_404() {
+        status_header( 404 );
+        nocache_headers();
+        wp_die(
+            '<h1>404 Not Found</h1><p>' . esc_html__( 'The requested URL was not found on this server.', 'qiling' ) . '</p>',
+            'Not Found',
+            array( 'response' => 404 )
+        );
+    }
+
+    /**
      * 重定向默认登录/注册入口到主题页面。
      *
      * @return void
@@ -62,13 +106,33 @@ class Auth_Pages_Service {
     public function redirect_default_auth_pages() {
         global $pagenow;
 
-        if ( 'wp-login.php' !== $pagenow || is_user_logged_in() ) {
+        if ( 'wp-login.php' !== $pagenow ) {
             return;
         }
 
         $action = isset( $_REQUEST['action'] ) ? sanitize_text_field( wp_unslash( (string) $_REQUEST['action'] ) ) : 'login';
 
+        if ( is_user_logged_in() && ( in_array( $action, array( 'logout', 'confirm_admin_email', 'confirmaction' ), true ) || isset( $_REQUEST['interim-login'] ) ) ) {
+            return;
+        }
+
+        $modal_only = function_exists( 'developer_starter_is_auth_modal_only_enabled' )
+            ? developer_starter_is_auth_modal_only_enabled()
+            : ( $this->get_option( 'auth_modal_only_enable', '' ) === '1' );
+        $forgot_enabled = function_exists( 'developer_starter_is_forgot_password_enabled' )
+            ? developer_starter_is_forgot_password_enabled()
+            : ( $this->get_option( 'auth_forgot_password_enable', '1' ) === '1' );
+        $custom_auth_enabled = (bool) $this->get_option( 'custom_auth_enable', '' );
+
+        if ( ! $forgot_enabled && in_array( $action, array( 'lostpassword', 'retrievepassword', 'rp', 'resetpass' ), true ) ) {
+            $this->abort_default_wp_login_404();
+        }
+
         if ( 'register' === $action ) {
+            if ( $modal_only ) {
+                $this->abort_default_wp_login_404();
+            }
+
             $register_page_id = (int) $this->get_option( 'register_page_id', '' );
             if ( $register_page_id > 0 ) {
                 wp_safe_redirect( get_permalink( $register_page_id ) );
@@ -83,12 +147,13 @@ class Auth_Pages_Service {
             );
         }
 
-        if ( ! $this->get_option( 'custom_auth_enable', '' ) ) {
+        if ( ! $custom_auth_enabled && ! $modal_only ) {
             return;
         }
 
         switch ( $action ) {
             case 'lostpassword':
+            case 'retrievepassword':
                 $page_id = absint( $this->get_option( 'forgot_password_page_id', '' ) );
                 if ( $page_id > 0 ) {
                     $page_url = get_permalink( $page_id );
@@ -97,28 +162,49 @@ class Auth_Pages_Service {
                         exit;
                     }
                 }
+                if ( $modal_only ) {
+                    $this->abort_default_wp_login_404();
+                }
                 break;
             case 'rp':
             case 'resetpass':
                 $page_id = absint( $this->get_option( 'forgot_password_page_id', '' ) );
                 if ( $page_id > 0 ) {
                     $page_url = get_permalink( $page_id );
-                    if ( ! is_string( $page_url ) || '' === $page_url ) {
-                        break;
+                    if ( is_string( $page_url ) && '' !== $page_url ) {
+                        $redirect_url = add_query_arg(
+                            array(
+                                'action' => 'reset',
+                                'key'    => isset( $_GET['key'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['key'] ) ) : '',
+                                'login'  => isset( $_GET['login'] ) ? sanitize_user( wp_unslash( (string) $_GET['login'] ) ) : '',
+                            ),
+                            $page_url
+                        );
+                        wp_safe_redirect( $redirect_url );
+                        exit;
                     }
-                    $redirect_url = add_query_arg(
-                        array(
-                            'action' => 'reset',
-                            'key'    => isset( $_GET['key'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['key'] ) ) : '',
-                            'login'  => isset( $_GET['login'] ) ? sanitize_user( wp_unslash( (string) $_GET['login'] ) ) : '',
-                        ),
-                        $page_url
-                    );
-                    wp_safe_redirect( $redirect_url );
-                    exit;
+                }
+                if ( $modal_only ) {
+                    $this->abort_default_wp_login_404();
+                }
+                break;
+            case 'postpass':
+                // 仅允许加密文章密码表单提交，不暴露默认登录界面。
+                if ( $modal_only && 'POST' !== strtoupper( isset( $_SERVER['REQUEST_METHOD'] ) ? (string) $_SERVER['REQUEST_METHOD'] : '' ) ) {
+                    $this->abort_default_wp_login_404();
                 }
                 break;
             default:
+                if ( $modal_only ) {
+                    if ( $this->is_qilingsecurity_login_gate_active() ) {
+                        break;
+                    }
+                    $this->abort_default_wp_login_404();
+                }
+                if ( is_user_logged_in() ) {
+                    wp_safe_redirect( home_url( '/' ) );
+                    exit;
+                }
                 $page_id = $this->get_option( 'login_page_id', '' );
                 if ( $page_id ) {
                     wp_safe_redirect( get_permalink( $page_id ) );
@@ -135,6 +221,12 @@ class Auth_Pages_Service {
      * @return string
      */
     public function filter_register_url( $register_url ) {
+        if ( function_exists( 'developer_starter_is_auth_modal_only_enabled' ) && developer_starter_is_auth_modal_only_enabled() ) {
+            return function_exists( 'developer_starter_get_modal_auth_redirect_url' )
+                ? developer_starter_get_modal_auth_redirect_url( 'register' )
+                : add_query_arg( 'ds_auth', 'register', home_url( '/' ) );
+        }
+
         $page_id = (int) $this->get_option( 'register_page_id', '' );
         if ( $page_id > 0 ) {
             $permalink = get_permalink( $page_id );

@@ -24,6 +24,7 @@ function developer_starter_is_login_modal_enabled() {
     return (bool) (
         developer_starter_get_option( 'header_login_enable', '' )
         || developer_starter_get_option( 'auth_modal_login_enable', '' )
+        || ( function_exists( 'developer_starter_is_auth_modal_only_enabled' ) && developer_starter_is_auth_modal_only_enabled() )
     );
 }
 
@@ -43,6 +44,12 @@ function developer_starter_output_login_modal() {
     $remember_me_enable = developer_starter_get_option( 'login_remember_me_enable', '' ) === '1';
     $register_page_id = developer_starter_get_option( 'register_page_id', '' );
     $forgot_page_id = developer_starter_get_option( 'forgot_password_page_id', '' );
+    $forgot_password_enabled = function_exists( 'developer_starter_is_forgot_password_enabled' )
+        ? developer_starter_is_forgot_password_enabled()
+        : ( developer_starter_get_option( 'auth_forgot_password_enable', '1' ) === '1' );
+    $auth_modal_only = function_exists( 'developer_starter_is_auth_modal_only_enabled' )
+        ? developer_starter_is_auth_modal_only_enabled()
+        : ( developer_starter_get_option( 'auth_modal_only_enable', '' ) === '1' );
     $can_register = get_option( 'users_can_register' );
     $modal_auth_nonce = wp_create_nonce( 'developer_starter_auth' );
     $modal_sms_nonce = wp_create_nonce( 'sms_nonce' );
@@ -196,18 +203,18 @@ function developer_starter_output_login_modal() {
                     <?php endif; ?>
                     
                     <?php if ( $captcha_enable ) : ?>
-                    <div class="modal-form-group">
-                        <div class="slider-captcha modal-captcha" id="header-phone-slider-captcha">
-                            <div class="captcha-track">
-                                <div class="captcha-slider">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-                                </div>
-                                <div class="captcha-progress"></div>
-                                <span class="captcha-text"><?php esc_html_e( '向右滑动验证', 'qiling' ); ?></span>
-                            </div>
-                        </div>
-                        <input type="hidden" name="captcha_verified" id="header-phone-captcha-verified" value="false" />
-                    </div>
+                        <?php
+                        developer_starter_render_captcha_field(
+                            'header-phone-slider-captcha',
+                            array(
+                                'group_class'     => 'modal-form-group',
+                                'container_class' => 'slider-captcha modal-captcha',
+                                'input_id'        => 'header-phone-captcha-verified',
+                                'icon_size'       => 16,
+                                'drag_text'       => __( '向右滑动验证', 'qiling' ),
+                            )
+                        );
+                        ?>
                     <?php endif; ?>
                     
                     <div class="modal-form-message" id="header-phone-message"></div>
@@ -249,18 +256,18 @@ function developer_starter_output_login_modal() {
                     <?php endif; ?>
                     
                     <?php if ( $captcha_enable ) : ?>
-                    <div class="modal-form-group">
-                        <div class="slider-captcha modal-captcha" id="header-slider-captcha">
-                            <div class="captcha-track">
-                                <div class="captcha-slider">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-                                </div>
-                                <div class="captcha-progress"></div>
-                                <span class="captcha-text"><?php esc_html_e( '向右滑动验证', 'qiling' ); ?></span>
-                            </div>
-                        </div>
-                        <input type="hidden" name="captcha_verified" id="header-captcha-verified" value="false" />
-                    </div>
+                        <?php
+                        developer_starter_render_captcha_field(
+                            'header-slider-captcha',
+                            array(
+                                'group_class'     => 'modal-form-group',
+                                'container_class' => 'slider-captcha modal-captcha',
+                                'input_id'        => 'header-captcha-verified',
+                                'icon_size'       => 16,
+                                'drag_text'       => __( '向右滑动验证', 'qiling' ),
+                            )
+                        );
+                        ?>
                     <?php endif; ?>
                     
                     <div class="modal-form-message" id="header-form-message"></div>
@@ -303,7 +310,7 @@ function developer_starter_output_login_modal() {
                         <a href="javascript:;" class="login-modal-register-link" id="show-register-panel"><?php esc_html_e( '注册账号', 'qiling' ); ?></a>
                         <a href="javascript:;" class="login-modal-register-link hidden" id="show-login-inline-panel"><?php esc_html_e( '已有账号？立即登录', 'qiling' ); ?></a>
                     <?php endif; ?>
-                    <?php if ( $forgot_page_id ) : ?>
+                    <?php if ( $forgot_password_enabled && $forgot_page_id ) : ?>
                         <a href="<?php echo esc_url( get_permalink( $forgot_page_id ) ); ?>" class="login-modal-forgot-link" id="login-modal-forgot-link"><?php esc_html_e( '忘记密码？', 'qiling' ); ?></a>
                     <?php endif; ?>
                 </div>
@@ -369,18 +376,18 @@ function developer_starter_output_login_modal() {
                     <?php endif; ?>
                     
                     <?php if ( $captcha_enable ) : ?>
-                    <div class="modal-form-group">
-                        <div class="slider-captcha modal-captcha" id="reg-slider-captcha">
-                            <div class="captcha-track">
-                                <div class="captcha-slider">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-                                </div>
-                                <div class="captcha-progress"></div>
-                                <span class="captcha-text"><?php esc_html_e( '向右滑动验证', 'qiling' ); ?></span>
-                            </div>
-                        </div>
-                        <input type="hidden" name="captcha_verified" id="reg-captcha-verified" value="false" />
-                    </div>
+                        <?php
+                        developer_starter_render_captcha_field(
+                            'reg-slider-captcha',
+                            array(
+                                'group_class'     => 'modal-form-group',
+                                'container_class' => 'slider-captcha modal-captcha',
+                                'input_id'        => 'reg-captcha-verified',
+                                'icon_size'       => 16,
+                                'drag_text'       => __( '向右滑动验证', 'qiling' ),
+                            )
+                        );
+                        ?>
                     <?php endif; ?>
                     
                     <?php if ( $agreement_enable ) : ?>
@@ -432,8 +439,12 @@ function developer_starter_output_login_modal() {
     $assets_version = function_exists( 'developer_starter_get_assets_version' )
         ? (string) developer_starter_get_assets_version()
         : (string) QILING_VERSION;
+    $captcha_provider_file = defined( 'QILING_DIR' ) ? QILING_DIR . '/assets/js/captcha-provider.js' : '';
+    $captcha_provider_version = ( '' !== $captcha_provider_file && file_exists( $captcha_provider_file ) )
+        ? ( $assets_version . '.' . (string) filemtime( $captcha_provider_file ) )
+        : $assets_version;
     $captcha_provider = (string) developer_starter_get_option( 'captcha_provider', 'theme' );
-    if ( ! in_array( $captcha_provider, array( 'theme', 'aliyun' ), true ) ) {
+    if ( ! in_array( $captcha_provider, array( 'theme', 'math', 'aliyun' ), true ) ) {
         $captcha_provider = 'theme';
     }
     $captcha_aliyun_prefix = trim( (string) developer_starter_get_option( 'aliyun_captcha_prefix', '' ) );
@@ -451,6 +462,8 @@ function developer_starter_output_login_modal() {
     }
 
     $login_modal_config = array(
+        'modalOnly'                 => (bool) $auth_modal_only,
+        'forgotPasswordEnabled'     => (bool) $forgot_password_enabled,
         'defaultPhone'              => (bool) $modal_default_phone,
         'smsPhoneOnly'              => (bool) $sms_phone_only,
         'defaultWeixin'             => (bool) $weixin_default_effective,
@@ -479,26 +492,36 @@ function developer_starter_output_login_modal() {
         ),
         'captchaProviderScript'      => add_query_arg(
             'ver',
-            rawurlencode( $assets_version ),
+            rawurlencode( $captcha_provider_version ),
             QILING_ASSETS . '/js/captcha-provider.js'
         ),
         'captcha'                   => array(
-            'provider'      => $captcha_provider,
-            'verifyAction'  => 'developer_starter_captcha_verify',
-            'verifyNonce'   => $modal_auth_nonce,
-            'aliyunScript'  => 'https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js',
-            'aliyunPrefix'  => $captcha_aliyun_prefix,
-            'aliyunRegion'  => $captcha_aliyun_client_region,
-            'sceneAuth'     => $captcha_aliyun_scene_auth,
-            'sceneSearch'   => $captcha_aliyun_scene_search,
-            'i18n'          => array(
-                'configErrorText' => __( '验证码配置不完整', 'qiling' ),
-                'waitingText'     => __( '点击完成验证', 'qiling' ),
-                'successText'     => __( '验证成功', 'qiling' ),
-                'failedText'      => __( '验证失败，请重试', 'qiling' ),
-                'verifyingText'   => __( '正在验证...', 'qiling' ),
-                'buttonText'      => __( '点击验证', 'qiling' ),
-                'loadFailedText'  => __( '验证码脚本加载失败，请检查网络', 'qiling' ),
+            'provider'        => $captcha_provider,
+            'challengeAction' => 'developer_starter_captcha_challenge',
+            'verifyAction'    => 'developer_starter_captcha_verify',
+            'verifyNonce'     => $modal_auth_nonce,
+            'aliyunScript'    => 'https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js',
+            'aliyunPrefix'    => $captcha_aliyun_prefix,
+            'aliyunRegion'    => $captcha_aliyun_client_region,
+            'sceneAuth'       => $captcha_aliyun_scene_auth,
+            'sceneSearch'     => $captcha_aliyun_scene_search,
+            'i18n'            => array(
+                'configErrorText'    => __( '验证码配置不完整', 'qiling' ),
+                'waitingText'        => __( '点击完成验证', 'qiling' ),
+                'successText'        => __( '验证成功', 'qiling' ),
+                'failedText'         => __( '验证失败，请重试', 'qiling' ),
+                'verifyingText'      => __( '正在验证...', 'qiling' ),
+                'buttonText'         => __( '点击验证', 'qiling' ),
+                'loadFailedText'     => __( '验证码脚本加载失败，请检查网络', 'qiling' ),
+                'mathPlaceholder'    => __( '输入计算结果', 'qiling' ),
+                'mathVerifyButton'   => __( '验证', 'qiling' ),
+                'mathVerifiedButton' => __( '已通过', 'qiling' ),
+                'mathRefreshLabel'   => __( '换一题', 'qiling' ),
+                'mathLoadingText'    => __( '正在加载算术题...', 'qiling' ),
+                'mathLoadFailedText' => __( '题目加载失败，点击刷新重试', 'qiling' ),
+                'mathEmptyError'     => __( '请输入计算结果', 'qiling' ),
+                'mathImageAlt'       => __( '算术验证码图片', 'qiling' ),
+                'mathWaitingText'    => __( '请输入计算结果并点击验证', 'qiling' ),
             ),
         ),
         'i18n'                      => array(

@@ -15,11 +15,18 @@ $contact_form_id = function_exists( 'developer_starter_get_explicit_contact_form
     ? absint( developer_starter_get_explicit_contact_form_id() )
     : 0;
 $contact_login_required = developer_starter_get_option( 'contact_message_login_required', '' ) === '1';
-$custom_login_page = (int) developer_starter_get_option( 'login_page_id', '' );
-$contact_login_url = $custom_login_page ? get_permalink( $custom_login_page ) : wp_login_url( get_permalink() );
-if ( ! $contact_login_url ) {
-    $contact_login_url = wp_login_url( home_url( '/' ) );
+if ( function_exists( 'developer_starter_get_frontend_login_url' ) ) {
+    $contact_login_url = developer_starter_get_frontend_login_url( get_permalink() );
+} else {
+    $custom_login_page = (int) developer_starter_get_option( 'login_page_id', '' );
+    $contact_login_url = $custom_login_page ? get_permalink( $custom_login_page ) : wp_login_url( get_permalink() );
+    if ( ! $contact_login_url ) {
+        $contact_login_url = wp_login_url( home_url( '/' ) );
+    }
 }
+$contact_login_modal_attr = ( function_exists( 'developer_starter_is_login_modal_enabled' ) && developer_starter_is_login_modal_enabled() )
+    ? ' data-ds-login-trigger="modal"'
+    : '';
 $show_contact_login_hint = $contact_login_required && ! is_user_logged_in();
 
 $company_name  = developer_starter_get_option( 'company_name', '' );
@@ -64,7 +71,7 @@ $working_hours = developer_starter_get_option( 'company_working_hours', '' );
                             </div>
                             <div>
                                 <h4 style="margin: 0 0 var(--qiling-space-5); color: var(--color-neutral-500); font-size: calc(var(--qiling-font-size-base) * 0.9); font-weight: 500;"><?php esc_html_e( '联系电话', 'qiling' ); ?></h4>
-                                <p style="margin: 0;"><a href="tel:<?php echo esc_attr( preg_replace( '/[^\d+]/', '', (string) $phone ) ); ?>" style="color: var(--color-neutral-800); font-weight: 600; text-decoration: none;"><?php echo esc_html( $phone ); ?></a></p>
+                                <p style="margin: 0;"><a href="tel:<?php echo esc_attr( preg_replace( '/[^\d+]/', '', (string) $phone ) ); ?>" dir="ltr" style="color: var(--color-neutral-800); font-weight: 600; text-decoration: none;"><?php echo esc_html( $phone ); ?></a></p>
                             </div>
                         </div>
                     <?php endif; ?>
@@ -77,9 +84,9 @@ $working_hours = developer_starter_get_option( 'company_working_hours', '' );
                             <div>
                                 <h4 style="margin: 0 0 var(--qiling-space-5); color: var(--color-neutral-500); font-size: calc(var(--qiling-font-size-base) * 0.9); font-weight: 500;"><?php esc_html_e( 'QQ', 'qiling' ); ?></h4>
                                 <?php if ( $qq_link ) : ?>
-                                    <p style="margin: 0;"><a href="<?php echo esc_url( $qq_link ); ?>" target="_blank" rel="noopener noreferrer" style="color: var(--color-neutral-800); font-weight: 600; text-decoration: none;"><?php echo esc_html( $qq ); ?></a></p>
+                                    <p style="margin: 0;"><a href="<?php echo esc_url( $qq_link ); ?>" target="_blank" rel="noopener noreferrer" dir="ltr" style="color: var(--color-neutral-800); font-weight: 600; text-decoration: none;"><?php echo esc_html( $qq ); ?></a></p>
                                 <?php else : ?>
-                                    <p style="margin: 0; color: var(--color-neutral-800); font-weight: 600;"><?php echo esc_html( $qq ); ?></p>
+                                    <p style="margin: 0; color: var(--color-neutral-800); font-weight: 600;" dir="ltr"><?php echo esc_html( $qq ); ?></p>
                                 <?php endif; ?>
                             </div>
                         </div>
@@ -107,7 +114,7 @@ $working_hours = developer_starter_get_option( 'company_working_hours', '' );
                             </div>
                             <div>
                                 <h4 style="margin: 0 0 var(--qiling-space-5); color: var(--color-neutral-500); font-size: calc(var(--qiling-font-size-base) * 0.9); font-weight: 500;"><?php esc_html_e( '电子邮箱', 'qiling' ); ?></h4>
-                                <p style="margin: 0;"><a href="mailto:<?php echo esc_attr( $email ); ?>" style="color: var(--color-neutral-800); font-weight: 600; text-decoration: none;"><?php echo esc_html( $email ); ?></a></p>
+                                <p style="margin: 0;"><a href="mailto:<?php echo esc_attr( $email ); ?>" dir="ltr" style="color: var(--color-neutral-800); font-weight: 600; text-decoration: none;"><?php echo esc_html( $email ); ?></a></p>
                             </div>
                         </div>
                     <?php endif; ?>
@@ -149,8 +156,9 @@ $working_hours = developer_starter_get_option( 'company_working_hours', '' );
                             <?php
                             printf(
                                 /* translators: %s: login URL */
-                                wp_kses( __( '当前仅登录用户可提交。<a href="%s">立即登录</a>', 'qiling' ), array( 'a' => array( 'href' => array() ) ) ),
-                                esc_url( $contact_login_url )
+                                wp_kses( __( '当前仅登录用户可提交。<a href="%1$s"%2$s>立即登录</a>', 'qiling' ), array( 'a' => array( 'href' => array(), 'data-ds-login-trigger' => array() ) ) ),
+                                esc_url( $contact_login_url ),
+                                $contact_login_modal_attr // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                             );
                             ?>
                         </div>

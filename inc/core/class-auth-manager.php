@@ -467,6 +467,9 @@ class Auth_Manager {
         // 重定向默认登录页面
         add_action( 'init', array( $this, 'redirect_default_auth_pages' ) );
         add_filter( 'register_url', array( $this, 'filter_register_url' ), 10, 1 );
+        add_filter( 'allow_password_reset', array( $this, 'filter_allow_password_reset' ), 20, 2 );
+        add_action( 'template_redirect', array( $this, 'guard_disabled_auth_pages' ), 1 );
+        add_filter( 'wp_sitemaps_posts_query_args', array( $this, 'filter_sitemap_disabled_auth_pages' ), 10, 2 );
         
         // 兜底：已启用站点若缺少个人中心页面，在后台自动补建
         add_action( 'admin_init', array( $this, 'maybe_backfill_account_page' ) );
@@ -578,6 +581,156 @@ class Auth_Manager {
     }
 
     /**
+     * 判断当前是否启用找回密码功能。
+     *
+     * @return bool
+     */
+    private function is_forgot_password_enabled() {
+        return function_exists( 'developer_starter_is_forgot_password_enabled' )
+            ? developer_starter_is_forgot_password_enabled()
+            : ( $this->get_option( 'auth_forgot_password_enable', '1' ) === '1' );
+    }
+
+    /**
+     * 关闭找回密码时阻断前台密码重置请求（保留后台管理员权限）。
+     *
+     * @param bool $allow   是否允许重置密码。
+     * @param int  $user_id 用户 ID。
+     * @return bool
+     */
+    public function filter_allow_password_reset( $allow, $user_id ) {
+        if ( ! $this->is_forgot_password_enabled() && ! is_admin() && ! current_user_can( 'edit_users' ) ) {
+            return false;
+        }
+
+        return $allow;
+    }
+
+    /**
+     * 判断当前是否开启仅弹窗登录模式。
+     *
+     * @return bool
+     */
+    private function is_auth_modal_only_enabled() {
+        return function_exists( 'developer_starter_is_auth_modal_only_enabled' )
+            ? developer_starter_is_auth_modal_only_enabled()
+            : ( $this->get_option( 'auth_modal_only_enable', '' ) === '1' );
+    }
+
+    /**
+     * 拦截被禁用的独立认证页面（仅弹窗模式下的登录/注册页，或已关闭的找回密码页）并返回 404。
+     *
+     * @return void
+     */
+    public function guard_disabled_auth_pages() {
+        if ( is_admin() || wp_doing_ajax() || wp_doing_cron() ) {
+            return;
+        }
+
+        if ( $this->is_auth_modal_only_enabled() ) {
+            $login_page_id    = absint( $this->get_option( 'login_page_id', '' ) );
+            $register_page_id = absint( $this->get_option( 'register_page_id', '' ) );
+            $is_login_or_register_page = (
+                function_exists( 'is_page_template' )
+                && (
+                    is_page_template( 'templates/template-login.php' )
+                    || is_page_template( 'template-login.php' )
+                    || is_page_template( 'templates/template-register.php' )
+                    || is_page_template( 'template-register.php' )
+                )
+            )
+            || ( $login_page_id > 0 && function_exists( 'is_page' ) && is_page( $login_page_id ) )
+            || ( $register_page_id > 0 && function_exists( 'is_page' ) && is_page( $register_page_id ) );
+
+            if ( $is_login_or_register_page ) {
+                $this->render_auth_404_and_exit();
+            }
+        }
+
+        $this->guard_disabled_forgot_password_page();
+    }
+
+    /**
+     * 从 WordPress 原生 Sitemap 中排除已禁用的认证页面。
+     *
+     * @param array<string,mixed> $args      WP_Query 参数。
+     * @param string              $post_type 文章类型。
+     * @return array<string,mixed>
+     */
+    public function filter_sitemap_disabled_auth_pages( $args, $post_type ) {
+        if ( 'page' !== $post_type || ! is_array( $args ) ) {
+            return $args;
+        }
+
+        $excluded = array();
+        if ( $this->is_auth_modal_only_enabled() ) {
+            $excluded[] = absint( $this->get_option( 'login_page_id', '' ) );
+            $excluded[] = absint( $this->get_option( 'register_page_id', '' ) );
+        }
+        if ( ! $this->is_forgot_password_enabled() ) {
+            $excluded[] = absint( $this->get_option( 'forgot_password_page_id', '' ) );
+        }
+
+        $excluded = array_values( array_unique( array_filter( $excluded ) ) );
+        if ( empty( $excluded ) ) {
+            return $args;
+        }
+
+        $existing = isset( $args['post__not_in'] ) && is_array( $args['post__not_in'] )
+            ? array_map( 'absint', $args['post__not_in'] )
+            : array();
+        $args['post__not_in'] = array_values( array_unique( array_filter( array_merge( $existing, $excluded ) ) ) );
+
+        return $args;
+    }
+
+    /**
+     * 统一输出认证页面禁用后的 404 响应并退出。
+     *
+     * @return void
+     */
+    private function render_auth_404_and_exit() {
+        if ( function_exists( 'developer_starter_render_auth_404_and_exit' ) ) {
+            developer_starter_render_auth_404_and_exit();
+        }
+
+        global $wp_query;
+        if ( $wp_query instanceof \WP_Query ) {
+            $wp_query->set_404();
+        }
+        status_header( 404 );
+        nocache_headers();
+        $template_404 = get_404_template();
+        if ( $template_404 && file_exists( $template_404 ) ) {
+            include $template_404;
+        } else {
+            wp_die( esc_html__( '页面不存在', 'qiling' ), '', array( 'response' => 404 ) );
+        }
+        exit;
+    }
+
+    /**
+     * 关闭找回密码时拦截独立找回密码页面并返回 404。
+     *
+     * @return void
+     */
+    public function guard_disabled_forgot_password_page() {
+        if ( $this->is_forgot_password_enabled() || is_admin() || wp_doing_ajax() || wp_doing_cron() ) {
+            return;
+        }
+
+        $forgot_page_id = absint( $this->get_option( 'forgot_password_page_id', '' ) );
+        $is_forgot_page = ( function_exists( 'is_page_template' ) && ( is_page_template( 'templates/template-forgot-password.php' ) || is_page_template( 'template-forgot-password.php' ) ) )
+            || ( $forgot_page_id > 0 && function_exists( 'is_page' ) && is_page( $forgot_page_id ) );
+
+        if ( ! $is_forgot_page ) {
+            return;
+        }
+
+        $this->render_auth_404_and_exit();
+    }
+
+    /**
      * 自动创建认证页面
      */
     public function create_auth_pages() {
@@ -619,7 +772,9 @@ class Auth_Manager {
 
         $result = $this->get_flow_service()->handle_login( $_POST );
         if ( is_wp_error( $result ) ) {
-            wp_send_json_error( array( 'message' => $result->get_error_message() ) );
+            $error_data = $result->get_error_data();
+            $status     = is_array( $error_data ) && isset( $error_data['status'] ) ? absint( $error_data['status'] ) : null;
+            wp_send_json_error( array( 'message' => $result->get_error_message() ), $status );
         }
 
         wp_send_json_success( $result );
@@ -723,7 +878,9 @@ class Auth_Manager {
 
         $result = $this->get_flow_service()->handle_register( $_POST );
         if ( is_wp_error( $result ) ) {
-            wp_send_json_error( array( 'message' => $result->get_error_message() ) );
+            $error_data = $result->get_error_data();
+            $status     = is_array( $error_data ) && isset( $error_data['status'] ) ? absint( $error_data['status'] ) : null;
+            wp_send_json_error( array( 'message' => $result->get_error_message() ), $status );
         }
 
         wp_send_json_success( $result );
@@ -796,7 +953,7 @@ class Auth_Manager {
     }
 
     /**
-     * AJAX: 验证滑动验证码并生成令牌
+     * AJAX: 验证人机验证码并生成令牌
      */
     public function ajax_verify_captcha() {
         $this->send_no_store_ajax_headers();
@@ -807,12 +964,49 @@ class Auth_Manager {
             wp_send_json_error( array( 'message' => $rate_check ) );
         }
 
-        if ( 'aliyun' === $this->get_captcha_service()->get_provider() ) {
+        $provider = $this->get_captcha_service()->get_provider();
+
+        if ( 'aliyun' === $provider ) {
             $captcha_verify_param = isset( $_POST['captcha_verify_param'] ) ? wp_unslash( (string) $_POST['captcha_verify_param'] ) : '';
             $scene_id = isset( $_POST['scene'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['scene'] ) ) : '';
             $verify_result = $this->get_captcha_service()->verify_aliyun( $captcha_verify_param, $scene_id );
             if ( is_wp_error( $verify_result ) ) {
                 wp_send_json_error( array( 'message' => $verify_result->get_error_message() ) );
+            }
+
+            wp_send_json_success( $this->get_captcha_service()->issue_token() );
+        }
+
+        if ( 'math' === $provider ) {
+            $verify_result = $this->get_captcha_service()->verify_math_challenge(
+                array(
+                    'challenge_id'        => isset( $_POST['challenge_id'] ) ? sanitize_text_field( wp_unslash( $_POST['challenge_id'] ) ) : '',
+                    'challenge_signature' => isset( $_POST['challenge_signature'] ) ? sanitize_text_field( wp_unslash( $_POST['challenge_signature'] ) ) : '',
+                    'challenge_issued'    => isset( $_POST['challenge_issued'] ) ? absint( wp_unslash( $_POST['challenge_issued'] ) ) : 0,
+                    'answer'              => isset( $_POST['answer'] ) ? sanitize_text_field( wp_unslash( $_POST['answer'] ) ) : '',
+                )
+            );
+
+            if ( is_wp_error( $verify_result ) ) {
+                $error_code = $verify_result->get_error_code();
+                if ( 'captcha_math_empty' !== $error_code ) {
+                    $fail_rate = $this->check_rate_limit( 'captcha_math_fail', 12, 300 );
+                    if ( $fail_rate !== true ) {
+                        wp_send_json_error(
+                            array(
+                                'message' => $fail_rate,
+                                'code'    => 'rate_limited',
+                            )
+                        );
+                    }
+                }
+
+                wp_send_json_error(
+                    array(
+                        'message' => $verify_result->get_error_message(),
+                        'code'    => $error_code,
+                    )
+                );
             }
 
             wp_send_json_success( $this->get_captcha_service()->issue_token() );

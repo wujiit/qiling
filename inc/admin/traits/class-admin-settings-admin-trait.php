@@ -992,12 +992,14 @@ trait Admin_Settings_Admin_Trait {
                             var data = response.data;
                             var color = '#10b981';
                             var prefix = '';
+                            var warnPrefix = <?php echo wp_json_encode( __( '[警告] ', 'qiling' ) ); ?>;
+                            var errPrefix = <?php echo wp_json_encode( __( '[错误] ', 'qiling' ) ); ?>;
                             if (data.overall === 'warning') {
                                 color = '#f59e0b';
-                                prefix = '[警告] ';
+                                prefix = warnPrefix;
                             } else if (data.overall === 'error') {
                                 color = '#ef4444';
-                                prefix = '[错误] ';
+                                prefix = errPrefix;
                             }
 
                             var summary = data.summary ? String(data.summary) : '';
@@ -1009,9 +1011,9 @@ trait Admin_Settings_Admin_Trait {
                                     var text = item && item.text ? String(item.text) : '';
                                     var icon = '';
                                     if (level === 'warn') {
-                                        icon = '[警告] ';
+                                        icon = warnPrefix;
                                     } else if (level === 'error') {
-                                        icon = '[错误] ';
+                                        icon = errPrefix;
                                     }
                                     html += '<li>' + $('<div/>').text(icon + text).html() + '</li>';
                                 });
@@ -1059,10 +1061,10 @@ trait Admin_Settings_Admin_Trait {
                                 prefix = '';
                             } else if (data.overall === 'disabled') {
                                 color = '#ef4444';
-                                prefix = '[错误] ';
+                                prefix = <?php echo wp_json_encode( __( '[错误] ', 'qiling' ) ); ?>;
                             } else if (data.overall === 'partial') {
                                 color = '#f59e0b';
-                                prefix = '[警告] ';
+                                prefix = <?php echo wp_json_encode( __( '[警告] ', 'qiling' ) ); ?>;
                             }
 
                             var html = '<div>' + prefix + (data.summary || '') + '</div>';

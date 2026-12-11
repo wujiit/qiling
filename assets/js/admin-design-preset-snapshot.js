@@ -108,13 +108,13 @@
                 : (safeMessages.snapshotEmpty || "当前仅保存了颜色；可使用上方按钮保存完整效果。");
         }
         if (typographyBadge) {
-            typographyBadge.textContent = "排版 " + summary.typography;
+            typographyBadge.textContent = (safeMessages.snapshotTypographyPrefix || "排版 ") + summary.typography;
         }
         if (layoutBadge) {
-            layoutBadge.textContent = "布局 " + summary.layout;
+            layoutBadge.textContent = (safeMessages.snapshotLayoutPrefix || "布局 ") + summary.layout;
         }
         if (componentsBadge) {
-            componentsBadge.textContent = "组件 " + summary.components;
+            componentsBadge.textContent = (safeMessages.snapshotComponentsPrefix || "组件 ") + summary.components;
         }
     }
 

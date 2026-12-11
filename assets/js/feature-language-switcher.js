@@ -28,6 +28,140 @@
         ? developerStarterData.languageSwitcher
         : {};
     var translateLoaderPromise = null;
+    var initialHtmlDir = (document.documentElement && document.documentElement.getAttribute('dir')) || '';
+    var initialHasTypographyClass = !!(document.body && document.body.classList.contains('qiling-i18n-typography'));
+
+    var RTL_LANGUAGE_CODES = {
+        ar: true,
+        arabic: true,
+        fa: true,
+        farsi: true,
+        persian: true,
+        he: true,
+        iw: true,
+        hebrew: true,
+        ur: true,
+        urdu: true,
+        ps: true,
+        pashto: true,
+        sd: true,
+        sindhi: true,
+        ug: true,
+        uyghur: true
+    };
+
+    function isRtlLanguageCode(lang) {
+        var normalized = String(lang || '').trim().toLowerCase().replace(/_/g, '-');
+        if (!normalized) {
+            return false;
+        }
+        if (RTL_LANGUAGE_CODES[normalized]) {
+            return true;
+        }
+        var primary = normalized.split('-')[0];
+        return !!RTL_LANGUAGE_CODES[primary];
+    }
+
+    function ensureRtlTypographyStylesheet() {
+        var cssUrl = translateConfig.rtlTypographyCssUrl || '';
+        if (!cssUrl || !document.head) {
+            return;
+        }
+        if (
+            document.getElementById('developer-starter-international-typography-css')
+            || document.querySelector('link[data-qiling-rtl-typography="1"]')
+        ) {
+            return;
+        }
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = cssUrl;
+        link.setAttribute('data-qiling-rtl-typography', '1');
+        document.head.appendChild(link);
+    }
+
+    function applyFrontendDirection(langCode) {
+        var isRtl = isRtlLanguageCode(langCode);
+        var root = document.documentElement;
+        var body = document.body;
+        var nextDir = isRtl ? 'rtl' : (initialHtmlDir && initialHtmlDir.toLowerCase() !== 'rtl' ? initialHtmlDir : 'ltr');
+
+        if (root) {
+            root.setAttribute('dir', nextDir);
+        }
+
+        if (body) {
+            body.classList.toggle('qiling-dir-rtl', isRtl);
+            body.classList.toggle('qiling-dir-ltr', !isRtl);
+            body.classList.toggle('qiling-lang-rtl', isRtl);
+            if (isRtl) {
+                body.classList.add('qiling-i18n-typography');
+            } else if (!initialHasTypographyClass) {
+                body.classList.remove('qiling-i18n-typography');
+            }
+        }
+
+        if (isRtl) {
+            ensureRtlTypographyStylesheet();
+        }
+
+        syncFrontendRtlStylesheets(isRtl);
+
+        if (typeof window.CustomEvent === 'function') {
+            window.dispatchEvent(new CustomEvent('qiling:directionchange', {
+                detail: {
+                    dir: isRtl ? 'rtl' : 'ltr',
+                    lang: String(langCode || '')
+                }
+            }));
+        }
+    }
+
+    function syncFrontendRtlStylesheets(isRtl) {
+        var links = document.querySelectorAll('link[rel="stylesheet"][data-qiling-rtl-href]');
+        for (var i = 0; i < links.length; i++) {
+            var link = links[i];
+            var targetHref = isRtl
+                ? link.getAttribute('data-qiling-rtl-href')
+                : link.getAttribute('data-qiling-ltr-href');
+            if (targetHref && link.getAttribute('href') !== targetHref) {
+                link.setAttribute('href', targetHref);
+            }
+        }
+    }
+
+    function readPersistedTranslateLanguage() {
+        if (typeof translate !== 'undefined' && translate.language && typeof translate.language.getCurrent === 'function') {
+            try {
+                var current = translate.language.getCurrent();
+                if (current) {
+                    return String(current);
+                }
+            } catch (err) {
+                // ignore
+            }
+        }
+
+        try {
+            if (window.localStorage) {
+                var savedTo = window.localStorage.getItem('to');
+                if (savedTo) {
+                    return String(savedTo);
+                }
+            }
+        } catch (err) {
+            // ignore
+        }
+
+        return '';
+    }
+
+    if ((languageSwitcherConfig.mode || translateConfig.mode) === 'translate_js') {
+        var persistedLang = readPersistedTranslateLanguage();
+        if (persistedLang && isRtlLanguageCode(persistedLang)) {
+            applyFrontendDirection(persistedLang);
+        }
+    }
 
     function isMultilingualContentMode() {
         return (languageSwitcherConfig.mode || translateConfig.mode || '') === 'multilingual_content';
@@ -497,6 +631,8 @@
                 if (typeof translate !== 'undefined' && typeof translate.changeLanguage === 'function') {
                     translate.changeLanguage(lang);
                 }
+
+                applyFrontendDirection(lang);
 
                 // 更新激活状态
                 document.querySelectorAll('.translate-lang-item').forEach(function (opt) {

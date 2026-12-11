@@ -19,6 +19,12 @@ function initQilingMobileMenu() {
     var mobileMenuClose = document.getElementById('mobile-menu-close');
     var mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
     var mobileViewport = window.matchMedia ? window.matchMedia('(max-width: 992px)') : null;
+    var mobileMenuStrings = (window.developerStarterData && window.developerStarterData.mobileMenu && window.developerStarterData.mobileMenu.strings)
+        || (window.qilingData && window.qilingData.mobileMenu && window.qilingData.mobileMenu.strings)
+        || {};
+    function getMobileMenuText(key, fallback) {
+        return (mobileMenuStrings && mobileMenuStrings[key]) ? String(mobileMenuStrings[key]) : fallback;
+    }
     var previousBodyOverflow = '';
     var previousFocus = null;
     var focusableSelector = [
@@ -81,7 +87,7 @@ function initQilingMobileMenu() {
     function syncMobileMenuA11y(isOpen) {
         if (menuToggle) {
             menuToggle.classList.toggle('is-active', isOpen);
-            menuToggle.setAttribute('aria-label', isOpen ? '关闭菜单' : '打开菜单');
+            menuToggle.setAttribute('aria-label', isOpen ? getMobileMenuText('closeMenu', '关闭菜单') : getMobileMenuText('openMenu', '打开菜单'));
             menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
             menuToggle.setAttribute('aria-haspopup', 'dialog');
             if (mobileMenu && mobileMenu.id) {
@@ -248,7 +254,7 @@ function initQilingMobileMenu() {
 
             item.classList.toggle('is-open', isOpen);
             button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-            button.setAttribute('aria-label', (isOpen ? '收起 ' : '展开 ') + (button.getAttribute('data-menu-label') || '子菜单'));
+            button.setAttribute('aria-label', (isOpen ? getMobileMenuText('collapsePrefix', '收起 ') : getMobileMenuText('expandPrefix', '展开 ')) + (button.getAttribute('data-menu-label') || getMobileMenuText('submenu', '子菜单')));
             submenu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
 
             if (linkTogglesSubmenu) {
@@ -282,7 +288,7 @@ function initQilingMobileMenu() {
                 item.insertBefore(button, submenu);
             }
 
-            var label = (link.textContent || '').replace(/\s+/g, ' ').trim() || '子菜单';
+            var label = (link.textContent || '').replace(/\s+/g, ' ').trim() || getMobileMenuText('submenu', '子菜单');
             var linkActsAsToggle = isPlaceholderHref(link.getAttribute('href'));
             var startsOpen = item.classList.contains('current-menu-ancestor')
                 || item.classList.contains('current-menu-parent')

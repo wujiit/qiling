@@ -882,3 +882,150 @@ if ( ! function_exists( 'developer_starter_filter_developer_starter_careers_opti
         return is_array( $fixed ) ? $fixed : array();
     }
 }
+
+if ( ! function_exists( 'developer_starter_is_auth_modal_only_enabled' ) ) {
+    /**
+     * 判断是否开启“仅允许弹窗登录”。
+     *
+     * @return bool
+     */
+    function developer_starter_is_auth_modal_only_enabled() {
+        return developer_starter_get_option( 'auth_modal_only_enable', '' ) === '1';
+    }
+}
+
+if ( ! function_exists( 'developer_starter_is_forgot_password_enabled' ) ) {
+    /**
+     * 判断是否启用前台找回密码功能。
+     *
+     * @return bool
+     */
+    function developer_starter_is_forgot_password_enabled() {
+        return developer_starter_get_option( 'auth_forgot_password_enable', '1' ) === '1';
+    }
+}
+
+if ( ! function_exists( 'developer_starter_get_modal_auth_redirect_url' ) ) {
+    /**
+     * 生成通过首页自动拉起登录/注册弹窗的跳转地址（仅允许弹窗登录模式使用）。
+     *
+     * @param string $view        目标弹窗视图（login|register）。
+     * @param string $redirect_to 登录后跳转地址。
+     * @return string
+     */
+    function developer_starter_get_modal_auth_redirect_url( $view = 'login', $redirect_to = '' ) {
+        $view = ( 'register' === $view ) ? 'register' : 'login';
+        $args = array( 'ds_auth' => $view );
+
+        $redirect_to = is_string( $redirect_to ) ? trim( $redirect_to ) : '';
+        if ( '' !== $redirect_to ) {
+            $validated = wp_validate_redirect( $redirect_to, '' );
+            if ( '' !== $validated ) {
+                $args['redirect_to'] = $validated;
+            }
+        }
+
+        return add_query_arg( $args, home_url( '/' ) );
+    }
+}
+
+if ( ! function_exists( 'developer_starter_get_frontend_login_url' ) ) {
+    /**
+     * 获取前台登录入口链接（仅弹窗模式下返回占位锚点，避免暴露 /login 或 wp-login.php）。
+     *
+     * @param string $redirect 登录后跳转地址。
+     * @return string
+     */
+    function developer_starter_get_frontend_login_url( $redirect = '' ) {
+        if ( developer_starter_is_auth_modal_only_enabled() ) {
+            return '#login';
+        }
+
+        $redirect = is_string( $redirect ) ? trim( $redirect ) : '';
+        $login_page_id = (int) developer_starter_get_option( 'login_page_id', '' );
+        if ( $login_page_id > 0 ) {
+            $login_url = get_permalink( $login_page_id );
+            if ( is_string( $login_url ) && '' !== $login_url ) {
+                return '' !== $redirect ? add_query_arg( 'redirect_to', $redirect, $login_url ) : $login_url;
+            }
+        }
+
+        return '' !== $redirect ? wp_login_url( $redirect ) : wp_login_url();
+    }
+}
+
+if ( ! function_exists( 'developer_starter_render_auth_404_and_exit' ) ) {
+    /**
+     * 统一输出认证页面禁用后的 404 响应并终止执行。
+     *
+     * @return void
+     */
+    function developer_starter_render_auth_404_and_exit() {
+        global $wp_query;
+        if ( $wp_query instanceof \WP_Query ) {
+            $wp_query->set_404();
+        }
+        status_header( 404 );
+        nocache_headers();
+        $template_404 = get_404_template();
+        if ( $template_404 && file_exists( $template_404 ) ) {
+            include $template_404;
+        } else {
+            wp_die( esc_html__( '页面不存在', 'qiling' ), '', array( 'response' => 404 ) );
+        }
+        exit;
+    }
+}
+
+if ( ! function_exists( 'developer_starter_render_captcha_field' ) ) {
+    /**
+     * 渲染认证表单人机验证码占位容器（统一兼容滑块、图形算术与阿里云）。
+     *
+     * @param string               $container_id 验证码容器 ID。
+     * @param array<string,mixed>  $args         附加参数。
+     * @return void
+     */
+    function developer_starter_render_captcha_field( $container_id, $args = array() ) {
+        $provider = (string) developer_starter_get_option( 'captcha_provider', 'theme' );
+        if ( ! in_array( $provider, array( 'theme', 'math', 'aliyun' ), true ) ) {
+            $provider = 'theme';
+        }
+
+        $group_class     = isset( $args['group_class'] ) ? (string) $args['group_class'] : 'form-group captcha-group';
+        $container_class = isset( $args['container_class'] ) ? (string) $args['container_class'] : 'slider-captcha';
+        $input_id        = isset( $args['input_id'] ) ? (string) $args['input_id'] : '';
+        $input_class     = isset( $args['input_class'] ) ? (string) $args['input_class'] : 'captcha-verified-input';
+        $icon_size       = isset( $args['icon_size'] ) ? max( 12, absint( $args['icon_size'] ) ) : 20;
+        $drag_text       = isset( $args['drag_text'] ) ? (string) $args['drag_text'] : __( '向右滑动完成验证', 'qiling' );
+
+        if ( 'math' === $provider ) {
+            $container_class .= ' ds-captcha-provider-math';
+        } elseif ( 'aliyun' === $provider ) {
+            $container_class .= ' ds-captcha-provider-aliyun';
+        }
+        ?>
+        <div class="<?php echo esc_attr( $group_class ); ?>">
+            <div class="<?php echo esc_attr( $container_class ); ?>" id="<?php echo esc_attr( $container_id ); ?>">
+                <?php if ( 'math' === $provider ) : ?>
+                <div class="ds-math-captcha-loading">
+                    <span><?php esc_html_e( '正在加载算术验证码...', 'qiling' ); ?></span>
+                </div>
+                <?php elseif ( 'aliyun' === $provider ) : ?>
+                <div class="ds-aliyun-captcha-wrap">
+                    <span class="ds-aliyun-captcha-status"><?php esc_html_e( '正在加载安全验证...', 'qiling' ); ?></span>
+                </div>
+                <?php else : ?>
+                <div class="captcha-track">
+                    <div class="captcha-slider">
+                        <svg width="<?php echo esc_attr( (string) $icon_size ); ?>" height="<?php echo esc_attr( (string) $icon_size ); ?>" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                    </div>
+                    <div class="captcha-progress"></div>
+                    <span class="captcha-text"><?php echo esc_html( $drag_text ); ?></span>
+                </div>
+                <?php endif; ?>
+            </div>
+            <input type="hidden" name="captcha_verified"<?php echo '' !== $input_id ? ' id="' . esc_attr( $input_id ) . '"' : ''; ?> value="false" class="<?php echo esc_attr( $input_class ); ?>" />
+        </div>
+        <?php
+    }
+}

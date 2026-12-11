@@ -137,12 +137,17 @@ $comments_avatar_size = min( 96, max( 24, $comments_avatar_size ) );
         $required_attributes    = $required_name_email ? ' required="required" aria-required="true"' : '';
         $author_placeholder     = $required_name_email ? __( '昵称 *', 'qiling' ) : __( '昵称', 'qiling' );
         $email_placeholder      = $required_name_email ? __( '邮箱 *', 'qiling' ) : __( '邮箱', 'qiling' );
-        $custom_login_page      = developer_starter_get_option( 'login_page_id', '' );
-        $login_url              = $custom_login_page ? get_permalink( $custom_login_page ) : '';
+        $login_url = function_exists( 'developer_starter_get_frontend_login_url' )
+            ? developer_starter_get_frontend_login_url( get_permalink() )
+            : ( ( $custom_login_page = developer_starter_get_option( 'login_page_id', '' ) ) ? get_permalink( $custom_login_page ) : wp_login_url( get_permalink() ) );
 
         if ( ! $login_url ) {
             $login_url = wp_login_url( get_permalink() );
         }
+        $comment_modal_only = function_exists( 'developer_starter_is_auth_modal_only_enabled' ) && developer_starter_is_auth_modal_only_enabled();
+        $comment_modal_enable = function_exists( 'developer_starter_is_login_modal_enabled' ) && developer_starter_is_login_modal_enabled();
+        $comment_data_login_url = $comment_modal_only ? '' : esc_url( $login_url );
+        $comment_modal_attr = $comment_modal_enable ? ' data-ds-login-trigger="modal"' : '';
 
         $comment_fields = array(
             'author' => '<div class="form-row"><div class="form-field comment-form-author"><label class="screen-reader-text" for="author">' . esc_html__( '昵称', 'qiling' ) . '</label><input id="author" name="author" type="text" value="' . esc_attr( $commenter['comment_author'] ) . '" size="30" maxlength="245" autocomplete="name" placeholder="' . esc_attr( $author_placeholder ) . '"' . $required_attributes . ' /></div>',
@@ -164,7 +169,7 @@ $comments_avatar_size = min( 96, max( 24, $comments_avatar_size ) );
             $logged_in_as = '<div class="logged-user-info">' . get_avatar( get_current_user_id(), 36 ) . '<span class="user-name">' . esc_html( $current_user->display_name ) . '</span><a href="' . esc_url( wp_logout_url( get_permalink() ) ) . '" class="logout-link">' . esc_html__( '登出', 'qiling' ) . '</a></div>';
         }
 
-        $must_log_in = '<div class="comment-login-required"><span class="login-required-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span><p class="login-required-text">' . esc_html( $comments_login_required_text ) . '</p><a href="' . esc_url( $login_url ) . '" class="btn-login js-comment-login" data-login-url="' . esc_url( $login_url ) . '">' . esc_html( $comments_login_button_label ) . '</a></div>';
+        $must_log_in = '<div class="comment-login-required"><span class="login-required-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span><p class="login-required-text">' . esc_html( $comments_login_required_text ) . '</p><a href="' . esc_url( $login_url ) . '" class="btn-login js-comment-login" data-login-url="' . $comment_data_login_url . '"' . $comment_modal_attr . '>' . esc_html( $comments_login_button_label ) . '</a></div>';
 
         comment_form(
             array(

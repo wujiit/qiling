@@ -7,6 +7,35 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+if ( ! function_exists( 'developer_starter_is_verified_frontend_builder_request' ) ) {
+    /**
+     * 判断当前是否为已通过管理员权限校验的前台装修请求。
+     *
+     * 注意：此函数需在 pluggable/用户认证就绪后才能返回 true，
+     * 未登录或非管理员访客传入 ?qiling_builder=1 时始终返回 false。
+     *
+     * @return bool
+     */
+    function developer_starter_is_verified_frontend_builder_request() {
+        if ( is_admin() || wp_doing_ajax() ) {
+            return false;
+        }
+
+        $builder_flag = isset( $_GET['qiling_builder'] )
+            ? sanitize_text_field( wp_unslash( (string) $_GET['qiling_builder'] ) )
+            : '';
+        if ( '1' !== $builder_flag ) {
+            return false;
+        }
+
+        if ( ! function_exists( 'is_user_logged_in' ) || ! function_exists( 'current_user_can' ) ) {
+            return false;
+        }
+
+        return is_user_logged_in() && current_user_can( 'manage_options' );
+    }
+}
+
 if ( ! function_exists( 'developer_starter_get_multilingual_frontend_locale' ) ) {
     /**
      * 获取多语言内容模式下当前前台请求应使用的 locale。
@@ -17,7 +46,7 @@ if ( ! function_exists( 'developer_starter_get_multilingual_frontend_locale' ) )
     function developer_starter_get_multilingual_frontend_locale( $fallback_locale = '' ) {
         $fallback_locale = (string) $fallback_locale;
 
-        if ( is_admin() || wp_doing_ajax() ) {
+        if ( is_admin() || wp_doing_ajax() || developer_starter_is_verified_frontend_builder_request() ) {
             return $fallback_locale;
         }
 
@@ -64,8 +93,12 @@ if ( ! function_exists( 'developer_starter_filter_multilingual_theme_locale' ) )
      * @return string
      */
     function developer_starter_filter_multilingual_theme_locale( $locale, $domain ) {
-        if ( 'developer-starter' !== (string) $domain ) {
+        if ( 'qiling' !== (string) $domain ) {
             return $locale;
+        }
+
+        if ( developer_starter_is_verified_frontend_builder_request() ) {
+            return function_exists( 'get_user_locale' ) ? (string) get_user_locale() : $locale;
         }
 
         return developer_starter_get_multilingual_frontend_locale( $locale );
@@ -121,7 +154,7 @@ if ( ! function_exists( 'developer_starter_load_multilingual_theme_textdomain' )
         }
 
         $languages_dir = trailingslashit( QILING_DIR ) . 'languages';
-        $mofile        = trailingslashit( $languages_dir ) . 'developer-starter-' . $locale . '.mo';
+        $mofile        = trailingslashit( $languages_dir ) . $locale . '.mo';
 
         load_theme_textdomain( 'qiling', $languages_dir );
 
@@ -130,10 +163,50 @@ if ( ! function_exists( 'developer_starter_load_multilingual_theme_textdomain' )
         }
 
         unload_textdomain( 'qiling' );
-        load_textdomain( 'developer-starter', $mofile );
+        load_textdomain( 'qiling', $mofile );
     }
 }
 add_action( 'after_setup_theme', 'developer_starter_load_multilingual_theme_textdomain', 11 );
+
+if ( ! function_exists( 'developer_starter_align_frontend_builder_locale' ) ) {
+    /**
+     * 前台装修模式下，在用户认证就绪后将界面语言对齐 WordPress 后台/系统语言。
+     *
+     * 避免多语言内容模式（after_setup_theme 阶段）或站点/个人资料语言差异
+     * 导致前台可视化装修面板与后台编辑器语言不一致。
+     *
+     * @return void
+     */
+    function developer_starter_align_frontend_builder_locale() {
+        if ( ! developer_starter_is_verified_frontend_builder_request() ) {
+            return;
+        }
+
+        if ( function_exists( 'is_locale_switched' ) && is_locale_switched() && function_exists( 'restore_current_locale' ) ) {
+            restore_current_locale();
+        }
+
+        $target_locale = function_exists( 'get_user_locale' ) ? (string) get_user_locale() : (string) get_locale();
+        if ( '' === $target_locale ) {
+            return;
+        }
+
+        if ( function_exists( 'switch_to_locale' ) && get_locale() !== $target_locale ) {
+            switch_to_locale( $target_locale );
+        }
+
+        $languages_dir = trailingslashit( QILING_DIR ) . 'languages';
+        $mofile        = trailingslashit( $languages_dir ) . $target_locale . '.mo';
+
+        unload_textdomain( 'qiling' );
+        load_theme_textdomain( 'qiling', $languages_dir );
+
+        if ( ! is_textdomain_loaded( 'qiling' ) && is_readable( $mofile ) ) {
+            load_textdomain( 'qiling', $mofile );
+        }
+    }
+}
+add_action( 'init', 'developer_starter_align_frontend_builder_locale', 0 );
 
 if ( ! function_exists( 'developer_starter_persist_current_frontend_lang' ) ) {
     /**

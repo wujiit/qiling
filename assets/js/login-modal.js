@@ -28,7 +28,7 @@
             }
         }
 
-        var globalData = getGlobalData();
+        var globalData = window.developerStarterData = window.developerStarterData || {};
         if (!config.ajaxUrl && globalData.ajaxUrl) {
             config.ajaxUrl = globalData.ajaxUrl;
         }
@@ -314,6 +314,7 @@
                 loginOverlay.classList.remove('active');
             }
             document.body.style.overflow = '';
+            window.__dsPendingLoginRedirectTo = '';
             if (weixinPanel) {
                 weixinPanel.style.display = 'none';
             }
@@ -497,16 +498,17 @@
         }
 
         function openModal(view) {
+            var targetRedirect = window.__dsPendingLoginRedirectTo || currentUrl;
             if (redirectToInput) {
-                redirectToInput.value = currentUrl;
+                redirectToInput.value = targetRedirect;
             }
             var regRedirect = document.getElementById('reg-redirect-to');
             if (regRedirect) {
-                regRedirect.value = currentUrl;
+                regRedirect.value = targetRedirect;
             }
             var phoneRedirect = document.getElementById('header-phone-redirect-to');
             if (phoneRedirect) {
-                phoneRedirect.value = currentUrl;
+                phoneRedirect.value = targetRedirect;
             }
 
             loginModal.classList.add('active');

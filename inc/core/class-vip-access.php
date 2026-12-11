@@ -271,9 +271,14 @@ class VIP_Access {
         if ( is_feed() ) {
             return true;
         }
-        $login_page_id = (int) developer_starter_get_option( 'login_page_id', '' );
-        $register_page_id = (int) developer_starter_get_option( 'register_page_id', '' );
-        $forgot_page_id = (int) developer_starter_get_option( 'forgot_password_page_id', '' );
+        $modal_only = function_exists( 'developer_starter_is_auth_modal_only_enabled' ) && developer_starter_is_auth_modal_only_enabled();
+        $forgot_enabled = function_exists( 'developer_starter_is_forgot_password_enabled' )
+            ? developer_starter_is_forgot_password_enabled()
+            : true;
+
+        $login_page_id = $modal_only ? 0 : (int) developer_starter_get_option( 'login_page_id', '' );
+        $register_page_id = $modal_only ? 0 : (int) developer_starter_get_option( 'register_page_id', '' );
+        $forgot_page_id = $forgot_enabled ? (int) developer_starter_get_option( 'forgot_password_page_id', '' ) : 0;
         $allowed = array_values( array_filter( array( $login_page_id, $register_page_id, $forgot_page_id ) ) );
         if ( ! empty( $allowed ) && is_page( $allowed ) ) {
             return true;

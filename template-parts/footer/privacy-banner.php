@@ -30,7 +30,7 @@ $privacy_text_color   = developer_starter_get_option( 'privacy_banner_text_color
                 <span>
                     <?php echo esc_html( $privacy_text ); ?>
                     <?php if ( $privacy_link_url ) : ?>
-                        <a href="<?php echo esc_url( $privacy_link_url ); ?>" style="color: <?php echo esc_attr( $privacy_text_color ); ?>; text-decoration: underline; margin-left: var(--qiling-space-5);" target="_blank"><?php echo esc_html( $privacy_link_text ); ?></a>
+                        <a href="<?php echo esc_url( $privacy_link_url ); ?>" style="color: <?php echo esc_attr( $privacy_text_color ); ?>; text-decoration: underline; margin-inline-start: var(--qiling-space-5);" target="_blank"><?php echo esc_html( $privacy_link_text ); ?></a>
                     <?php endif; ?>
                 </span>
             </p>

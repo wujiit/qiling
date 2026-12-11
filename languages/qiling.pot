@@ -45103,3 +45103,794 @@ msgstr ""
 msgid "正在从官方页面包实时虚拟渲染，请稍候..."
 msgstr ""
 
+msgid "跟随全局预设"
+msgstr ""
+
+msgid "黑色"
+msgstr ""
+
+msgid "白色"
+msgstr ""
+
+msgid "灰色"
+msgstr ""
+
+msgid "黄色"
+msgstr ""
+
+msgid "绿色"
+msgstr ""
+
+msgid "青色"
+msgstr ""
+
+msgid "紫色"
+msgstr ""
+
+msgid "粉色"
+msgstr ""
+
+msgid "浅边框"
+msgstr ""
+
+msgid "选择颜色"
+msgstr ""
+
+msgid "这是模块样式的统一入口；旧公共样式已经并到这里，后续直接在这里调整就行。"
+msgstr ""
+
+msgid "模块主标题排版"
+msgstr ""
+
+msgid "模块副标题排版"
+msgstr ""
+
+msgid "模块正文排版"
+msgstr ""
+
+msgid "模块行动按钮文字排版"
+msgstr ""
+
+msgid "暂时隐藏会保留模块的全部内容和样式设置，可随时恢复。"
+msgstr ""
+
+msgid "模块视觉模式已切换为："
+msgstr ""
+
+msgid "已把页面主色同步到当前模块，保存后生效。"
+msgstr ""
+
+msgid "默认保留模块原来的设计；选择独立卡片后，才启用卡片分离和视觉设置。"
+msgstr ""
+
+msgid "当前模块跟随页面风格"
+msgstr ""
+
+msgid "已选择自定义，填写高级字段后生效"
+msgstr ""
+
+msgid "当前模块已覆盖页面风格"
+msgstr ""
+
+msgid "已使用高级设置"
+msgstr ""
+
+msgid "模块视觉简单模式"
+msgstr ""
+
+msgid "一键恢复跟随页面"
+msgstr ""
+
+msgid "一键同步页面主色"
+msgstr ""
+
+msgid "先选择当前页页脚来源；页面视觉预设里的底部颜色只作为本页显式覆盖，不会再偷偷改变“跟随全局”的结果。"
+msgstr ""
+
+msgid "页脚策略"
+msgstr ""
+
+msgid "跟随全局页脚"
+msgstr ""
+
+msgid "跟随页面皮肤"
+msgstr ""
+
+msgid "当前页隐藏页脚"
+msgstr ""
+
+msgid "页脚预设"
+msgstr ""
+
+msgid "跟随页脚设置"
+msgstr ""
+
+msgid "全局页脚结构使用当前页皮肤配色"
+msgstr ""
+
+msgid "关闭时完整跟随全局；开启后只把当前页皮肤的页脚颜色和波浪带入。"
+msgstr ""
+
+msgid "页面风格建议已应用，请确认预览后保存。"
+msgstr ""
+
+msgid "局部风格建议已生成，请先预览差异，再确认应用。"
+msgstr ""
+
+msgid "根据当前页面内容生成配色"
+msgstr ""
+
+msgid "AI 结果只会进入待应用预览，不会直接覆盖全站。"
+msgstr ""
+
+msgid "根据 Logo 主色生成页面风格"
+msgstr ""
+
+msgid "如果无法读取 Logo 像素，会使用当前全局主色作为品牌主色。"
+msgstr ""
+
+msgid "修复当前页面看不清的问题"
+msgstr ""
+
+msgid "已按防改乱规则统一文字、按钮、CTA 和底部波浪颜色。"
+msgstr ""
+
+msgid "内容匹配"
+msgstr ""
+
+msgid "按当前页面文案和模块类型匹配行业感。"
+msgstr ""
+
+msgid "围绕 Logo 或全局主色统一按钮、顶部和页脚。"
+msgstr ""
+
+msgid "高对比转化"
+msgstr ""
+
+msgid "强化 CTA、页脚和波浪层次，优先保证可读性。"
+msgstr ""
+
+msgid "推荐风格方案"
+msgstr ""
+
+msgid "已推荐 3 套风格方案，选择一套后会先进入待应用预览。"
+msgstr ""
+
+msgid "只生成当前模块的 CTA 文案：保留模块类型、布局、图片、链接和样式，只优化标题附近的行动号召、按钮文案和转化语气，给出清晰、短句、适合普通用户点击的表达。目标模块："
+msgstr ""
+
+msgid "只优化当前模块文案：保留模块类型、布局、图片、链接和样式，不新增无关字段；优化标题、描述、卖点和说明文字，让内容更清楚、更像真人表达。目标模块："
+msgstr ""
+
+msgid "AI 请求进行中，请稍候。"
+msgstr ""
+
+msgid "局部 AI 辅助"
+msgstr ""
+
+msgid "当前页 / 当前模块"
+msgstr ""
+
+msgid "推荐 3 套风格"
+msgstr ""
+
+msgid "优化当前模块文案"
+msgstr ""
+
+msgid "生成当前 CTA 文案"
+msgstr ""
+
+msgid "本地化模式"
+msgstr ""
+
+msgid "模块 / 整页"
+msgstr ""
+
+msgid "语气"
+msgstr ""
+
+msgid "例如：SaaS / 外贸 / 教育"
+msgstr ""
+
+msgid "行业语气包"
+msgstr ""
+
+msgid "按行业自动判断"
+msgstr ""
+
+msgid "固定翻译"
+msgstr ""
+
+msgid "每行一个：源词=译文"
+msgstr ""
+
+msgid "禁用词"
+msgstr ""
+
+msgid "逗号或换行分隔"
+msgstr ""
+
+msgid "产品名词库"
+msgstr ""
+
+msgid "强制保留原布局"
+msgstr ""
+
+msgid "同步启灵AI多语言"
+msgstr ""
+
+msgid "生成对应语言页面"
+msgstr ""
+
+msgid "本地化只会改文案字段；布局、样式、图片、图标、链接和数据源字段会被服务端白名单拦截。"
+msgstr ""
+
+msgid "高级：单页草稿和本地化"
+msgstr ""
+
+msgid "本地化当前模块"
+msgstr ""
+
+msgid "本地化整页"
+msgstr ""
+
+msgid "局部任务："
+msgstr ""
+
+msgid "页面风格建议"
+msgstr ""
+
+msgid "作用范围：仅当前页面视觉风格"
+msgstr ""
+
+msgid "视觉字段变化："
+msgstr ""
+
+msgid "页面主色："
+msgstr ""
+
+msgid "页面辅助色："
+msgstr ""
+
+msgid "按钮颜色："
+msgstr ""
+
+msgid "本地化目标："
+msgstr ""
+
+msgid "本地化评分："
+msgstr ""
+
+msgid "启灵AI多语言："
+msgstr ""
+
+msgid "已同步"
+msgstr ""
+
+msgid "未同步"
+msgstr ""
+
+msgid "已生成当前页面视觉风格建议。"
+msgstr ""
+
+msgid "只修改当前页面 visualStyle，不覆盖全站默认。"
+msgstr ""
+
+msgid "当前仍是待应用状态，确认后才会同步到页面预览。"
+msgstr ""
+
+msgid "本地化"
+msgstr ""
+
+msgid "仅按 text-only 白名单合并文案字段，保留原布局。"
+msgstr ""
+
+msgid "本地化结果待应用"
+msgstr ""
+
+msgid "整页本地化结果"
+msgstr ""
+
+msgid "结果已同步到多语言记录，当前页面不会被覆盖。"
+msgstr ""
+
+msgid "确认完成"
+msgstr ""
+
+msgid "本地化结果已同步到多语言记录。"
+msgstr ""
+
+msgid "目标模块已经变化，请放弃本次生成结果后重新生成。"
+msgstr ""
+
+msgid "AI 生成超时，请稍后重试，或缩小当前任务范围。"
+msgstr ""
+
+msgid "AI 模块优化超时，请稍后重试，或缩短需求描述。"
+msgstr ""
+
+msgid "正在本地化当前模块，请稍候…"
+msgstr ""
+
+msgid "本地化当前模块文案"
+msgstr ""
+
+msgid "当前模块已完成本地化，请确认预览后保存。"
+msgstr ""
+
+msgid "本地化失败，请重试。"
+msgstr ""
+
+msgid "AI 模块本地化超时，请稍后重试。"
+msgstr ""
+
+msgid "本地化草稿已生成，请查看差异后应用。"
+msgstr ""
+
+msgid "本地化当前整页"
+msgstr ""
+
+msgid "正在本地化当前整页，请稍候…"
+msgstr ""
+
+msgid "语言页面已生成或更新，可在启灵AI多语言中继续编辑。"
+msgstr ""
+
+msgid "当前页面已完成本地化，请确认预览后保存。"
+msgstr ""
+
+msgid "整页本地化失败，请重试。"
+msgstr ""
+
+msgid "AI 整页本地化超时，请稍后重试。"
+msgstr ""
+
+msgid "语言页面已生成，请查看结果后确认。"
+msgstr ""
+
+msgid "已恢复自适应最佳宽度"
+msgstr ""
+
+msgid "%s设置"
+msgstr ""
+
+msgid "%d 个可用"
+msgstr ""
+
+msgid "左右拖拽调整宽度，双击恢复自适应默认"
+msgstr ""
+
+msgid "首屏布局与背景"
+msgstr ""
+
+msgid "幻灯片轮播内容"
+msgstr ""
+
+msgid "数据展示条设置"
+msgstr ""
+
+msgid "底部波浪效果"
+msgstr ""
+
+msgid "模块标题与文案设置"
+msgstr ""
+
+msgid "核心内容与数据列表"
+msgstr ""
+
+msgid "品牌设置"
+msgstr ""
+
+msgid "导航菜单设置"
+msgstr ""
+
+msgid "功能部件设置"
+msgstr ""
+
+msgid "行动按钮设置"
+msgstr ""
+
+msgid "链接分组设置"
+msgstr ""
+
+msgid "联系方式设置"
+msgstr ""
+
+msgid "社交与互动设置"
+msgstr ""
+
+msgid "友情链接设置"
+msgstr ""
+
+msgid "底部版权与备案"
+msgstr ""
+
+msgid "布局与外观样式"
+msgstr ""
+
+msgid "模块背景设置"
+msgstr ""
+
+msgid "间距与高级设置"
+msgstr ""
+
+msgid "主标题设置"
+msgstr ""
+
+msgid "打字标题设置"
+msgstr ""
+
+msgid "标题设置"
+msgstr ""
+
+msgid "副标题设置"
+msgstr ""
+
+msgid "描述文案设置"
+msgstr ""
+
+msgid "按钮与操作设置"
+msgstr ""
+
+msgid "悬浮卡片设置"
+msgstr ""
+
+msgid "媒体展示设置"
+msgstr ""
+
+msgid "内容与卡片组件"
+msgstr ""
+
+msgid "模板与布局设置"
+msgstr ""
+
+msgid "其他设置"
+msgstr ""
+
+msgid "输入计算结果"
+msgstr ""
+
+msgid "验证"
+msgstr ""
+
+msgid "已通过"
+msgstr ""
+
+msgid "换一题"
+msgstr ""
+
+msgid "正在加载算术题..."
+msgstr ""
+
+msgid "题目加载失败，点击刷新重试"
+msgstr ""
+
+msgid "请输入计算结果"
+msgstr ""
+
+msgid "算术验证码图片"
+msgstr ""
+
+msgid "请输入计算结果并点击验证"
+msgstr ""
+
+msgid "展开 "
+msgstr ""
+
+msgid "收起 "
+msgstr ""
+
+msgid "子菜单"
+msgstr ""
+
+msgid "[警告] "
+msgstr ""
+
+msgid "[错误] "
+msgstr ""
+
+msgid "正在执行安全清理与校准，请稍候..."
+msgstr ""
+
+msgid "清理完成！"
+msgstr ""
+
+msgid "请求异常，请刷新后重试"
+msgstr ""
+
+msgid "操作失败，请稍后再试"
+msgstr ""
+
+msgid "正在执行轻量体检..."
+msgstr ""
+
+msgid "正在清除临时结果..."
+msgstr ""
+
+msgid "请先输入要推送的URL"
+msgstr ""
+
+msgid "正在重试失败内容..."
+msgstr ""
+
+msgid "正在推送历史内容..."
+msgstr ""
+
+msgid "批量推送完成"
+msgstr ""
+
+msgid "批量推送失败"
+msgstr ""
+
+msgid "批量推送失败，请稍后再试"
+msgstr ""
+
+msgid "排版 "
+msgstr ""
+
+msgid "布局 "
+msgstr ""
+
+msgid "组件 "
+msgstr ""
+
+msgid " 副本"
+msgstr ""
+
+msgid "交互"
+msgstr ""
+
+msgid "品牌辅助"
+msgstr ""
+
+msgid "区块"
+msgstr ""
+
+msgid "高亮"
+msgstr ""
+
+msgid "入口"
+msgstr ""
+
+msgid "整站可读性"
+msgstr ""
+
+msgid "辅助信息"
+msgstr ""
+
+msgid "说明文字"
+msgstr ""
+
+msgid "整站背景"
+msgstr ""
+
+msgid "分隔"
+msgstr ""
+
+msgid "暗色"
+msgstr ""
+
+msgid "导语"
+msgstr ""
+
+msgid "区块标题"
+msgstr ""
+
+msgid "卡片标题"
+msgstr ""
+
+msgid "次级标题"
+msgstr ""
+
+msgid "微标题"
+msgstr ""
+
+msgid "移动端"
+msgstr ""
+
+msgid "桌面导航"
+msgstr ""
+
+msgid "容器"
+msgstr ""
+
+msgid "节奏"
+msgstr ""
+
+msgid "栅格"
+msgstr ""
+
+msgid "整站"
+msgstr ""
+
+msgid "页头"
+msgstr ""
+
+msgid "底部导航"
+msgstr ""
+
+msgid "内容卡片"
+msgstr ""
+
+msgid "导航下拉"
+msgstr ""
+
+msgid "交互组件"
+msgstr ""
+
+msgid "弹层"
+msgstr ""
+
+msgid "侧栏"
+msgstr ""
+
+msgid "面包屑"
+msgstr ""
+
+msgid "折叠面板"
+msgstr ""
+
+msgid "徽标"
+msgstr ""
+
+msgid "商品卡片"
+msgstr ""
+
+msgid "整站底部"
+msgstr ""
+
+msgid "可读性"
+msgstr ""
+
+msgid "字体族"
+msgstr ""
+
+msgid "阴影"
+msgstr ""
+
+msgid "轻层级"
+msgstr ""
+
+msgid "组件"
+msgstr ""
+
+msgid "顶部菜单"
+msgstr ""
+
+msgid "顶部透明菜单"
+msgstr ""
+
+msgid "搜索框"
+msgstr ""
+
+msgid "联系电话按钮"
+msgstr ""
+
+msgid "关于我们/联系区域"
+msgstr ""
+
+msgid "友情链接区域"
+msgstr ""
+
+msgid "版权/ICP 备案区域"
+msgstr ""
+
+msgid "ICP/公安备案链接"
+msgstr ""
+
+msgid "CTA 按钮"
+msgstr ""
+
+msgid "搜索框浅色背景上使用了浅色文字"
+msgstr ""
+
+msgid "顶部透明时菜单文字可能看不清"
+msgstr ""
+
+msgid "电话按钮和背景对比不足"
+msgstr ""
+
+msgid "普通按钮文字和背景对比不足"
+msgstr ""
+
+msgid "CTA 按钮文字和背景对比不足"
+msgstr ""
+
+msgid "%s文字对比不足"
+msgstr ""
+
+msgid "%s缺少文字色"
+msgstr ""
+
+msgid "已识别到背景色，但文字色为空。建议补齐为 %s，避免继承到不合适的默认色。"
+msgstr ""
+
+msgid "补齐文字色"
+msgstr ""
+
+msgid "当前对比度约 %1$s:1，建议改成 %2$s。"
+msgstr ""
+
+msgid "一键修复"
+msgstr ""
+
+msgid "底部波浪还是默认黑色"
+msgstr ""
+
+msgid "黑色波浪很容易和页面风格脱节，也可能压住页脚。建议改成由页面主色生成的浅色波浪。"
+msgstr ""
+
+msgid "修复波浪色"
+msgstr ""
+
+msgid "底部波浪和页脚背景太接近"
+msgstr ""
+
+msgid "波浪层次不明显，用户会误以为底部被糊成一块。建议换成更浅的主色衍生色。"
+msgstr ""
+
+msgid "优化波浪色"
+msgstr ""
+
+msgid "CTA 按钮还像默认色"
+msgstr ""
+
+msgid "CTA 颜色没有跟随页面主色或辅助色，页面风格会显得不统一。"
+msgstr ""
+
+msgid "同步 CTA 色"
+msgstr ""
+
+msgid "CTA 和普通按钮区分不明显"
+msgstr ""
+
+msgid "CTA 应该比普通按钮更像行动入口，建议使用页面辅助色并自动匹配文字色。"
+msgstr ""
+
+msgid "强化 CTA"
+msgstr ""
+
+msgid "模块卡片和页面背景太接近"
+msgstr ""
+
+msgid "模块边界会变弱，页面看起来容易发散。建议把页面背景调成主色的浅色底。"
+msgstr ""
+
+msgid "优化页面底色"
+msgstr ""
+
+msgid "红色 %d 项明显看不清"
+msgstr ""
+
+msgid "红色 0 项"
+msgstr ""
+
+msgid "黄色 %d 项建议优化"
+msgstr ""
+
+msgid "黄色 0 项"
+msgstr ""
+
+msgid "提示 %d 项"
+msgstr ""
+
+msgid "当前页面风格比较稳"
+msgstr ""
+
+msgid "没有发现明显看不清或风格脱节的问题。"
+msgstr ""
+
+msgid "当前颜色已经比较稳"
+msgstr ""
+
+msgid "没有找到需要自动修正的字段。"
+msgstr ""
+
+msgid "当前文字色已经比较稳"
+msgstr ""
+
+msgid "没有发现需要自动修正的文字色。"
+msgstr ""
+
+msgid "复制失败"
+msgstr ""

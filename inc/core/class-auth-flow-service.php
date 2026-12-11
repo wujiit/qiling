@@ -83,6 +83,13 @@ class Auth_Flow_Service {
      * @return array<string,mixed>|\WP_Error
      */
     public function handle_login( $request ) {
+        if ( class_exists( 'QS_Rate_Limiter' ) ) {
+            $rate_check = \QS_Rate_Limiter::check_login_request();
+            if ( is_wp_error( $rate_check ) ) {
+                return $rate_check;
+            }
+        }
+
         $raw_username = isset( $request['username'] ) ? trim( wp_unslash( (string) $request['username'] ) ) : '';
         $username = '' !== $raw_username ? sanitize_user( $raw_username ) : '';
         $password = isset( $request['password'] ) ? $request['password'] : '';
@@ -99,11 +106,6 @@ class Auth_Flow_Service {
             return new \WP_Error( 'login_required_fields_missing', __( '请填写用户名和密码', 'qiling' ) );
         }
 
-        $rate_check = $this->check_rate_limit( 'login', 5, 60 );
-        if ( $rate_check !== true ) {
-            return new \WP_Error( 'login_rate_limited', (string) $rate_check );
-        }
-
         $credentials = array(
             'user_login'    => $username,
             'user_password' => $password,
@@ -113,6 +115,9 @@ class Auth_Flow_Service {
         $user = wp_signon( $credentials );
 
         if ( is_wp_error( $user ) ) {
+            if ( in_array( $user->get_error_code(), [ 'qs_login_request_rate_limited', 'qs_login_attempts_locked' ], true ) ) {
+                return $user;
+            }
             do_action( 'developer_starter_auth_login_failed', $username, $user, developer_starter_resolve_client_ip( $this->client_ip_callback ) );
             return new \WP_Error( 'login_failed', __( '用户名或密码错误', 'qiling' ) );
         }
@@ -144,6 +149,13 @@ class Auth_Flow_Service {
      * @return array<string,mixed>|\WP_Error
      */
     public function handle_register( $request ) {
+        if ( class_exists( 'QS_Rate_Limiter' ) ) {
+            $rate_check = \QS_Rate_Limiter::check_registration_request();
+            if ( is_wp_error( $rate_check ) ) {
+                return $rate_check;
+            }
+        }
+
         if ( ! get_option( 'users_can_register' ) ) {
             return new \WP_Error( 'registration_closed', __( '网站已关闭注册功能', 'qiling' ) );
         }
@@ -172,11 +184,6 @@ class Auth_Flow_Service {
 
         if ( '' === $username || '' === $email || '' === (string) $password ) {
             return new \WP_Error( 'register_required_fields_missing', __( '请填写所有必填项', 'qiling' ) );
-        }
-
-        $rate_check = $this->check_rate_limit( 'register', 3, 3600 );
-        if ( $rate_check !== true ) {
-            return new \WP_Error( 'register_rate_limited', (string) $rate_check );
         }
 
         if ( strlen( $username ) < 3 ) {
@@ -304,6 +311,10 @@ class Auth_Flow_Service {
      * @return array<string,mixed>|\WP_Error
      */
     public function handle_forgot_password( $request ) {
+        if ( function_exists( 'developer_starter_is_forgot_password_enabled' ) && ! developer_starter_is_forgot_password_enabled() ) {
+            return new \WP_Error( 'forgot_password_disabled', __( '本站已关闭找回密码功能', 'qiling' ) );
+        }
+
         $email = isset( $request['email'] ) ? sanitize_email( wp_unslash( (string) $request['email'] ) ) : '';
         do_action( 'developer_starter_auth_before_forgot_password', $email, developer_starter_resolve_client_ip( $this->client_ip_callback ), $this->get_safe_hook_request_payload() );
 
@@ -431,6 +442,10 @@ class Auth_Flow_Service {
      * @return array<string,mixed>|\WP_Error
      */
     public function handle_reset_password( $request ) {
+        if ( function_exists( 'developer_starter_is_forgot_password_enabled' ) && ! developer_starter_is_forgot_password_enabled() ) {
+            return new \WP_Error( 'forgot_password_disabled', __( '本站已关闭找回密码功能', 'qiling' ) );
+        }
+
         $key = isset( $request['key'] ) ? sanitize_text_field( wp_unslash( (string) $request['key'] ) ) : '';
         $login = isset( $request['login'] ) ? sanitize_user( wp_unslash( (string) $request['login'] ) ) : '';
         $password = isset( $request['password'] ) ? $request['password'] : '';
@@ -463,8 +478,14 @@ class Auth_Flow_Service {
 
         reset_password( $user, $password );
 
-        $login_page_id = $this->get_option( 'login_page_id', '' );
-        $redirect = $login_page_id ? get_permalink( $login_page_id ) : wp_login_url();
+        if ( function_exists( 'developer_starter_is_auth_modal_only_enabled' ) && developer_starter_is_auth_modal_only_enabled() ) {
+            $redirect = function_exists( 'developer_starter_get_modal_auth_redirect_url' )
+                ? developer_starter_get_modal_auth_redirect_url( 'login' )
+                : add_query_arg( 'ds_auth', 'login', home_url( '/' ) );
+        } else {
+            $login_page_id = $this->get_option( 'login_page_id', '' );
+            $redirect = $login_page_id ? get_permalink( $login_page_id ) : wp_login_url();
+        }
         $redirect = apply_filters( 'developer_starter_auth_reset_password_redirect', $redirect, $user );
 
         do_action( 'developer_starter_auth_reset_password_success', $user, developer_starter_resolve_client_ip( $this->client_ip_callback ) );
@@ -598,7 +619,7 @@ class Auth_Flow_Service {
 
         $captcha = isset( $request['captcha_verified'] ) ? $request['captcha_verified'] : '';
         if ( ! $this->consume_captcha_token( $captcha ) ) {
-            return new \WP_Error( 'captcha_required', __( '请完成滑动验证', 'qiling' ) );
+            return new \WP_Error( 'captcha_required', __( '请完成安全验证', 'qiling' ) );
         }
 
         return true;

@@ -120,9 +120,13 @@ trait Admin_Settings_Field_Render_Design_Presets_Trait {
             'customUntitled' => __( '未命名自定义预设', 'qiling' ),
             'snapshotSummary' => __( '排版 %1$d · 布局 %2$d · 组件 %3$d', 'qiling' ),
             'snapshotEmpty' => __( '当前仅保存了颜色；可使用上方按钮保存完整效果。', 'qiling' ),
+            'snapshotTypographyPrefix' => __( '排版 ', 'qiling' ),
+            'snapshotLayoutPrefix'     => __( '布局 ', 'qiling' ),
+            'snapshotComponentsPrefix' => __( '组件 ', 'qiling' ),
             'snapshotSynced' => __( '已收下当前站点的排版、布局和组件效果。', 'qiling' ),
             'captureSaved' => __( '已新建一张“当前站点风格”预设卡，保存后生效。', 'qiling' ),
             'defaultPresetLabel' => __( '我的站点风格', 'qiling' ),
+            'copySuffix' => __( ' 副本', 'qiling' ),
         );
         $preset_select_selector = wp_json_encode( 'select[name="' . $option_name . '[design_preset]"]' );
 
@@ -423,7 +427,7 @@ trait Admin_Settings_Field_Render_Design_Presets_Trait {
                 }
                 if (!seed._keepLabel) {
                     seed = Object.assign({}, seed, {
-                        label: seed.label ? String(seed.label) + " 副本" : (messages.defaultPresetLabel || "我的站点风格")
+                        label: seed.label ? String(seed.label) + (messages.copySuffix || " 副本") : (messages.defaultPresetLabel || "我的站点风格")
                     });
                 }
                 return applyPresetSeed(card, seed);
@@ -1355,13 +1359,13 @@ trait Admin_Settings_Field_Render_Design_Presets_Trait {
                     var spacingMeta = panel.querySelector("[data-ds-layout-meta='spacing']");
                     var gapMeta = panel.querySelector("[data-ds-layout-meta='gap']");
                     if (containerMeta) {
-                        containerMeta.textContent = "容器 " + (container || "-");
+                        containerMeta.textContent = <?php echo wp_json_encode( __( '容器 ', 'qiling' ) ); ?> + (container || "-");
                     }
                     if (spacingMeta) {
-                        spacingMeta.textContent = "区块 " + (spacing || "-");
+                        spacingMeta.textContent = <?php echo wp_json_encode( __( '区块 ', 'qiling' ) ); ?> + (spacing || "-");
                     }
                     if (gapMeta) {
-                        gapMeta.textContent = "栅格 " + (gap || "-");
+                        gapMeta.textContent = <?php echo wp_json_encode( __( '栅格 ', 'qiling' ) ); ?> + (gap || "-");
                     }
                 });
             }

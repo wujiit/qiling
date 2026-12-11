@@ -959,6 +959,16 @@ add_action( 'wp_head', 'developer_starter_output_custom_font_preload', 1 );
 
 /**
  * W3C 标准推测性即时预渲染 (Speculation Rules) 与 0ms 秒开悬停预取
+ *
+ * 双轨输出：
+ * 1. <script type="speculationrules"> 交给原生支持该 API 的浏览器做预渲染；
+ * 2. 紧随其后的内联兜底脚本仅在浏览器不支持原生 API 时接管，
+ *    通过 pointerover + <link rel="prefetch"> 模拟秒开。
+ *
+ * 维护须知：兜底脚本的排除项数组必须是「正则字面量」（以 / 起始、以 / 结束），
+ * 且需与下方 $rules 的 href_matches 排除清单保持一致。漏写起始斜杠会把
+ * \.pdf$/i 解析成裸转义序列 \.，Firefox 抛出 SyntaxError: invalid escape sequence
+ * 并终止整段脚本，悬停预取随即静默失效（控制台无其它报错，排查成本极高）。
  */
 function developer_starter_output_speculation_rules() {
     if ( is_admin() || is_feed() ) {
@@ -1014,7 +1024,10 @@ function developer_starter_output_speculation_rules() {
     (function(){
         if(HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){return;}
         var p=new Set(),t=null;
-        var ex=[/\/wp-admin\//,/\/wp-login\.php/,/logout/,/add-to-cart/,/action=/,/preview=/,\.pdf$/i,\.zip$/i];
+        // 排除清单，与上方 speculationrules 的 href_matches 逐项对应（后台 / 登录 / 动态操作 / 预览 / 附件）。
+        // 每项必须是完整正则字面量（以 / 起始、以 / 结束）：漏写起始 / 会让 \.pdf$/i 变成非法转义 \.，
+        // Firefox 抛 SyntaxError: invalid escape sequence，整段兜底脚本终止执行且无其它报错。
+        var ex=[/\/wp-admin\//,/\/wp-login\.php/,/logout/,/add-to-cart/,/action=/,/preview=/,/\.pdf$/i,/\.zip$/i,/\.rar$/i];
         function shouldPrefetch(u){
             if(!u||p.has(u)||p.size>15)return false;
             try{

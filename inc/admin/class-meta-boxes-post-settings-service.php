@@ -1743,17 +1743,75 @@ class Meta_Boxes_Post_Settings_Service {
             previewData.currentVars = previewData.currentVars && typeof previewData.currentVars === 'object' ? previewData.currentVars : {};
             previewData.presetVars = previewData.presetVars && typeof previewData.presetVars === 'object' ? previewData.presetVars : {};
             var lastAuditItems = [];
+            var visualMessages = <?php
+            echo wp_json_encode(
+                array(
+                    'pairHeaderMenu'        => __( '顶部菜单', 'qiling' ),
+                    'pairTransparentHeader' => __( '顶部透明菜单', 'qiling' ),
+                    'pairSearchBox'         => __( '搜索框', 'qiling' ),
+                    'pairPhoneButton'       => __( '联系电话按钮', 'qiling' ),
+                    'pairFooterMain'        => __( '关于我们/联系区域', 'qiling' ),
+                    'pairFooterFriend'      => __( '友情链接区域', 'qiling' ),
+                    'pairFooterBottom'      => __( '版权/ICP 备案区域', 'qiling' ),
+                    'pairFooterFilingLink'  => __( 'ICP/公安备案链接', 'qiling' ),
+                    'pairNormalButton'      => __( '普通按钮', 'qiling' ),
+                    'pairCtaButton'         => __( 'CTA 按钮', 'qiling' ),
+                    'auditSearchLight'      => __( '搜索框浅色背景上使用了浅色文字', 'qiling' ),
+                    'auditTransparent'      => __( '顶部透明时菜单文字可能看不清', 'qiling' ),
+                    'auditPhoneContrast'    => __( '电话按钮和背景对比不足', 'qiling' ),
+                    'auditNormalBtnContrast' => __( '普通按钮文字和背景对比不足', 'qiling' ),
+                    'auditCtaBtnContrast'   => __( 'CTA 按钮文字和背景对比不足', 'qiling' ),
+                    'auditPairContrast'     => __( '%s文字对比不足', 'qiling' ),
+                    'missingFgTitle'        => __( '%s缺少文字色', 'qiling' ),
+                    'missingFgDetail'       => __( '已识别到背景色，但文字色为空。建议补齐为 %s，避免继承到不合适的默认色。', 'qiling' ),
+                    'missingFgAction'       => __( '补齐文字色', 'qiling' ),
+                    'contrastDetail'        => __( '当前对比度约 %1$s:1，建议改成 %2$s。', 'qiling' ),
+                    'fixOneClick'           => __( '一键修复', 'qiling' ),
+                    'waveBlackTitle'        => __( '底部波浪还是默认黑色', 'qiling' ),
+                    'waveBlackDetail'       => __( '黑色波浪很容易和页面风格脱节，也可能压住页脚。建议改成由页面主色生成的浅色波浪。', 'qiling' ),
+                    'waveBlackAction'       => __( '修复波浪色', 'qiling' ),
+                    'waveCloseTitle'        => __( '底部波浪和页脚背景太接近', 'qiling' ),
+                    'waveCloseDetail'       => __( '波浪层次不明显，用户会误以为底部被糊成一块。建议换成更浅的主色衍生色。', 'qiling' ),
+                    'waveCloseAction'       => __( '优化波浪色', 'qiling' ),
+                    'ctaDefaultTitle'       => __( 'CTA 按钮还像默认色', 'qiling' ),
+                    'ctaDefaultDetail'      => __( 'CTA 颜色没有跟随页面主色或辅助色，页面风格会显得不统一。', 'qiling' ),
+                    'ctaDefaultAction'      => __( '同步 CTA 色', 'qiling' ),
+                    'ctaSameTitle'          => __( 'CTA 和普通按钮区分不明显', 'qiling' ),
+                    'ctaSameDetail'         => __( 'CTA 应该比普通按钮更像行动入口，建议使用页面辅助色并自动匹配文字色。', 'qiling' ),
+                    'ctaSameAction'         => __( '强化 CTA', 'qiling' ),
+                    'surfaceCloseTitle'     => __( '模块卡片和页面背景太接近', 'qiling' ),
+                    'surfaceCloseDetail'    => __( '模块边界会变弱，页面看起来容易发散。建议把页面背景调成主色的浅色底。', 'qiling' ),
+                    'surfaceCloseAction'    => __( '优化页面底色', 'qiling' ),
+                    'chipRedMany'           => __( '红色 %d 项明显看不清', 'qiling' ),
+                    'chipRedZero'           => __( '红色 0 项', 'qiling' ),
+                    'chipYellowMany'        => __( '黄色 %d 项建议优化', 'qiling' ),
+                    'chipYellowZero'        => __( '黄色 0 项', 'qiling' ),
+                    'chipTipsMany'          => __( '提示 %d 项', 'qiling' ),
+                    'auditOkTitle'          => __( '当前页面风格比较稳', 'qiling' ),
+                    'auditOkDetail'         => __( '没有发现明显看不清或风格脱节的问题。', 'qiling' ),
+                    'fixNoneTitle'          => __( '当前颜色已经比较稳', 'qiling' ),
+                    'fixNoneDetail'         => __( '没有找到需要自动修正的字段。', 'qiling' ),
+                    'textOkTitle'           => __( '当前文字色已经比较稳', 'qiling' ),
+                    'textOkDetail'          => __( '没有发现需要自动修正的文字色。', 'qiling' ),
+                    'copied'                => __( '已复制', 'qiling' ),
+                    'copyFailed'            => __( '复制失败', 'qiling' ),
+                )
+            );
+            ?>;
+            function vMsg(key, fallback) {
+                return (visualMessages && visualMessages[key]) ? String(visualMessages[key]) : fallback;
+            }
             var pairs = [
-                { id: 'header_menu', label: '顶部菜单', bg: 'header.background', fg: 'header.text' },
-                { id: 'transparent_header', label: '顶部透明菜单', bg: 'colors.background', fg: 'header.transparent_text' },
-                { id: 'search_box', label: '搜索框', bg: 'header.search_bg', fg: 'header.search_text', placeholder: 'header.search_placeholder', icon: 'header.search_icon' },
-                { id: 'phone_button', label: '联系电话按钮', bg: 'header.phone_bg', fg: 'header.phone_text' },
-                { id: 'footer_main', label: '关于我们/联系区域', bg: 'footer.background', fg: 'footer.text' },
-                { id: 'footer_friend', label: '友情链接区域', bg: 'footer.friend_background', fg: 'footer.friend_text' },
-                { id: 'footer_bottom', label: '版权/ICP 备案区域', bg: 'footer.bottom_background', fg: 'footer.bottom_text' },
-                { id: 'footer_filing_link', label: 'ICP/公安备案链接', bg: 'footer.bottom_background', fg: 'footer.bottom_link' },
-                { id: 'normal_button', label: '普通按钮', bg: 'buttons.background', fg: 'buttons.text' },
-                { id: 'cta_button', label: 'CTA 按钮', bg: 'buttons.hover_background', fg: 'buttons.hover_text' }
+                { id: 'header_menu', label: vMsg('pairHeaderMenu', '顶部菜单'), bg: 'header.background', fg: 'header.text' },
+                { id: 'transparent_header', label: vMsg('pairTransparentHeader', '顶部透明菜单'), bg: 'colors.background', fg: 'header.transparent_text' },
+                { id: 'search_box', label: vMsg('pairSearchBox', '搜索框'), bg: 'header.search_bg', fg: 'header.search_text', placeholder: 'header.search_placeholder', icon: 'header.search_icon' },
+                { id: 'phone_button', label: vMsg('pairPhoneButton', '联系电话按钮'), bg: 'header.phone_bg', fg: 'header.phone_text' },
+                { id: 'footer_main', label: vMsg('pairFooterMain', '关于我们/联系区域'), bg: 'footer.background', fg: 'footer.text' },
+                { id: 'footer_friend', label: vMsg('pairFooterFriend', '友情链接区域'), bg: 'footer.friend_background', fg: 'footer.friend_text' },
+                { id: 'footer_bottom', label: vMsg('pairFooterBottom', '版权/ICP 备案区域'), bg: 'footer.bottom_background', fg: 'footer.bottom_text' },
+                { id: 'footer_filing_link', label: vMsg('pairFooterFilingLink', 'ICP/公安备案链接'), bg: 'footer.bottom_background', fg: 'footer.bottom_link' },
+                { id: 'normal_button', label: vMsg('pairNormalButton', '普通按钮'), bg: 'buttons.background', fg: 'buttons.text' },
+                { id: 'cta_button', label: vMsg('pairCtaButton', 'CTA 按钮'), bg: 'buttons.hover_background', fg: 'buttons.hover_text' }
             ];
             var cssVarMap = {
                 'colors.primary': ['--qiling-page-primary', '--qiling-page-accent', '--color-primary'],
@@ -2432,21 +2490,21 @@ class Meta_Boxes_Post_Settings_Service {
 
             function getAuditTitle(pair, ratio, bgColor, fgColor) {
                 if (pair.id === 'search_box' && isLightColor(bgColor) && isNearWhite(fgColor)) {
-                    return '搜索框浅色背景上使用了浅色文字';
+                    return vMsg('auditSearchLight', '搜索框浅色背景上使用了浅色文字');
                 }
                 if (pair.id === 'transparent_header') {
-                    return '顶部透明时菜单文字可能看不清';
+                    return vMsg('auditTransparent', '顶部透明时菜单文字可能看不清');
                 }
                 if (pair.id === 'phone_button') {
-                    return '电话按钮和背景对比不足';
+                    return vMsg('auditPhoneContrast', '电话按钮和背景对比不足');
                 }
                 if (pair.id === 'normal_button') {
-                    return '普通按钮文字和背景对比不足';
+                    return vMsg('auditNormalBtnContrast', '普通按钮文字和背景对比不足');
                 }
                 if (pair.id === 'cta_button') {
-                    return 'CTA 按钮文字和背景对比不足';
+                    return vMsg('auditCtaBtnContrast', 'CTA 按钮文字和背景对比不足');
                 }
-                return pair.label + '文字对比不足';
+                return vMsg('auditPairContrast', '%s文字对比不足').replace('%s', pair.label);
             }
 
             function buildContrastAuditItem(pair) {
@@ -2462,9 +2520,9 @@ class Meta_Boxes_Post_Settings_Service {
                     return {
                         id: 'missing_' + pair.id,
                         type: 'warning',
-                        title: pair.label + '缺少文字色',
-                        detail: '已识别到背景色，但文字色为空。建议补齐为 ' + preferredTextColor(bgColor) + '，避免继承到不合适的默认色。',
-                        actionLabel: '补齐文字色',
+                        title: vMsg('missingFgTitle', '%s缺少文字色').replace('%s', pair.label),
+                        detail: vMsg('missingFgDetail', '已识别到背景色，但文字色为空。建议补齐为 %s，避免继承到不合适的默认色。').replace('%s', preferredTextColor(bgColor)),
+                        actionLabel: vMsg('missingFgAction', '补齐文字色'),
                         fix: function() {
                             return repairReadablePair(pair);
                         }
@@ -2483,8 +2541,8 @@ class Meta_Boxes_Post_Settings_Service {
                     id: 'contrast_' + pair.id,
                     type: ratio < 3 ? 'danger' : 'warning',
                     title: getAuditTitle(pair, ratio, bgColor, fgColor),
-                    detail: '当前对比度约 ' + ratio.toFixed(1) + ':1，建议改成 ' + preferredTextColor(bgColor) + '。',
-                    actionLabel: '一键修复',
+                    detail: vMsg('contrastDetail', '当前对比度约 %1$s:1，建议改成 %2$s。').replace('%1$s', ratio.toFixed(1)).replace('%2$s', preferredTextColor(bgColor)),
+                    actionLabel: vMsg('fixOneClick', '一键修复'),
                     fix: function() {
                         return repairReadablePair(pair);
                     }
@@ -2501,18 +2559,18 @@ class Meta_Boxes_Post_Settings_Service {
                     items.push({
                         id: 'footer_wave_black',
                         type: 'danger',
-                        title: '底部波浪还是默认黑色',
-                        detail: '黑色波浪很容易和页面风格脱节，也可能压住页脚。建议改成由页面主色生成的浅色波浪。',
-                        actionLabel: '修复波浪色',
+                        title: vMsg('waveBlackTitle', '底部波浪还是默认黑色'),
+                        detail: vMsg('waveBlackDetail', '黑色波浪很容易和页面风格脱节，也可能压住页脚。建议改成由页面主色生成的浅色波浪。'),
+                        actionLabel: vMsg('waveBlackAction', '修复波浪色'),
                         fix: repairFooterWave
                     });
                 } else if (footerBg && waveColor && colorsAreClose(footerBg, waveColor)) {
                     items.push({
                         id: 'footer_wave_close',
                         type: 'warning',
-                        title: '底部波浪和页脚背景太接近',
-                        detail: '波浪层次不明显，用户会误以为底部被糊成一块。建议换成更浅的主色衍生色。',
-                        actionLabel: '优化波浪色',
+                        title: vMsg('waveCloseTitle', '底部波浪和页脚背景太接近'),
+                        detail: vMsg('waveCloseDetail', '波浪层次不明显，用户会误以为底部被糊成一块。建议换成更浅的主色衍生色。'),
+                        actionLabel: vMsg('waveCloseAction', '优化波浪色'),
                         fix: repairFooterWave
                     });
                 }
@@ -2534,9 +2592,9 @@ class Meta_Boxes_Post_Settings_Service {
                     items.push({
                         id: 'cta_default_color',
                         type: 'warning',
-                        title: 'CTA 按钮还像默认色',
-                        detail: 'CTA 颜色没有跟随页面主色或辅助色，页面风格会显得不统一。',
-                        actionLabel: '同步 CTA 色',
+                        title: vMsg('ctaDefaultTitle', 'CTA 按钮还像默认色'),
+                        detail: vMsg('ctaDefaultDetail', 'CTA 颜色没有跟随页面主色或辅助色，页面风格会显得不统一。'),
+                        actionLabel: vMsg('ctaDefaultAction', '同步 CTA 色'),
                         fix: repairCtaButton
                     });
                 }
@@ -2544,9 +2602,9 @@ class Meta_Boxes_Post_Settings_Service {
                     items.push({
                         id: 'cta_same_as_normal',
                         type: 'warning',
-                        title: 'CTA 和普通按钮区分不明显',
-                        detail: 'CTA 应该比普通按钮更像行动入口，建议使用页面辅助色并自动匹配文字色。',
-                        actionLabel: '强化 CTA',
+                        title: vMsg('ctaSameTitle', 'CTA 和普通按钮区分不明显'),
+                        detail: vMsg('ctaSameDetail', 'CTA 应该比普通按钮更像行动入口，建议使用页面辅助色并自动匹配文字色。'),
+                        actionLabel: vMsg('ctaSameAction', '强化 CTA'),
                         fix: repairCtaButton
                     });
                 }
@@ -2569,9 +2627,9 @@ class Meta_Boxes_Post_Settings_Service {
                     items.push({
                         id: 'module_surface_close',
                         type: 'warning',
-                        title: '模块卡片和页面背景太接近',
-                        detail: '模块边界会变弱，页面看起来容易发散。建议把页面背景调成主色的浅色底。',
-                        actionLabel: '优化页面底色',
+                        title: vMsg('surfaceCloseTitle', '模块卡片和页面背景太接近'),
+                        detail: vMsg('surfaceCloseDetail', '模块边界会变弱，页面看起来容易发散。建议把页面背景调成主色的浅色底。'),
+                        actionLabel: vMsg('surfaceCloseAction', '优化页面底色'),
                         fix: repairModuleSurface
                     });
                 }
@@ -2603,10 +2661,10 @@ class Meta_Boxes_Post_Settings_Service {
                 var chips = [];
                 auditSummary.innerHTML = '';
 
-                chips.push(red ? '红色 ' + red + ' 项明显看不清' : '红色 0 项');
-                chips.push(yellow ? '黄色 ' + yellow + ' 项建议优化' : '黄色 0 项');
+                chips.push(red ? vMsg('chipRedMany', '红色 %d 项明显看不清').replace('%d', red) : vMsg('chipRedZero', '红色 0 项'));
+                chips.push(yellow ? vMsg('chipYellowMany', '黄色 %d 项建议优化').replace('%d', yellow) : vMsg('chipYellowZero', '黄色 0 项'));
                 if (tips) {
-                    chips.push('提示 ' + tips + ' 项');
+                    chips.push(vMsg('chipTipsMany', '提示 %d 项').replace('%d', tips));
                 }
 
                 chips.forEach(function(text) {
@@ -2631,8 +2689,8 @@ class Meta_Boxes_Post_Settings_Service {
                     displayItems.push({
                         id: 'ok',
                         type: 'ok',
-                        title: '当前页面风格比较稳',
-                        detail: '没有发现明显看不清或风格脱节的问题。'
+                        title: vMsg('auditOkTitle', '当前页面风格比较稳'),
+                        detail: vMsg('auditOkDetail', '没有发现明显看不清或风格脱节的问题。')
                     });
                 }
 
@@ -2654,7 +2712,7 @@ class Meta_Boxes_Post_Settings_Service {
                         button.type = 'button';
                         button.className = 'button button-secondary';
                         button.setAttribute('data-qiling-page-visual-audit-fix', item.id);
-                        button.textContent = item.actionLabel || '一键修复';
+                        button.textContent = item.actionLabel || vMsg('fixOneClick', '一键修复');
                         li.appendChild(button);
                     }
 
@@ -2683,7 +2741,7 @@ class Meta_Boxes_Post_Settings_Service {
                 applyLivePreview();
                 syncBlockEditorMeta();
                 if (!changed) {
-                    renderAudit([{ type: 'ok', title: '当前颜色已经比较稳', detail: '没有找到需要自动修正的字段。' }]);
+                    renderAudit([{ type: 'ok', title: vMsg('fixNoneTitle', '当前颜色已经比较稳'), detail: vMsg('fixNoneDetail', '没有找到需要自动修正的字段。') }]);
                 }
             }
 
@@ -2709,7 +2767,7 @@ class Meta_Boxes_Post_Settings_Service {
                 applyLivePreview();
                 syncBlockEditorMeta();
                 if (!changed) {
-                    renderAudit([{ type: 'ok', title: '当前文字色已经比较稳', detail: '没有发现需要自动修正的文字色。' }]);
+                    renderAudit([{ type: 'ok', title: vMsg('textOkTitle', '当前文字色已经比较稳'), detail: vMsg('textOkDetail', '没有发现需要自动修正的文字色。') }]);
                 }
             }
 
@@ -2776,7 +2834,7 @@ class Meta_Boxes_Post_Settings_Service {
                     var text = String(exportText.value || '');
                     var originalText = copyExportButton.textContent;
                     var done = function(success) {
-                        copyExportButton.textContent = success ? '已复制' : '复制失败';
+                        copyExportButton.textContent = success ? vMsg('copied', '已复制') : vMsg('copyFailed', '复制失败');
                         setTimeout(function() {
                             copyExportButton.textContent = originalText;
                         }, 1400);

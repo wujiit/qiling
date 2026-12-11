@@ -43,15 +43,24 @@
         return !!(api && typeof api.isAliyunProvider === 'function' && api.isAliyunProvider());
     }
 
+    function isMathProvider() {
+        var api = getProviderApi();
+        return !!(api && typeof api.isMathProvider === 'function' && api.isMathProvider());
+    }
+
+    function isCustomProvider() {
+        return isAliyunProvider() || isMathProvider();
+    }
+
     function ensureProviderReady() {
         var globalData = (typeof developerStarterData !== 'undefined') ? developerStarterData : {};
         var captchaData = globalData.captcha || {};
         var provider = String((i18n && i18n.provider) || captchaData.provider || 'theme');
 
-        if (provider !== 'aliyun') {
+        if (provider !== 'aliyun' && provider !== 'math') {
             return Promise.resolve(false);
         }
-        if (isAliyunProvider()) {
+        if (isCustomProvider()) {
             return Promise.resolve(true);
         }
 
@@ -68,7 +77,7 @@
 
         return window.DSLoadScriptOnce(providerScript, 'data-ds-captcha-provider-script')
             .then(function () {
-                return isAliyunProvider();
+                return isCustomProvider();
             })
             .catch(function () {
                 return false;
@@ -132,6 +141,12 @@
                     + '  <div class="ds-search-aliyun-container slider-captcha" id="ds-search-aliyun-captcha"></div>'
                     + '  <input type="hidden" id="ds-search-aliyun-verified" value="false" class="captcha-verified-input" />'
                     + '</div>';
+            } else if (isMathProvider()) {
+                captchaBody = ''
+                    + '<div class="ds-search-math-wrap">'
+                    + '  <div class="ds-search-math-container slider-captcha" id="ds-search-math-captcha"></div>'
+                    + '  <input type="hidden" id="ds-search-math-verified" value="false" class="captcha-verified-input" />'
+                    + '</div>';
             } else {
                 captchaBody = ''
                     + '<div class="ds-search-slider-container">'
@@ -162,7 +177,7 @@
                 }
             });
 
-            if (isAliyunProvider()) {
+            if (isCustomProvider()) {
                 return;
             }
 
@@ -244,10 +259,53 @@
             });
         },
 
+        mountMathCaptcha: function() {
+            if (!isMathProvider()) {
+                return;
+            }
+
+            var self = this;
+            var api = getProviderApi();
+            var container = document.getElementById('ds-search-math-captcha');
+            var verifiedInput = document.getElementById('ds-search-math-verified');
+
+            if (!container || !verifiedInput || !api || typeof api.attachMathCaptcha !== 'function') {
+                return;
+            }
+
+            api.attachMathCaptcha(container, {
+                verifiedInput: verifiedInput,
+                sceneType: 'search',
+                challengeAction: String(text('challengeAction', 'developer_starter_captcha_challenge')),
+                verifyAction: String(text('verifyAction', 'developer_starter_captcha_verify')),
+                nonceGetter: function() {
+                    var globalData = (typeof developerStarterData !== 'undefined') ? developerStarterData : {};
+                    var captchaData = globalData.captcha || {};
+                    return String((i18n && i18n.verifyNonce) || captchaData.verifyNonce || globalData.authNonce || '');
+                },
+                placeholderText: text('mathPlaceholder', '输入计算结果'),
+                verifyButtonText: text('mathVerifyButton', '验证'),
+                verifiedButtonText: text('mathVerifiedButton', '已通过'),
+                refreshLabelText: text('mathRefreshLabel', '换一题'),
+                loadingText: text('mathLoadingText', '正在加载算术题...'),
+                loadFailedText: text('mathLoadFailedText', '题目加载失败，点击刷新重试'),
+                emptyErrorText: text('mathEmptyError', '请输入计算结果'),
+                imageAltText: text('mathImageAlt', '算术验证码图片'),
+                waitingText: text('mathWaitingText', '请输入计算结果并点击验证'),
+                verifyingText: text('aliyunVerifyingText', '正在验证...'),
+                successText: text('successText', '验证通过'),
+                failedText: text('aliyunFailedText', '验证失败，请重试'),
+                onVerified: function(token) {
+                    self.currentToken = token || '';
+                    self.verifySuccess();
+                }
+            });
+        },
+
         verifySuccess: function() {
             var self = this;
 
-            if (!isAliyunProvider()) {
+            if (!isCustomProvider()) {
                 var $container = $('.ds-search-slider-container');
                 var $text = $('.ds-search-slider-text');
                 $container.addClass('success');
@@ -259,6 +317,13 @@
                 self.hideModal();
 
                 if (self.currentForm) {
+                    if (self.currentToken) {
+                        var $targetTokenInput = self.currentForm.find('.captcha-verified-input, input[name="captcha_verified"]');
+                        if ($targetTokenInput.length) {
+                            $targetTokenInput.val(self.currentToken);
+                        }
+                    }
+
                     if (self.currentForm.hasClass('ds-enable-captcha') || self.currentForm.hasClass('contact-form') || self.currentForm.attr('id') === 'ds-contact-form') {
                         if (self.currentForm[0]) {
                             var event = new Event('submit', {
@@ -278,12 +343,14 @@
                         self.currentToken = '';
                         if (isAliyunProvider()) {
                             self.resetAliyun();
+                        } else if (isMathProvider()) {
+                            self.resetMath();
                         } else {
                             self.resetSlider();
                         }
                     }, 1000);
                 }
-            }, isAliyunProvider() ? 0 : 600);
+            }, isAliyunProvider() ? 0 : (isMathProvider() ? 180 : 600));
         },
 
         showModal: function() {
@@ -291,6 +358,8 @@
 
             if (isAliyunProvider()) {
                 this.mountAliyunCaptcha();
+            } else if (isMathProvider()) {
+                this.mountMathCaptcha();
             } else {
                 this.resetSlider();
                 this.startWaitCountdown();
@@ -299,7 +368,7 @@
 
         hideModal: function() {
             $('.ds-search-captcha-overlay').removeClass('active');
-            if (!isAliyunProvider()) {
+            if (!isCustomProvider()) {
                 this.clearWaitTimer();
             }
         },
@@ -308,6 +377,18 @@
             var api = getProviderApi();
             var container = document.getElementById('ds-search-aliyun-captcha');
             var verifiedInput = document.getElementById('ds-search-aliyun-verified');
+
+            if (api && typeof api.resetContainer === 'function' && container) {
+                api.resetContainer(container, verifiedInput || null);
+            } else if (verifiedInput) {
+                verifiedInput.value = 'false';
+            }
+        },
+
+        resetMath: function() {
+            var api = getProviderApi();
+            var container = document.getElementById('ds-search-math-captcha');
+            var verifiedInput = document.getElementById('ds-search-math-verified');
 
             if (api && typeof api.resetContainer === 'function' && container) {
                 api.resetContainer(container, verifiedInput || null);

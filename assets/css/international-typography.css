@@ -69,9 +69,9 @@ body.qiling-lang-ko {
 body.qiling-dir-rtl {
     direction: rtl;
     text-align: start;
-    --qiling-i18n-font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Arabic", "Noto Sans Hebrew", "Noto Sans", Arial, sans-serif;
-    --qiling-i18n-line-height-body: 1.78;
-    --qiling-i18n-line-height-heading: 1.28;
+    --qiling-i18n-font-body: -apple-system, BlinkMacSystemFont, "IBM Plex Sans Arabic", "Cairo", "Tajawal", "Segoe UI", "Noto Sans Arabic", "Noto Sans Hebrew", "Noto Sans", Arial, sans-serif;
+    --qiling-i18n-line-height-body: 1.8;
+    --qiling-i18n-line-height-heading: 1.3;
     --qiling-i18n-word-break: normal;
     --qiling-i18n-overflow-wrap: anywhere;
 }
@@ -81,14 +81,57 @@ body.qiling-dir-rtl :where(input, textarea, select) {
     text-align: start;
 }
 
+/* 外贸询盘表单：电话、邮箱、网址输入框保持 LTR 录入顺序，视觉上保持右对齐 */
+:is([dir="rtl"], body.qiling-dir-rtl) :where(input[type="tel"], input[type="email"], input[type="url"]) {
+    direction: ltr;
+    text-align: right;
+    unicode-bidi: plaintext;
+}
+
 body.qiling-dir-rtl :where(pre, code, kbd, samp, [dir="ltr"]) {
     direction: ltr;
     text-align: left;
     unicode-bidi: isolate;
 }
 
-body.qiling-dir-rtl :where(.swiper, .swiper-wrapper, .swiper-slide) {
+/* 外贸联系方式与关键编号防反转保护：电话、WhatsApp、邮箱、网址、SKU 等强制 LTR 隔离 */
+:is([dir="rtl"], body.qiling-dir-rtl) :where(
+    a[href^="tel:"],
+    a[href^="mailto:"],
+    a[href*="wa.me"],
+    a[href*="whatsapp.com"],
+    a[href*="t.me"],
+    .header-phone span,
+    .mobile-phone-btn span,
+    .footer-contact-value,
+    .about-contact-value,
+    .qiling-ltr-keep
+) {
     direction: ltr;
+    unicode-bidi: isolate;
+}
+
+/* Swiper 容器保持 LTR 防止动态切换时位移计算错乱，但幻灯片内部内容保持 RTL 排版 */
+body.qiling-dir-rtl :where(.swiper, .swiper-wrapper) {
+    direction: ltr;
+}
+
+body.qiling-dir-rtl .swiper-slide {
+    direction: rtl;
+    text-align: start;
+}
+
+/* 方向性箭头/分隔符在 RTL 下水平镜像（非方向性图标如电话、搜索、勾选、播放键不受影响） */
+:is([dir="rtl"], body.qiling-dir-rtl) :where(
+    .breadcrumb-sep,
+    .mobile-cta-btn svg,
+    .ds-bottom-banner-arrow,
+    .pagination .prev svg,
+    .pagination .next svg,
+    .qiling-rtl-flip
+) {
+    display: inline-block;
+    transform: scaleX(-1);
 }
 
 @media (max-width: 720px) {

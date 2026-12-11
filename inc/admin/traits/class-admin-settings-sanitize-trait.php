@@ -1183,7 +1183,7 @@ trait Admin_Settings_Sanitize_Trait {
         }
 
         // 验证码配置：白名单 + 文本清洗
-        if ( isset( $sanitized['captcha_provider'] ) && ! in_array( $sanitized['captcha_provider'], array( 'theme', 'aliyun' ), true ) ) {
+        if ( isset( $sanitized['captcha_provider'] ) && ! in_array( $sanitized['captcha_provider'], array( 'theme', 'math', 'aliyun' ), true ) ) {
             $sanitized['captcha_provider'] = 'theme';
         }
         if ( isset( $sanitized['aliyun_captcha_client_region'] ) && ! in_array( $sanitized['aliyun_captcha_client_region'], array( 'cn', 'sgp' ), true ) ) {

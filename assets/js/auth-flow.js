@@ -305,18 +305,29 @@
         return String(getCaptchaData().provider || 'theme') === 'aliyun';
     }
 
+    function isMathCaptchaProvider() {
+        if (window.DSProviderCaptcha && window.DSProviderCaptcha.isMathProvider) {
+            return !!window.DSProviderCaptcha.isMathProvider();
+        }
+        return String(getCaptchaData().provider || 'theme') === 'math';
+    }
+
+    function isCustomCaptchaProvider() {
+        return isAliyunCaptchaProvider() || isMathCaptchaProvider();
+    }
+
     function ensureCaptchaProvider(scene) {
         if (typeof window.DSLoadCaptchaProvider === 'function') {
             return window.DSLoadCaptchaProvider(scene || 'auth').catch(function () {
                 return false;
             });
         }
-        return Promise.resolve(isAliyunCaptchaProvider());
+        return Promise.resolve(isCustomCaptchaProvider());
     }
 
     function requestCaptchaChallenge(container, options) {
         options = options || {};
-        if (!container || isAliyunCaptchaProvider()) {
+        if (!container || isCustomCaptchaProvider()) {
             return Promise.resolve(false);
         }
 
@@ -405,6 +416,38 @@
                 failedText: text('failedText', 'Verification failed, please try again'),
                 configErrorText: text('configErrorText', '验证码配置不完整'),
                 loadFailedText: text('loadFailedText', '验证码脚本加载失败，请检查网络')
+            });
+        }
+
+        if (isMathCaptchaProvider()) {
+            if (!window.DSProviderCaptcha || !window.DSProviderCaptcha.attachMathCaptcha) {
+                var loadingBox = container.querySelector('.ds-math-captcha-loading span, .ds-math-captcha-loading');
+                if (loadingBox) {
+                    loadingBox.textContent = text('mathLoadFailedText', '算术验证码加载失败，请刷新页面重试');
+                }
+                return Promise.resolve(false);
+            }
+            return window.DSProviderCaptcha.attachMathCaptcha(container, {
+                form: form,
+                verifiedInput: verified,
+                sceneType: options.sceneType || 'auth',
+                nonceGetter: options.nonceGetter || function () {
+                    return getAuthNonce(options);
+                },
+                challengeAction: options.action,
+                verifyAction: options.verifyAction,
+                placeholderText: text('mathPlaceholder', '输入计算结果'),
+                verifyButtonText: text('mathVerifyButton', '验证'),
+                verifiedButtonText: text('mathVerifiedButton', '已通过'),
+                refreshLabelText: text('mathRefreshLabel', '换一题'),
+                loadingText: text('mathLoadingText', '正在加载算术题...'),
+                loadFailedText: text('mathLoadFailedText', '题目加载失败，点击刷新重试'),
+                emptyErrorText: text('mathEmptyError', '请输入计算结果'),
+                imageAltText: text('mathImageAlt', '算术验证码图片'),
+                waitingText: text('mathWaitingText', '请输入计算结果并点击验证'),
+                verifyingText: text('verifyingText', '正在验证...'),
+                successText: text('successText', '验证成功'),
+                failedText: text('failedText', '验证失败，请重试')
             });
         }
 
@@ -565,11 +608,11 @@
         container.dataset.initPending = '1';
         return ensureCaptchaProvider(options.sceneType || 'auth')
             .then(function () {
-                if (!isAliyunCaptchaProvider() && container.dataset.initialized === 'true') {
+                if (!isCustomCaptchaProvider() && container.dataset.initialized === 'true') {
                     return true;
                 }
                 return initCaptcha(container, options).then(function (initialized) {
-                    if (initialized && !isAliyunCaptchaProvider()) {
+                    if (initialized && !isCustomCaptchaProvider()) {
                         container.dataset.initialized = 'true';
                     }
                     return initialized;
@@ -595,7 +638,7 @@
             return;
         }
 
-        if (isAliyunCaptchaProvider() && window.DSProviderCaptcha && window.DSProviderCaptcha.resetContainer) {
+        if (isCustomCaptchaProvider() && window.DSProviderCaptcha && window.DSProviderCaptcha.resetContainer) {
             window.DSProviderCaptcha.resetContainer(container, verified);
             return;
         }

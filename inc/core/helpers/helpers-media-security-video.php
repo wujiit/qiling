@@ -1296,82 +1296,31 @@ if ( ! function_exists( 'developer_starter_convert_to_webp' ) ) {
 
 
 /**
- * 登录失败限制
+ * 登录锁定由启灵安全防护执行；主题继续提供可选的管理员邮件通知。
  */
-
-add_filter( 'authenticate', 'developer_starter_check_login_attempts', 30, 3 );
-if ( ! function_exists( 'developer_starter_check_login_attempts' ) ) {
-    function developer_starter_check_login_attempts( $user, $username, $password ) {
-        if ( ! developer_starter_get_option( 'login_limit_enable', '' ) ) {
-            return $user;
-        }
-        
-        if ( empty( $username ) ) {
-            return $user;
-        }
-        
-        $ip = developer_starter_get_client_ip();
-        $transient_key = 'login_attempts_' . md5( $ip . $username );
-        $lockout_key = 'login_lockout_' . md5( $ip . $username );
-        
-        // 检查是否被锁定
-        if ( get_transient( $lockout_key ) ) {
-            $lockout_duration = (int) developer_starter_get_option( 'login_lockout_duration', '15' );
-            return new WP_Error(
-                'too_many_attempts',
-                sprintf( 
-                    __( '登录尝试次数过多，请在 %d 分钟后再试。', 'qiling' ),
-                    $lockout_duration 
-                )
-            );
-        }
-        
-        return $user;
-    }
-}
-
-/**
- * 记录登录失败
- */
-add_action( 'wp_login_failed', 'developer_starter_record_login_failure' );
-if ( ! function_exists( 'developer_starter_record_login_failure' ) ) {
-    function developer_starter_record_login_failure( $username ) {
-        if ( ! developer_starter_get_option( 'login_limit_enable', '' ) ) {
+add_action( 'qs_login_attempts_locked', 'developer_starter_notify_login_lockout', 10, 4 );
+if ( ! function_exists( 'developer_starter_notify_login_lockout' ) ) {
+    function developer_starter_notify_login_lockout( $username, $ip, $attempts, $lockout_minutes ) {
+        if ( ! developer_starter_get_option( 'login_notify_admin', '' ) ) {
             return;
         }
-        
-        $ip = developer_starter_get_client_ip();
-        $transient_key = 'login_attempts_' . md5( $ip . $username );
-        $lockout_key = 'login_lockout_' . md5( $ip . $username );
-        
-        $max_attempts = (int) developer_starter_get_option( 'login_max_attempts', '5' );
-        $lockout_duration = (int) developer_starter_get_option( 'login_lockout_duration', '15' );
-        
-        $attempts = (int) get_transient( $transient_key );
-        $attempts++;
-        
-        if ( $attempts >= $max_attempts ) {
-            // 锁定账户
-            set_transient( $lockout_key, true, $lockout_duration * MINUTE_IN_SECONDS );
-            delete_transient( $transient_key );
-            
-            // 通知管理员
-            if ( developer_starter_get_option( 'login_notify_admin', '' ) ) {
-                $admin_email = get_option( 'admin_email' );
-                $subject = sprintf( __( '[%s] 登录安全提醒', 'qiling' ), get_bloginfo( 'name' ) );
-                $message = sprintf(
-                    __( "用户名 %s 因多次登录失败已被临时锁定。\n\nIP 地址: %s\n时间: %s\n锁定时长: %d 分钟", 'qiling' ),
-                    $username,
-                    $ip,
-                    current_time( 'mysql' ),
-                    $lockout_duration
-                );
-                wp_mail( $admin_email, $subject, $message );
-            }
-        } else {
-            // 记录尝试次数，1小时内有效
-            set_transient( $transient_key, $attempts, HOUR_IN_SECONDS );
+
+        $admin_email = get_option( 'admin_email' );
+        if ( ! is_email( $admin_email ) ) {
+            return;
         }
+
+        $subject = sprintf( __( '[%s] 登录安全提醒', 'qiling' ), get_bloginfo( 'name' ) );
+        $message = sprintf(
+            __( "登录标识 %1$s 从 IP %2$s 多次登录失败，已锁定 %3$d 分钟。\n\n失败次数: %4$d\n时间: %5$s", 'qiling' ),
+            $username,
+            $ip,
+            absint( $lockout_minutes ),
+            absint( $attempts ),
+            current_time( 'mysql' )
+        );
+
+        wp_mail( $admin_email, $subject, $message );
     }
 }
 
@@ -1392,44 +1341,45 @@ if ( ! function_exists( 'developer_starter_capture_real_comment_ip' ) ) {
 add_filter( 'preprocess_comment', 'developer_starter_capture_real_comment_ip', 5 );
 
 /**
- * 登录成功后清除失败记录
- */
-add_action( 'wp_login', 'developer_starter_clear_login_attempts', 10, 2 );
-if ( ! function_exists( 'developer_starter_clear_login_attempts' ) ) {
-    function developer_starter_clear_login_attempts( $user_login, $user ) {
-        $ip = developer_starter_get_client_ip();
-        $transient_key = 'login_attempts_' . md5( $ip . $user_login );
-        delete_transient( $transient_key );
-    }
-}
-
-/**
  * 在登录错误信息中显示剩余次数
  */
 add_filter( 'login_errors', 'developer_starter_login_error_message' );
 if ( ! function_exists( 'developer_starter_login_error_message' ) ) {
     function developer_starter_login_error_message( $error ) {
-        if ( ! developer_starter_get_option( 'login_limit_enable', '' ) ) {
-            return $error;
-        }
-        
         if ( ! developer_starter_get_option( 'login_show_remaining', '1' ) ) {
             return $error;
         }
         
         // 从 POST 获取用户名
-        $username = isset( $_POST['log'] ) ? sanitize_user( wp_unslash( $_POST['log'] ) ) : '';
+        $username = isset( $_POST['log'] ) ? sanitize_text_field( wp_unslash( $_POST['log'] ) ) : '';
         if ( empty( $username ) ) {
             return $error;
         }
         
-        $ip = developer_starter_get_client_ip();
-        $transient_key = 'login_attempts_' . md5( $ip . $username );
-        $attempts = (int) get_transient( $transient_key );
-        $max_attempts = (int) developer_starter_get_option( 'login_max_attempts', '5' );
-        
-        $remaining = $max_attempts - $attempts;
-        
+        if ( ! class_exists( 'QS_Protection' ) ) {
+            return $error;
+        }
+
+        $failure_state = QS_Protection::get_login_failure_state( $username );
+        if ( empty( $failure_state['enabled'] ) ) {
+            return $error;
+        }
+
+        if ( ! empty( $failure_state['locked_until'] ) ) {
+            if ( false === strpos( (string) $error, '启灵安全拦截' ) ) {
+                $now = current_time( 'timestamp' );
+                $error .= sprintf(
+                    '<br><strong>' . __( '此 IP 与登录标识已锁定，请 %s 后再试。', 'qiling' ) . '</strong>',
+                    human_time_diff( $now, absint( $failure_state['locked_until'] ) )
+                );
+            }
+            return $error;
+        }
+
+        $remaining = absint( $failure_state['remaining'] );
+        $settings = QS_Protection::get_settings();
+        $max_attempts = max( 1, absint( $settings['login_max_attempts'] ) );
+
         if ( $remaining > 0 && $remaining < $max_attempts ) {
             $error .= sprintf( '<br><strong>' . __( '剩余尝试次数：%d', 'qiling' ) . '</strong>', $remaining );
         }

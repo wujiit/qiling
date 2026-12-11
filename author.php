@@ -177,12 +177,23 @@ if ( $qibbs_active && is_user_logged_in() ) {
                         </a>
                     </div>
                 <?php elseif ( $author_actions_enabled && $qibbs_active && ! $is_self && ! is_user_logged_in() ) : ?>
+                    <?php
+                    $author_modal_only = function_exists( 'developer_starter_is_auth_modal_only_enabled' ) && developer_starter_is_auth_modal_only_enabled();
+                    $author_login_fallback = $author_modal_only
+                        ? ''
+                        : ( function_exists( 'developer_starter_get_frontend_login_url' )
+                            ? developer_starter_get_frontend_login_url( get_author_posts_url( $author_id ) )
+                            : wp_login_url( get_author_posts_url( $author_id ) ) );
+                    $author_onclick = '' !== $author_login_fallback
+                        ? "if(typeof dsOpenLoginModal==='function'){dsOpenLoginModal();}else{window.location.href='" . esc_url( $author_login_fallback ) . "';}"
+                        : "if(typeof dsOpenLoginModal==='function'){dsOpenLoginModal();}";
+                    ?>
                     <div class="author-profile-actions">
-                        <button class="author-follow-btn" onclick="if(typeof dsOpenLoginModal==='function'){dsOpenLoginModal();}else{window.location.href='<?php echo esc_url( wp_login_url( get_author_posts_url( $author_id ) ) ); ?>';}">
+                        <button class="author-follow-btn" data-ds-login-trigger="modal" onclick="<?php echo esc_attr( $author_onclick ); ?>">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                             <span><?php esc_html_e( '关注', 'qiling' ); ?></span>
                         </button>
-                        <button class="author-message-btn" onclick="if(typeof dsOpenLoginModal==='function'){dsOpenLoginModal();}else{window.location.href='<?php echo esc_url( wp_login_url( get_author_posts_url( $author_id ) ) ); ?>';}">
+                        <button class="author-message-btn" data-ds-login-trigger="modal" onclick="<?php echo esc_attr( $author_onclick ); ?>">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
                             <span><?php esc_html_e( '私信', 'qiling' ); ?></span>
                         </button>

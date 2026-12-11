@@ -277,7 +277,7 @@ if ( $company_name || $phone || $qq || $wechat_qrcode || $email || $address || $
                         <div class="about-contact-body">
                             <span class="about-contact-label"><?php esc_html_e( '联系电话', 'qiling' ); ?></span>
                             <?php if ( $phone_link ) : ?>
-                                <a class="about-contact-value" href="tel:<?php echo esc_attr( $phone_link ); ?>"><?php echo esc_html( $phone ); ?></a>
+                                <a class="about-contact-value" href="tel:<?php echo esc_attr( $phone_link ); ?>" dir="ltr"><?php echo esc_html( $phone ); ?></a>
                             <?php else : ?>
                                 <strong class="about-contact-value"><?php echo esc_html( $phone ); ?></strong>
                             <?php endif; ?>
@@ -308,7 +308,7 @@ if ( $company_name || $phone || $qq || $wechat_qrcode || $email || $address || $
                         </span>
                         <div class="about-contact-body">
                             <span class="about-contact-label"><?php esc_html_e( '电子邮箱', 'qiling' ); ?></span>
-                            <a class="about-contact-value" href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?></a>
+                            <a class="about-contact-value" href="mailto:<?php echo esc_attr( $email ); ?>" dir="ltr"><?php echo esc_html( $email ); ?></a>
                         </div>
                     </div>
                 <?php endif; ?>

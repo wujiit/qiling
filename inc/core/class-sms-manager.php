@@ -665,7 +665,7 @@ class SMS_Manager {
         if ( developer_starter_get_option( 'auth_captcha_enable', '' ) && ! is_user_logged_in() ) {
             $captcha = isset( $_POST['captcha_verified'] ) ? sanitize_text_field( wp_unslash( $_POST['captcha_verified'] ) ) : '';
             if ( ! $this->consume_captcha_token( $captcha ) ) {
-                wp_send_json_error( array( 'message' => __( '请完成滑动验证', 'qiling' ) ) );
+                wp_send_json_error( array( 'message' => __( '请完成安全验证', 'qiling' ) ) );
             }
         }
 
@@ -718,6 +718,13 @@ class SMS_Manager {
             wp_send_json_error( array( 'message' => __( '短信服务未启用', 'qiling' ) ) );
         }
 
+        if ( class_exists( 'QS_Rate_Limiter' ) ) {
+            $login_rate_check = \QS_Rate_Limiter::check_login_request();
+            if ( is_wp_error( $login_rate_check ) ) {
+                wp_send_json_error( array( 'message' => $login_rate_check->get_error_message() ), 429 );
+            }
+        }
+
         $phone = isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '';
         $code = isset( $_POST['code'] ) ? sanitize_text_field( wp_unslash( $_POST['code'] ) ) : '';
         $registration_code = isset( $_POST['registration_code'] ) ? sanitize_text_field( wp_unslash( $_POST['registration_code'] ) ) : '';
@@ -736,7 +743,6 @@ class SMS_Manager {
             wp_send_json_error( array( 'message' => $verify_result->get_error_message() ) );
         }
 
-        // 验证成功，删除验证码
         self::delete_code( $phone );
 
         // 查找用户
@@ -749,6 +755,13 @@ class SMS_Manager {
 
             if ( ! get_option( 'users_can_register' ) ) {
                 wp_send_json_error( array( 'message' => __( '网站已关闭注册功能，请使用已注册账号登录', 'qiling' ) ) );
+            }
+
+            if ( class_exists( 'QS_Rate_Limiter' ) ) {
+                $registration_rate_check = \QS_Rate_Limiter::check_registration_request();
+                if ( is_wp_error( $registration_rate_check ) ) {
+                    wp_send_json_error( array( 'message' => $registration_rate_check->get_error_message() ), 429 );
+                }
             }
 
             // 自动注册新用户
@@ -786,9 +799,17 @@ class SMS_Manager {
         nocache_headers();
         check_ajax_referer( 'sms_nonce', 'nonce' );
 
+        if ( class_exists( 'QS_Rate_Limiter' ) ) {
+            $registration_rate_check = \QS_Rate_Limiter::check_registration_request();
+            if ( is_wp_error( $registration_rate_check ) ) {
+                wp_send_json_error( array( 'message' => $registration_rate_check->get_error_message() ), 429 );
+            }
+        }
+
         if ( ! self::is_enabled() ) {
             wp_send_json_error( array( 'message' => __( '短信服务未启用', 'qiling' ) ) );
         }
+
         if ( ! self::is_phone_registration_allowed() ) {
             wp_send_json_error( array( 'message' => __( '当前站点未开启手机号注册', 'qiling' ) ) );
         }
@@ -848,6 +869,10 @@ class SMS_Manager {
 
         if ( ! self::is_enabled() ) {
             wp_send_json_error( array( 'message' => __( '短信服务未启用', 'qiling' ) ) );
+        }
+
+        if ( function_exists( 'developer_starter_is_forgot_password_enabled' ) && ! developer_starter_is_forgot_password_enabled() ) {
+            wp_send_json_error( array( 'message' => __( '本站已关闭找回密码功能', 'qiling' ) ) );
         }
 
         $phone = isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '';

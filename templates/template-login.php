@@ -6,6 +6,14 @@
  * @package Developer_Starter
  */
 
+if ( function_exists( 'developer_starter_is_auth_modal_only_enabled' ) && developer_starter_is_auth_modal_only_enabled() ) {
+    if ( function_exists( 'developer_starter_render_auth_404_and_exit' ) ) {
+        developer_starter_render_auth_404_and_exit();
+    }
+    status_header( 404 );
+    exit;
+}
+
 // 已登录用户跳转
 if ( is_user_logged_in() ) {
     wp_redirect( home_url() );
@@ -18,6 +26,9 @@ $captcha_enable = developer_starter_get_option( 'auth_captcha_enable', '' );
 $remember_me_enable = developer_starter_get_option( 'login_remember_me_enable', '' ) === '1';
 $register_page_id = developer_starter_get_option( 'register_page_id', '' );
 $forgot_page_id = developer_starter_get_option( 'forgot_password_page_id', '' );
+$forgot_password_enabled = function_exists( 'developer_starter_is_forgot_password_enabled' )
+    ? developer_starter_is_forgot_password_enabled()
+    : ( developer_starter_get_option( 'auth_forgot_password_enable', '1' ) === '1' );
 
 // SMS相关设置
 $sms_enable = developer_starter_get_option( 'sms_enable', '' ) === '1';
@@ -148,22 +159,11 @@ $auth_page_sms_nonce = wp_create_nonce( 'sms_nonce' );
                 </div>
                 
                 <?php if ( $captcha_enable ) : ?>
-                <div class="form-group captcha-group">
-                    <div class="slider-captcha" id="phone-slider-captcha">
-                        <div class="captcha-track">
-                            <div class="captcha-slider">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-                            </div>
-                            <div class="captcha-progress"></div>
-                            <span class="captcha-text"><?php esc_html_e( '向右滑动完成验证', 'qiling' ); ?></span>
-                        </div>
-                    </div>
-                    <input type="hidden" name="captcha_verified" value="false" class="captcha-verified-input" />
-                </div>
+                    <?php developer_starter_render_captcha_field( 'phone-slider-captcha' ); ?>
                 <?php endif; ?>
                 
                 <div class="form-row">
-                    <?php if ( $forgot_page_id ) : ?>
+                    <?php if ( $forgot_password_enabled && $forgot_page_id ) : ?>
                         <a href="<?php echo esc_url( get_permalink( $forgot_page_id ) ); ?>" class="forgot-link"><?php esc_html_e( '忘记密码？', 'qiling' ); ?></a>
                     <?php endif; ?>
                 </div>
@@ -215,24 +215,13 @@ $auth_page_sms_nonce = wp_create_nonce( 'sms_nonce' );
                         <span><?php esc_html_e( '记住我', 'qiling' ); ?></span>
                     </label>
                     <?php endif; ?>
-                    <?php if ( $forgot_page_id ) : ?>
+                    <?php if ( $forgot_password_enabled && $forgot_page_id ) : ?>
                         <a href="<?php echo esc_url( get_permalink( $forgot_page_id ) ); ?>" class="forgot-link"><?php esc_html_e( '忘记密码？', 'qiling' ); ?></a>
                     <?php endif; ?>
                 </div>
                 
                 <?php if ( $captcha_enable ) : ?>
-                <div class="form-group captcha-group">
-                    <div class="slider-captcha" id="slider-captcha">
-                        <div class="captcha-track">
-                            <div class="captcha-slider">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-                            </div>
-                            <div class="captcha-progress"></div>
-                            <span class="captcha-text"><?php esc_html_e( '向右滑动完成验证', 'qiling' ); ?></span>
-                        </div>
-                    </div>
-                    <input type="hidden" name="captcha_verified" value="false" class="captcha-verified-input" />
-                </div>
+                    <?php developer_starter_render_captcha_field( 'slider-captcha' ); ?>
                 <?php endif; ?>
                 
                 <div class="form-message" id="form-message"></div>

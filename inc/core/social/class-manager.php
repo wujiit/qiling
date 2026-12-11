@@ -154,6 +154,13 @@ class Manager {
             $this->fail( new \WP_Error( 'social_provider_unavailable', __( '该第三方登录尚未启用或配置不完整。', 'qiling' ) ) );
         }
 
+        if ( class_exists( 'QS_Rate_Limiter' ) ) {
+            $login_rate_check = \QS_Rate_Limiter::check_login_request();
+            if ( is_wp_error( $login_rate_check ) ) {
+                $this->fail( $login_rate_check, 429 );
+            }
+        }
+
         if ( ! $this->check_rate_limit( 'start', 30, 5 * MINUTE_IN_SECONDS ) ) {
             $this->fail( new \WP_Error( 'social_login_rate_limited', __( '请求过于频繁，请稍后再试。', 'qiling' ) ), 429 );
         }
@@ -193,6 +200,13 @@ class Manager {
             $this->fail( new \WP_Error( 'social_provider_unavailable', __( '该第三方登录尚未启用或配置不完整。', 'qiling' ) ) );
         }
 
+        if ( class_exists( 'QS_Rate_Limiter' ) ) {
+            $login_rate_check = \QS_Rate_Limiter::check_login_request();
+            if ( is_wp_error( $login_rate_check ) ) {
+                $this->fail( $login_rate_check, 429 );
+            }
+        }
+
         $state = isset( $_GET['state'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['state'] ) ) : '';
         $state_data = $this->consume_state( $provider->get_key(), $state );
         if ( is_wp_error( $state_data ) ) {
@@ -214,7 +228,11 @@ class Manager {
 
         $result = $this->login_or_create_user( $provider, $profile, $state_data );
         if ( is_wp_error( $result ) ) {
-            $this->fail( $result );
+            $error_data = $result->get_error_data();
+            $status     = is_array( $error_data ) && isset( $error_data['status'] )
+                ? absint( $error_data['status'] )
+                : 400;
+            $this->fail( $result, $status );
         }
 
         wp_safe_redirect( $result['redirect'] );
@@ -406,6 +424,13 @@ class Manager {
         if ( ! $user_id ) {
             if ( ! $this->can_auto_register( $provider_key, $profile ) ) {
                 return new \WP_Error( 'social_account_not_bound', __( '该第三方账号尚未绑定本站账号，请先使用其他方式注册或联系管理员。', 'qiling' ) );
+            }
+
+            if ( class_exists( 'QS_Rate_Limiter' ) ) {
+                $registration_rate_check = \QS_Rate_Limiter::check_registration_request();
+                if ( is_wp_error( $registration_rate_check ) ) {
+                    return $registration_rate_check;
+                }
             }
 
             $user_id = $this->create_user( $provider_key, $profile );

@@ -753,11 +753,22 @@ class Header_Suite_Module extends Module_Base {
 
                     <?php if ( $show_user_action ) : ?>
                         <?php
-                        $user_url = is_user_logged_in()
-                            ? ( function_exists( 'developer_starter_get_user_center_url' ) ? developer_starter_get_user_center_url() : admin_url( 'profile.php' ) )
-                            : wp_login_url();
+                        $header_suite_logged_in = is_user_logged_in();
+                        $header_suite_modal_enable = ! $header_suite_logged_in
+                            && function_exists( 'developer_starter_is_login_modal_enabled' )
+                            && developer_starter_is_login_modal_enabled();
+                        $header_suite_modal_only = ! $header_suite_logged_in
+                            && function_exists( 'developer_starter_is_auth_modal_only_enabled' )
+                            && developer_starter_is_auth_modal_only_enabled();
+                        if ( $header_suite_logged_in ) {
+                            $user_url = function_exists( 'developer_starter_get_user_center_url' ) ? developer_starter_get_user_center_url() : admin_url( 'profile.php' );
+                        } elseif ( function_exists( 'developer_starter_get_frontend_login_url' ) ) {
+                            $user_url = developer_starter_get_frontend_login_url();
+                        } else {
+                            $user_url = wp_login_url();
+                        }
                         ?>
-                        <a href="<?php echo esc_url( $user_url ); ?>" class="qhs-action-btn qhs-user-btn" aria-label="<?php esc_attr_e( '个人中心', 'qiling' ); ?>" title="<?php echo is_user_logged_in() ? esc_attr__( '个人中心', 'qiling' ) : esc_attr__( '登录 / 注册', 'qiling' ); ?>">
+                        <a href="<?php echo esc_url( $user_url ); ?>" class="qhs-action-btn qhs-user-btn"<?php echo $header_suite_modal_enable ? ' data-ds-login-trigger="modal"' : ''; ?><?php echo $header_suite_modal_only ? ' data-login-url=""' : ''; ?> aria-label="<?php echo $header_suite_logged_in ? esc_attr__( '个人中心', 'qiling' ) : esc_attr__( '登录 / 注册', 'qiling' ); ?>" title="<?php echo $header_suite_logged_in ? esc_attr__( '个人中心', 'qiling' ) : esc_attr__( '登录 / 注册', 'qiling' ); ?>">
                             <?php if ( is_user_logged_in() ) : ?>
                                 <?php echo get_avatar( get_current_user_id(), 28, '', '', array( 'class' => 'qhs-user-avatar' ) ); ?>
                             <?php else : ?>

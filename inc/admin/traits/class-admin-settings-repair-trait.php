@@ -499,7 +499,7 @@ trait Admin_Settings_Repair_Trait {
                 btn.disabled = true;
                 if (msg) {
                     msg.style.color = '#2563eb';
-                    msg.textContent = '正在执行安全清理与校准，请稍候...';
+                    msg.textContent = <?php echo wp_json_encode( __( '正在执行安全清理与校准，请稍候...', 'qiling' ) ); ?>;
                 }
                 var data = new FormData();
                 data.append('action', 'developer_starter_cleanup_duplicate_auth_pages');
@@ -511,13 +511,13 @@ trait Admin_Settings_Repair_Trait {
                         if (res && res.success) {
                             if (msg) {
                                 msg.style.color = '#16a34a';
-                                msg.textContent = (res.data && res.data.message) ? res.data.message : '清理完成！';
+                                msg.textContent = (res.data && res.data.message) ? res.data.message : <?php echo wp_json_encode( __( '清理完成！', 'qiling' ) ); ?>;
                             }
                             window.setTimeout(function() { window.location.reload(); }, 1200);
                         } else {
                             if (msg) {
                                 msg.style.color = '#dc2626';
-                                var errMsg = '清理失败，请重试';
+                                var errMsg = <?php echo wp_json_encode( __( '清理失败，请重试', 'qiling' ) ); ?>;
                                 if (res && res.data) {
                                     if (typeof res.data === 'string') {
                                         errMsg = res.data;
@@ -533,7 +533,7 @@ trait Admin_Settings_Repair_Trait {
                     .catch(function() {
                         if (msg) {
                             msg.style.color = '#dc2626';
-                            msg.textContent = '请求异常，请刷新后重试';
+                            msg.textContent = <?php echo wp_json_encode( __( '请求异常，请刷新后重试', 'qiling' ) ); ?>;
                         }
                         btn.disabled = false;
                     });

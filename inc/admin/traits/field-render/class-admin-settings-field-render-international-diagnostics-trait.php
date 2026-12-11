@@ -1599,8 +1599,8 @@ trait Admin_Settings_Field_Render_International_Diagnostics_Trait {
         $missing_language_packs = 0;
         foreach ( $languages as $index => $language ) {
             $locale = isset( $language['locale'] ) ? (string) $language['locale'] : '';
-            $mo_file = '' !== $locale ? QILING_DIR . '/languages/developer-starter-' . $locale . '.mo' : '';
-            $po_file = '' !== $locale ? QILING_DIR . '/languages/developer-starter-' . $locale . '.po' : '';
+            $mo_file = '' !== $locale ? QILING_DIR . '/languages/' . $locale . '.mo' : '';
+            $po_file = '' !== $locale ? QILING_DIR . '/languages/' . $locale . '.po' : '';
             $languages[ $index ]['has_mo'] = '' !== $mo_file && is_readable( $mo_file );
             $languages[ $index ]['has_po'] = '' !== $po_file && is_readable( $po_file );
             $languages[ $index ]['requires_mo'] = 'multilingual_content' === $mode;

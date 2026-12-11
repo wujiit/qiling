@@ -14,6 +14,14 @@
         return String(typeof value === 'undefined' || value === null ? '' : value);
     }
 
+    function getLocalizedFallback(key, fallback) {
+        var data = window.qilingFrontendBuilderData;
+        if (data && data.texts && typeof data.texts[key] === 'string' && data.texts[key]) {
+            return data.texts[key];
+        }
+        return fallback;
+    }
+
     function normalizeModuleIds(moduleIds) {
         if (!Array.isArray(moduleIds)) {
             return [];
@@ -79,19 +87,19 @@
             preserveLayout: true,
             defaultCurrency: 'USD',
             languages: {
-                en: '英文',
-                ja: '日文',
-                ko: '韩文',
-                fr: '法文',
-                de: '德文',
-                es: '西班牙文'
+                en: getLocalizedFallback('aiLangEn', '英文'),
+                ja: getLocalizedFallback('aiLangJa', '日文'),
+                ko: getLocalizedFallback('aiLangKo', '韩文'),
+                fr: getLocalizedFallback('aiLangFr', '法文'),
+                de: getLocalizedFallback('aiLangDe', '德文'),
+                es: getLocalizedFallback('aiLangEs', '西班牙文')
             },
             tones: {
-                professional: '专业可信',
-                friendly: '自然友好',
-                concise: '简洁直接',
-                premium: '高端克制',
-                technical: '技术清晰'
+                professional: getLocalizedFallback('aiToneProfessional', '专业可信'),
+                friendly: getLocalizedFallback('aiToneFriendly', '自然友好'),
+                concise: getLocalizedFallback('aiToneConcise', '简洁直接'),
+                premium: getLocalizedFallback('aiTonePremium', '高端克制'),
+                technical: getLocalizedFallback('aiToneTechnical', '技术清晰')
             },
             industryTonePacks: {},
             batchContentTypes: {},
@@ -231,7 +239,7 @@
         var policy = getScopePolicy(config);
         return (messages && messages.disallowedSitePrompt) ||
             policy.notice ||
-            '当前工具用于当前单页或当前模块。';
+            getLocalizedFallback('aiScopeNotice', '当前工具用于当前单页或当前模块。');
     }
 
     function looksLikeDisallowedSiteGeneration(prompt, config) {
@@ -414,7 +422,7 @@
             return {
                 ok: false,
                 code: 'unavailable',
-                message: messages.unavailable || 'AI 装修尚未配置完成，请先到主题设置中启用并配置连接。'
+                message: messages.unavailable || getLocalizedFallback('aiUnavailable', 'AI 装修尚未配置完成，请先到主题设置中启用并配置连接。')
             };
         }
 
@@ -422,7 +430,7 @@
             return {
                 ok: false,
                 code: 'missing_prompt',
-                message: messages.missingPrompt || '请先输入装修需求。'
+                message: messages.missingPrompt || getLocalizedFallback('aiMissingPrompt', '请先输入装修需求。')
             };
         }
 
@@ -438,7 +446,7 @@
             return {
                 ok: false,
                 code: 'missing_modules',
-                message: messages.missingModules || '请先选择候选模块。'
+                message: messages.missingModules || getLocalizedFallback('aiMissingModules', '请先选择候选模块。')
             };
         }
 
@@ -446,12 +454,12 @@
             return {
                 ok: false,
                 code: 'too_many_modules',
-                message: messages.tooManyModules || ('候选模块最多选择 ' + maxModules + ' 个。')
+                message: messages.tooManyModules || getLocalizedFallback('aiTooManyModules', '候选模块最多选择 ' + maxModules + ' 个。')
             };
         }
 
         if (args.hasExistingModules && typeof args.confirmReplace === 'function') {
-            var confirmed = args.confirmReplace(messages.replaceConfirm || 'AI 会先生成待应用草稿，确认应用时会替换当前模块列表。是否继续？');
+            var confirmed = args.confirmReplace(messages.replaceConfirm || getLocalizedFallback('aiReplaceConfirm', 'AI 会先生成待应用草稿，确认应用时会替换当前模块列表。是否继续？'));
             if (!confirmed) {
                 return {
                     ok: false,
@@ -486,7 +494,7 @@
             return {
                 ok: false,
                 code: 'unavailable',
-                message: messages.unavailable || 'AI 装修尚未配置完成，请先到主题设置中启用并配置连接。'
+                message: messages.unavailable || getLocalizedFallback('aiUnavailable', 'AI 装修尚未配置完成，请先到主题设置中启用并配置连接。')
             };
         }
 
@@ -494,7 +502,7 @@
             return {
                 ok: false,
                 code: 'missing_module',
-                message: messages.missingModule || '请先选中一个模块。'
+                message: messages.missingModule || getLocalizedFallback('aiNoSelectedModule', '请先选中一个模块。')
             };
         }
 
@@ -533,7 +541,7 @@
             return {
                 ok: false,
                 code: 'unavailable',
-                message: messages.unavailable || 'AI 装修尚未配置完成，请先到主题设置中启用并配置连接。'
+                message: messages.unavailable || getLocalizedFallback('aiUnavailable', 'AI 装修尚未配置完成，请先到主题设置中启用并配置连接。')
             };
         }
 
@@ -541,7 +549,7 @@
             return {
                 ok: false,
                 code: 'missing_page_modules',
-                message: messages.missingPageModules || '当前页面没有可本地化的模块。'
+                message: messages.missingPageModules || getLocalizedFallback('aiNoPageModules', '当前页面没有可本地化的模块。')
             };
         }
 
@@ -587,7 +595,7 @@
 
     function getNetworkFailureMessage(args, fallback, textStatus) {
         if (textStatus === 'timeout') {
-            return args.timeoutMessage || 'AI 请求超时，请稍后重试。';
+            return args.timeoutMessage || getLocalizedFallback('aiGenerateTimeout', 'AI 请求超时，请稍后重试。');
         }
         return args.networkErrorMessage || args.generateFailedMessage || fallback;
     }
@@ -620,7 +628,7 @@
                     response: response,
                     message: response && response.data && response.data.message
                         ? response.data.message
-                        : (args.generateFailedMessage || '生成失败，请重试。')
+                        : (args.generateFailedMessage || getLocalizedFallback('aiGenerateFailed', '生成失败，请重试。'))
                 });
                 return;
             }
@@ -632,7 +640,7 @@
                 warnings: normalizeWarnings(response.data.warnings),
                 successMessage: response.data && response.data.message
                     ? response.data.message
-                    : (args.successMessage || 'AI 草稿已生成。')
+                    : (args.successMessage || getLocalizedFallback('aiPendingReady', 'AI 草稿已生成。'))
             });
         }).fail(function(xhr, textStatus, errorThrown) {
             deferred.reject({
@@ -640,7 +648,7 @@
                 xhr: xhr,
                 textStatus: textStatus,
                 errorThrown: errorThrown,
-                message: getNetworkFailureMessage(args, '生成失败，请重试。', textStatus)
+                message: getNetworkFailureMessage(args, getLocalizedFallback('aiGenerateFailed', '生成失败，请重试。'), textStatus)
             });
         });
 
@@ -681,7 +689,7 @@
                     response: response,
                     message: response && response.data && response.data.message
                         ? response.data.message
-                        : (args.generateFailedMessage || '模块生成失败，请重试。')
+                        : (args.generateFailedMessage || getLocalizedFallback('aiModuleFailed', '模块生成失败，请重试。'))
                 });
                 return;
             }
@@ -694,7 +702,7 @@
                 warnings: normalizeWarnings(response.data.warnings),
                 successMessage: response.data && response.data.message
                     ? response.data.message
-                    : (args.successMessage || 'AI 模块草稿已生成。')
+                    : (args.successMessage || getLocalizedFallback('aiPendingReady', 'AI 模块草稿已生成。'))
             });
         }).fail(function(xhr, textStatus, errorThrown) {
             deferred.reject({
@@ -702,7 +710,7 @@
                 xhr: xhr,
                 textStatus: textStatus,
                 errorThrown: errorThrown,
-                message: getNetworkFailureMessage(args, '模块生成失败，请重试。', textStatus)
+                message: getNetworkFailureMessage(args, getLocalizedFallback('aiModuleFailed', '模块生成失败，请重试。'), textStatus)
             });
         });
 
@@ -738,7 +746,7 @@
                     response: response,
                     message: response && response.data && response.data.message
                         ? response.data.message
-                        : (args.generateFailedMessage || '整页本地化失败，请重试。')
+                        : (args.generateFailedMessage || getLocalizedFallback('aiPageLocalizationFailed', '整页本地化失败，请重试。'))
                 });
                 return;
             }
@@ -753,7 +761,7 @@
                 providerSync: response.data.providerSync || null,
                 successMessage: response.data && response.data.message
                     ? response.data.message
-                    : (args.successMessage || 'AI 整页本地化草稿已生成。')
+                    : (args.successMessage || getLocalizedFallback('aiPendingLocalizationReady', 'AI 整页本地化草稿已生成。'))
             });
         }).fail(function(xhr, textStatus, errorThrown) {
             deferred.reject({
@@ -761,7 +769,7 @@
                 xhr: xhr,
                 textStatus: textStatus,
                 errorThrown: errorThrown,
-                message: getNetworkFailureMessage(args, '整页本地化失败，请重试。', textStatus)
+                message: getNetworkFailureMessage(args, getLocalizedFallback('aiPageLocalizationFailed', '整页本地化失败，请重试。'), textStatus)
             });
         });
 
@@ -795,7 +803,7 @@
                     response: response,
                     message: response && response.data && response.data.message
                         ? response.data.message
-                        : (args.generateFailedMessage || '批量本地化失败，请重试。')
+                        : (args.generateFailedMessage || getLocalizedFallback('aiModuleLocalizationFailed', '批量本地化失败，请重试。'))
                 });
                 return;
             }
@@ -806,7 +814,7 @@
                 results: response.data.results || [],
                 successMessage: response.data && response.data.message
                     ? response.data.message
-                    : (args.successMessage || '批量本地化已完成。')
+                    : (args.successMessage || getLocalizedFallback('aiPendingExternalDone', '批量本地化已完成。'))
             });
         }).fail(function(xhr, textStatus, errorThrown) {
             deferred.reject({
@@ -814,7 +822,7 @@
                 xhr: xhr,
                 textStatus: textStatus,
                 errorThrown: errorThrown,
-                message: getNetworkFailureMessage(args, '批量本地化失败，请重试。', textStatus)
+                message: getNetworkFailureMessage(args, getLocalizedFallback('aiModuleLocalizationFailed', '批量本地化失败，请重试。'), textStatus)
             });
         });
 

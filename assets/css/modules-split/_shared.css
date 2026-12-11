@@ -247,18 +247,19 @@
   display: block;
   position: relative;
   overflow: hidden;
-}.mit-container.layout-right {
-  direction: rtl;
-}.mit-container.layout-right .mit-image-area,
-.mit-container.layout-right .mit-text-area {
-  direction: ltr;
+}.mit-container.layout-right .mit-image-area {
+  order: 2;
+}.mit-container.layout-right .mit-text-area {
+  order: 1;
 }
 
 /* 响应式 (Responsive) */
 @media (max-width: 991px) {.mit-container.layout-right {
     grid-template-columns: 1fr;
-    direction: ltr;
     gap: var(--qiling-space-40);
+  }.mit-container.layout-right .mit-image-area,
+.mit-container.layout-right .mit-text-area {
+    order: initial;
   }}/* ===== 新闻模块 (Module News) ===== */
 .qiling-module-admin-notice.notice.notice-warning {
   margin: var(--qiling-space-12) 0;
@@ -310,57 +311,46 @@
   border: 1px solid var(--qiling-component-post-card-border);
   border-radius: var(--qiling-card-radius);
   box-shadow: var(--qiling-component-post-card-shadow);
-}.ql-ih-media-wrapper.anim-float {
-  animation:
-    ql_ih_fadeLeft 1s ease-out 0.2s forwards,
-    ql_ih_float 6s ease-in-out infinite 1.2s;
-}
-
-/* ==========================================================================
-   启灵装修系统：全场景全局智能暗黑模式引擎 (Universal Smart Dark Mode Engine)
-   支持任意用户在前台可视化装修中自定义背景、文字、卡片、表单等属性后的全自动暗黑适配
-   ========================================================================== */
-
-/* 1. 核心设计令牌映射 (Token Mapping) */
-html.dark-mode,
-[data-theme='dark'] {
-  --dm-bg: #0b0f19;
-  --dm-bg-secondary: #111827;
-  --dm-bg-card: #1e293b;
-  --dm-bg-card-hover: #26354a;
-  --dm-text: #cbd5e1;
-  --dm-text-heading: #f8fafc;
-  --dm-text-muted: #94a3b8;
-  --dm-border: rgba(255, 255, 255, 0.08);
-  --dm-border-hover: rgba(255, 255, 255, 0.16);
-  --color-neutral-0: #1e293b;
-  --color-neutral-50: #0b0f19;
-  --color-neutral-100: #111827;
-  --color-neutral-200: #1e293b;
-  --color-neutral-300: #334155;
-  --color-background: var(--dm-bg);
-  --color-surface: var(--dm-bg-card);
-  --color-surface-alt: var(--dm-bg-secondary);
-  --color-heading: var(--dm-text-heading);
-  --color-text: var(--dm-text);
-  --color-text-muted: var(--dm-text-muted);
-  --color-border: var(--dm-border);
-}
-
-/* 2. 前台装修自定义变量全面强力覆写 (Visual & Advanced Customizer CSS Variable Overrides) */
+}/* 暗黑模式切换按钮与图标状态控制 */
+.qhs-action-btn.theme-toggle-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}.theme-toggle-icon,
+.theme-toggle-btn .icon-sun,
+.theme-toggle-btn .icon-moon {
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}/* 浅色/默认模式：显示白天图标，隐藏夜间图标 */
+.theme-toggle-icon--dark,
+.theme-toggle-btn .icon-moon {
+  display: none !important;
+}.theme-toggle-icon--light,
+.theme-toggle-btn .icon-sun {
+  display: inline-flex !important;
+}/* 深色模式：显示夜间月亮图标，隐藏白天太阳图标 */
+html.dark-mode .theme-toggle-icon--dark,
+html.dark-mode .theme-toggle-btn .icon-moon,
+[data-theme='dark'] .theme-toggle-icon--dark,
+[data-theme='dark'] .theme-toggle-btn .icon-moon {
+  display: inline-flex !important;
+}html.dark-mode .theme-toggle-icon--light,
+html.dark-mode .theme-toggle-btn .icon-sun,
+[data-theme='dark'] .theme-toggle-icon--light,
+[data-theme='dark'] .theme-toggle-btn .icon-sun {
+  display: none !important;
+}/* 2. 前台装修自定义变量全面强力覆写 (Visual & Advanced Customizer CSS Variable Overrides) */
 html.dark-mode [data-qds-visual="1"],
 html.dark-mode [data-qds-advanced="1"],
 html.dark-mode .qds-visual-wrapper,
 html.dark-mode .module-wrapper,
-html.dark-mode .developer-starter-module-wrapper,
-html.dark-mode .qiling-module-scope,
 html.dark-mode .qiling-builder-module,
 [data-theme='dark'] [data-qds-visual="1"],
 [data-theme='dark'] [data-qds-advanced="1"],
 [data-theme='dark'] .qds-visual-wrapper,
 [data-theme='dark'] .module-wrapper,
-[data-theme='dark'] .developer-starter-module-wrapper,
-[data-theme='dark'] .qiling-module-scope,
 [data-theme='dark'] .qiling-builder-module {
   --qds-background-color: var(--dm-bg, #0b0f19) !important;
   --qds-hover-background-color: var(--dm-bg-secondary, #111827) !important;
@@ -390,17 +380,7 @@ html.dark-mode .qiling-builder-module,
   --qiling-component-post-card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4) !important;
   --qiling-module-card-title: var(--dm-text-heading, #f8fafc) !important;
   --qiling-module-card-text: var(--dm-text, #cbd5e1) !important;
-}
-
-/* 3. 模块容器背景自动智能暗黑置换 (Module Container Dark Mode Conversion) */
-html.dark-mode :is(
-  [data-qds-visual="1"],
-  [data-qds-advanced="1"],
-  .qds-visual-wrapper,
-  .module-wrapper,
-  .developer-starter-module-wrapper
-),
-html.dark-mode :is(
+}html.dark-mode :is(
   [data-qds-visual="1"],
   [data-qds-advanced="1"],
   .qds-visual-wrapper,
@@ -414,22 +394,13 @@ html.dark-mode .module:not(.has-custom-dark-bg):not([class*="banner"]):not(.modu
   .qds-visual-wrapper,
   .module-wrapper,
   .developer-starter-module-wrapper
-),
-[data-theme='dark'] :is(
-  [data-qds-visual="1"],
-  [data-qds-advanced="1"],
-  .qds-visual-wrapper,
-  .module-wrapper,
-  .developer-starter-module-wrapper
 ) > :is(.module, section[class*="module-"], .developer-starter-module):not(.has-custom-dark-bg):not([class*="banner"]):not(.module-brand_banner_pro):not(.module-fullscreen_video):not(.qhs-wrapper),
 [data-theme='dark'] .module:not(.has-custom-dark-bg):not([class*="banner"]):not(.module-brand_banner_pro):not(.module-fullscreen_video):not(.qhs-wrapper) {
   background: var(--dm-bg, #0b0f19) !important;
   background-color: var(--dm-bg, #0b0f19) !important;
   background-image: none !important;
   color: var(--dm-text, #cbd5e1) !important;
-}
-
-/* 4. 全局标题与主文字自动高反差反转 (Auto Contrast Inversion for Titles & Headings) */
+}/* 4. 全局标题与主文字自动高反差反转 (Auto Contrast Inversion for Titles & Headings) */
 html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
   h1, h2, h3, h4, h5, h6,
   .section-title, .module-title, .block-title, .entry-title,
@@ -451,9 +422,7 @@ html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-w
   [class*="-title"], [class*="-heading"], [class*="-name"]
 ) > a {
   color: #f8fafc !important;
-}
-
-/* 5. 全局副标题与正文灰度文字可读性自适应 (Auto Readable Contrast for Subtitles & Body) */
+}/* 5. 全局副标题与正文灰度文字可读性自适应 (Auto Readable Contrast for Subtitles & Body) */
 html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
   .subtitle, .section-subtitle, .module-subtitle, .section-desc, .module-desc,
   [class*="-desc"], [class*="-subtitle"], [class*="-description"], [class*="-excerpt"],
@@ -465,9 +434,7 @@ html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-w
   p, li
 ):not(.btn):not([class*="-btn"]):not([class*="-badge"]):not([class*="-tag"]):not([class*="-price"]):not([class*="-amount"]):not(.price):not(.amount) {
   color: #94a3b8 !important;
-}
-
-/* 6. 全局卡片、模块列表项、内容面板自适应深色立体质感 (Card & Panel Surface Upgrades) */
+}/* 6. 全局卡片、模块列表项、内容面板自适应深色立体质感 (Card & Panel Surface Upgrades) */
 html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
   [class*="-card"],
   [class*="_card"],
@@ -532,9 +499,7 @@ html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-w
   background-color: var(--dm-bg-card, #1e293b) !important;
   border-color: rgba(255, 255, 255, 0.08) !important;
   box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4) !important;
-}
-
-html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+}html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
   [class*="-card"]:hover,
   [class*="_card"]:hover,
   .card:hover,
@@ -555,9 +520,7 @@ html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-w
   background: var(--dm-bg-card-hover, #26354a) !important;
   background-color: var(--dm-bg-card-hover, #26354a) !important;
   border-color: rgba(255, 255, 255, 0.16) !important;
-}
-
-/* 7. 表单与交互输入框暗黑自动适配 (Inputs, Textareas & Form Controls) */
+}/* 7. 表单与交互输入框暗黑自动适配 (Inputs, Textareas & Form Controls) */
 html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
   input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),
   textarea,
@@ -571,9 +534,7 @@ html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-w
   background-color: rgba(255, 255, 255, 0.06) !important;
   color: #f8fafc !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
-}
-
-html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+}html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
   input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):focus,
   textarea:focus,
   select:focus
@@ -586,15 +547,11 @@ html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-w
   background-color: rgba(255, 255, 255, 0.09) !important;
   border-color: var(--color-primary, #60a5fa) !important;
   box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25) !important;
-}
-
-html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) ::placeholder,
+}html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) ::placeholder,
 [data-theme='dark'] :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) ::placeholder {
   color: #64748b !important;
   opacity: 1 !important;
-}
-
-/* 8. 价格、高亮及核心转化元素保持高能醒目 (Vibrant Accents for Prices & Callouts) */
+}/* 8. 价格、高亮及核心转化元素保持高能醒目 (Vibrant Accents for Prices & Callouts) */
 html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
   .price, .amount, .plan-price, .ticket-price, .room-price, .salary-range,
   [class*="-price"], [class*="-amount"]
@@ -604,9 +561,7 @@ html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-w
   [class*="-price"], [class*="-amount"]
 ) {
   color: var(--color-primary, #38bdf8) !important;
-}
-
-/* 9. 按钮与交互组件保持主色与清晰白色文字 (Buttons & Actions) */
+}/* 9. 按钮与交互组件保持主色与清晰白色文字 (Buttons & Actions) */
 html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
   .btn:not(.btn-outline):not(.btn-ghost):not(.btn-text),
   [class*="-btn"]:not([class*="-outline"]):not([class*="-ghost"]):not([class*="-text"]):not([class*="-link"]),
@@ -628,9 +583,7 @@ html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-w
   .qvph-play-btn, .qvph-search-submit, .ql-promo-btn, .ql-travel-ticket-btn, .ql-hotel-room-btn
 ) {
   color: #ffffff !important;
-}
-
-html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+}html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
   .btn-outline,
   [class*="-outline"]
 ),
@@ -641,9 +594,7 @@ html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-w
   border-color: rgba(255, 255, 255, 0.2) !important;
   color: #f8fafc !important;
   background-color: transparent !important;
-}
-
-html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+}html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
   .btn-outline:hover,
   [class*="-outline"]:hover
 ),
@@ -654,9 +605,7 @@ html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-w
   border-color: var(--color-primary, #60a5fa) !important;
   color: #ffffff !important;
   background-color: var(--color-primary, #60a5fa) !important;
-}
-
-/* 10. 标签页与分类筛选控件暗黑自适应 (Tabs & Filter Controls) */
+}/* 10. 标签页与分类筛选控件暗黑自适应 (Tabs & Filter Controls) */
 html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
   .nav-tabs, .category-tabs, .visual-tabs-nav, .filter-nav, .tab-triggers
 ) :is(button, a, .tab-item):not(.active):not(.is-active):not([aria-selected="true"]),
@@ -666,9 +615,7 @@ html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-w
   background-color: rgba(255, 255, 255, 0.04) !important;
   color: #94a3b8 !important;
   border-color: rgba(255, 255, 255, 0.08) !important;
-}
-
-html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+}html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
   .nav-tabs, .category-tabs, .visual-tabs-nav, .filter-nav, .tab-triggers
 ) :is(button, a, .tab-item):is(.active, .is-active, [aria-selected="true"]),
 [data-theme='dark'] :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
@@ -677,9 +624,7 @@ html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-w
   background-color: var(--color-primary, #3b82f6) !important;
   color: #ffffff !important;
   border-color: transparent !important;
-}
-
-/* 11. 边框、分割线及次级徽章暗黑适配 (Borders, Dividers & Neutral Badges) */
+}/* 11. 边框、分割线及次级徽章暗黑适配 (Borders, Dividers & Neutral Badges) */
 html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
   hr, .divider, [class*="-divider"], .separator
 ),
@@ -688,9 +633,7 @@ html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-w
 ) {
   border-color: rgba(255, 255, 255, 0.08) !important;
   background-color: rgba(255, 255, 255, 0.08) !important;
-}
-
-html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+}html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
   .badge:not([class*="-primary"]):not([class*="-danger"]):not([class*="-warning"]):not([class*="-success"]):not([class*="hot"]),
   .tag:not([class*="-primary"]):not([class*="-danger"]):not([class*="-warning"]):not([class*="-success"]):not([class*="hot"]),
   [class*="-tag"]:not([class*="-primary"]):not([class*="-danger"]):not([class*="-warning"]):not([class*="-success"]):not([class*="hot"]):not(.badge)
@@ -703,4 +646,8 @@ html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-w
   background-color: rgba(255, 255, 255, 0.08) !important;
   color: #cbd5e1 !important;
   border-color: rgba(255, 255, 255, 0.12) !important;
+}.ql-ih-media-wrapper.anim-float {
+  animation:
+    ql_ih_fadeLeft 1s ease-out 0.2s forwards,
+    ql_ih_float 6s ease-in-out infinite 1.2s;
 }

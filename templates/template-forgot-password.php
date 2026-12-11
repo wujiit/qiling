@@ -12,10 +12,22 @@ if ( is_user_logged_in() ) {
     exit;
 }
 
+if ( function_exists( 'developer_starter_is_forgot_password_enabled' ) && ! developer_starter_is_forgot_password_enabled() ) {
+    if ( function_exists( 'developer_starter_render_auth_404_and_exit' ) ) {
+        developer_starter_render_auth_404_and_exit();
+    }
+    status_header( 404 );
+    exit;
+}
+
 get_header();
 
 $captcha_enable = developer_starter_get_option( 'auth_captcha_enable', '' );
 $login_page_id = developer_starter_get_option( 'login_page_id', '' );
+$auth_modal_only = function_exists( 'developer_starter_is_auth_modal_only_enabled' ) && developer_starter_is_auth_modal_only_enabled();
+$modal_login_return_url = $auth_modal_only
+    ? ( function_exists( 'developer_starter_get_modal_auth_redirect_url' ) ? developer_starter_get_modal_auth_redirect_url( 'login' ) : add_query_arg( 'ds_auth', 'login', home_url( '/' ) ) )
+    : '';
 $password_strength = developer_starter_get_option( 'password_strength', 'medium' );
 
 // SMS设置
@@ -144,18 +156,7 @@ $auth_page_sms_nonce = wp_create_nonce( 'sms_nonce' );
                 </div>
                 
                 <?php if ( $captcha_enable ) : ?>
-                <div class="form-group captcha-group">
-                    <div class="slider-captcha" id="slider-captcha">
-                        <div class="captcha-track">
-                            <div class="captcha-slider">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-                            </div>
-                            <div class="captcha-progress"></div>
-                            <span class="captcha-text"><?php esc_html_e( '向右滑动完成验证', 'qiling' ); ?></span>
-                        </div>
-                    </div>
-                    <input type="hidden" name="captcha_verified" value="false" class="captcha-verified-input" />
-                </div>
+                    <?php developer_starter_render_captcha_field( 'slider-captcha' ); ?>
                 <?php endif; ?>
                 
                 <div class="form-message" id="form-message"></div>
@@ -196,18 +197,7 @@ $auth_page_sms_nonce = wp_create_nonce( 'sms_nonce' );
                 </div>
                 
                 <?php if ( $captcha_enable ) : ?>
-                <div class="form-group captcha-group">
-                    <div class="slider-captcha" id="phone-slider-captcha">
-                        <div class="captcha-track">
-                            <div class="captcha-slider">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-                            </div>
-                            <div class="captcha-progress"></div>
-                            <span class="captcha-text"><?php esc_html_e( '向右滑动完成验证', 'qiling' ); ?></span>
-                        </div>
-                    </div>
-                    <input type="hidden" name="captcha_verified" value="false" class="captcha-verified-input" />
-                </div>
+                    <?php developer_starter_render_captcha_field( 'phone-slider-captcha' ); ?>
                 <?php endif; ?>
                 
                 <div class="form-group">
@@ -258,7 +248,11 @@ $auth_page_sms_nonce = wp_create_nonce( 'sms_nonce' );
             
             <?php endif; ?>
             
-            <?php if ( $login_page_id ) : ?>
+            <?php if ( $auth_modal_only ) : ?>
+            <div class="auth-footer">
+                <p><a href="<?php echo esc_url( $modal_login_return_url ); ?>"><?php esc_html_e( '← 返回登录', 'qiling' ); ?></a></p>
+            </div>
+            <?php elseif ( $login_page_id ) : ?>
             <div class="auth-footer">
                 <p><a href="<?php echo esc_url( get_permalink( $login_page_id ) ); ?>"><?php esc_html_e( '← 返回登录', 'qiling' ); ?></a></p>
             </div>
@@ -275,7 +269,9 @@ $auth_page_config = array(
     'ajaxUrl'     => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
     'authNonce'   => wp_create_nonce( 'developer_starter_auth' ),
     'smsNonce'    => $auth_page_sms_nonce,
-    'loginUrl'    => $login_page_id ? esc_url_raw( get_permalink( $login_page_id ) ) : esc_url_raw( home_url() ),
+    'loginUrl'    => $auth_modal_only
+        ? esc_url_raw( $modal_login_return_url )
+        : ( $login_page_id ? esc_url_raw( get_permalink( $login_page_id ) ) : esc_url_raw( home_url() ) ),
     'homeUrl'     => esc_url_raw( home_url() ),
     'i18n'        => array(
         'sendCode'            => __( '获取验证码', 'qiling' ),

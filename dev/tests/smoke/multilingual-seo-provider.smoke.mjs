@@ -34,9 +34,14 @@ export async function run() {
     assertFileExists(file, `Theme multilingual SEO provider chain missing required file: ${file}`);
   });
 
-  const pluginMain = readWorkspaceFile('plugins/xb-aifanyi-translator/xb-aifanyi-translator.php');
-  const pluginFrontendTrait = readWorkspaceFile('plugins/xb-aifanyi-translator/includes/class-xb-aifanyi-frontend-language-trait.php');
-  const pluginTranslationTrait = readWorkspaceFile('plugins/xb-aifanyi-translator/includes/class-xb-aifanyi-translation-engine-trait.php');
+  const pluginMain = readWorkspaceFile('qilingaitranslator/qilingaitranslator.php');
+  const pluginFrontendTrait = [
+    'qilingaitranslator/includes/class-xb-aifanyi-frontend-language-trait.php',
+    'qilingaitranslator/includes/frontend/class-xb-aifanyi-frontend-routing-trait.php',
+    'qilingaitranslator/includes/frontend/class-xb-aifanyi-frontend-seo-trait.php',
+    'qilingaitranslator/includes/frontend/class-xb-aifanyi-frontend-filter-trait.php',
+  ].map(readWorkspaceFile).join('\n');
+  const pluginTranslationTrait = readWorkspaceFile('qilingaitranslator/includes/class-xb-aifanyi-translation-engine-trait.php');
   const themeContentHelpers = readThemeFile('inc/core/helpers/helpers-content-modules.php');
   const themeUrlHelpers = readThemeFile('inc/core/helpers/helpers-url-i18n-routing.php');
   const schemaEnginePhp = readThemeFile('inc/seo/class-industry-schema-engine.php');
@@ -58,8 +63,8 @@ export async function run() {
     "method_exists($xb_aifanyi_translator, 'xb_aifanyi_scan_site_seo_diagnostics')",
     "method_exists($xb_aifanyi_translator, 'xb_aifanyi_generate_site_seo_meta')",
     "method_exists($xb_aifanyi_translator, 'xb_aifanyi_export_site_seo_diagnostics')",
-    "'provider' => 'xb-aifanyi-translator'",
-    "'provider_label' => '启灵AI多语言'",
+    "'provider' => 'qilingaitranslator'",
+    "'provider_label' => __('启灵AI多语言', 'qilingaitranslator')",
   ].forEach((needle) => {
     assertContains(pluginMain, needle, `启灵AI多语言 plugin wrapper contract changed unexpectedly: ${needle}`);
   });

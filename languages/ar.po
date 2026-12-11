@@ -1,0 +1,767 @@
+# Arabic (Frontend) translation for Qiling Theme.
+# Copyright (C) 2026 Qiling Theme
+# This file is distributed under the same license as the Qiling Theme package.
+msgid ""
+msgstr ""
+"Project-Id-Version: 启灵 2.9.0\n"
+"Report-Msgid-Bugs-To: https://www.jingxialai.com\n"
+"POT-Creation-Date: 2026-12-11 11:00+0800\n"
+"PO-Revision-Date: 2026-12-11 11:00+0800\n"
+"Last-Translator: Qiling Team\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"X-Domain: qiling\n"
+
+msgid "%d 分钟阅读"
+msgstr "%d دقيقة للقراءة"
+
+msgid "%d 分钟阅读 · %s 字"
+msgstr "%d دقيقة للقراءة · %s كلمة"
+
+msgid "%s 条结果"
+msgstr "%s نتيجة"
+
+msgid "%s 次浏览"
+msgstr "%s مشاهدة"
+
+msgid "%s 篇内容"
+msgstr "%s عنصر"
+
+msgid "%s 篇文章"
+msgstr "%s مقال"
+
+msgid "%s 阅读"
+msgstr "%s قراءة"
+
+msgid "&laquo; 上一页"
+msgstr "&laquo; السابق"
+
+msgid "&larr; 较早的评论"
+msgstr "&rarr; تعليقات أقدم"
+
+msgid "Cookie 提示"
+msgstr "إشعار ملفات تعريف الارتباط"
+
+msgid "Cookie 设置"
+msgstr "إعدادات ملفات تعريف الارتباط"
+
+msgid "TA 的文章"
+msgstr "مقالات الكاتب"
+
+msgid "上一张"
+msgstr "الصورة السابقة"
+
+msgid "上一篇"
+msgstr "المقال السابق"
+
+msgid "上一页"
+msgstr "السابق"
+
+msgid "下一张"
+msgstr "الصورة التالية"
+
+msgid "下一篇"
+msgstr "المقال التالي"
+
+msgid "下一页"
+msgstr "التالي"
+
+msgid "下一页 &raquo;"
+msgstr "التالي &raquo;"
+
+msgid "下载"
+msgstr "تحميل"
+
+msgid "下载海报"
+msgstr "تحميل الملصق"
+
+msgid "专业的企业服务提供商，致力于为客户提供优质的产品与服务。"
+msgstr "مزوّد خدمات مؤسسية محترف يلتزم بتقديم منتجات وخدمات عالية الجودة."
+
+msgid "专题归档"
+msgstr "أرشيف المواضيع"
+
+msgid "个人中心"
+msgstr "حسابي"
+
+msgid "主侧边栏"
+msgstr "الشريط الجانبي الرئيسي"
+
+msgid "主导航"
+msgstr "القائمة الرئيسية"
+
+msgid "也许您可以试试搜索："
+msgstr "يمكنك تجربة البحث هنا:"
+
+msgid "了解更多"
+msgstr "معرفة المزيد"
+
+msgid "企业文化"
+msgstr "ثقافة الشركة"
+
+msgid "作者正在准备内容，先去其他分类看看吧。"
+msgstr "المحتوى قيد الإعداد، يمكنك تصفح التصنيفات الأخرى."
+
+msgid "侧边栏"
+msgstr "الشريط الجانبي"
+
+msgid "保存设置"
+msgstr "حفظ الإعدادات"
+
+msgid "停止"
+msgstr "إيقاف"
+
+msgid "全文共 %s 字，预计阅读 %d 分钟"
+msgstr "إجمالي %s كلمة، وقت القراءة المتوقع %d دقيقة"
+
+msgid "全部"
+msgstr "الكل"
+
+msgid "全部接受"
+msgstr "قبول الكل"
+
+msgid "公司地址"
+msgstr "عنوان الشركة"
+
+msgid "公司环境"
+msgstr "بيئة العمل والمرافق"
+
+msgid "公司简介"
+msgstr "نبذة عن الشركة"
+
+msgid "共 %s 篇公开文章"
+msgstr "إجمالي %s مقال منشور"
+
+msgid "关于我们"
+msgstr "من نحن"
+
+msgid "关注"
+msgstr "متابعة"
+
+msgid "关注我们"
+msgstr "تابعنا"
+
+msgid "关闭"
+msgstr "إغلاق"
+
+msgid "关闭搜索"
+msgstr "إغلاق البحث"
+
+msgid "关闭目录"
+msgstr "إغلاق الفهرس"
+
+msgid "关闭菜单"
+msgstr "إغلاق القائمة"
+
+msgid "内容归档"
+msgstr "أرشيف المحتوى"
+
+msgid "写下你的评论..."
+msgstr "اكتب تعليقك هنا..."
+
+msgid "准备开始？"
+msgstr "هل أنت مستعد للبدء؟"
+
+msgid "准备朗读"
+msgstr "جاهز للقراءة"
+
+msgid "分类"
+msgstr "التصنيفات"
+
+msgid "分类："
+msgstr "التصنيف:"
+
+msgid "分页"
+msgstr "الترقيم"
+
+msgid "分页："
+msgstr "الصفحات:"
+
+msgid "切换到综合搜索"
+msgstr "التبديل إلى البحث الشامل"
+
+msgid "切换夜间模式"
+msgstr "تبديل الوضع الليلي"
+
+msgid "切换搜索模式"
+msgstr "تبديل وضع البحث"
+
+msgid "切换暗黑模式"
+msgstr "تبديل الوضع الداكن"
+
+msgid "加入"
+msgstr "انضم"
+
+msgid "加载失败，请稍后再试"
+msgstr "فشل التحميل، يرجى المحاولة لاحقًا"
+
+msgid "加载更多"
+msgstr "تحميل المزيد"
+
+msgid "参与讨论"
+msgstr "شارك في النقاش"
+
+msgid "友情链接："
+msgstr "روابط صديقة:"
+
+msgid "发展历程"
+msgstr "مسيرة التطور"
+
+msgid "发表评论"
+msgstr "إرسال تعليق"
+
+msgid "取消"
+msgstr "إلغاء"
+
+msgid "取消回复"
+msgstr "إلغاء الرد"
+
+msgid "可以换一个更短的关键词，或从最新内容继续浏览。"
+msgstr "جرّب كلمة بحث أقصر أو تصفح أحدث المحتوى."
+
+msgid "响应解析失败："
+msgstr "فشل في معالجة الاستجابة:"
+
+msgid "商店侧边栏"
+msgstr "الشريط الجانبي للمتجر"
+
+msgid "团队成员"
+msgstr "فريق العمل"
+
+msgid "在此浏览器中保存我的昵称和邮箱，方便下次评论。"
+msgstr "احفظ اسمي وبريدي الإلكتروني في هذا المتصفح للتعليق في المرة القادمة."
+
+msgid "在线留言"
+msgstr "أرسل رسالة"
+
+msgid "地址"
+msgstr "العنوان"
+
+msgid "地址:"
+msgstr "العنوان:"
+
+msgid "复制代码"
+msgstr "نسخ الكود"
+
+msgid "大分类"
+msgstr "التصنيف الرئيسي"
+
+msgid "小分类"
+msgstr "التصنيف الفرعي"
+
+msgid "展开目录"
+msgstr "توسيع الفهرس"
+
+msgid "已关注"
+msgstr "تتم المتابعة"
+
+msgid "已复制"
+msgstr "تم النسخ"
+
+msgid "已经到底了"
+msgstr "وصلت إلى النهاية"
+
+msgid "帮助了解访问表现，例如 GA4、Clarity 或其他统计代码。"
+msgstr "تساعدنا على فهم أداء الزيارات مثل أدوات التحليل والإحصاء."
+
+msgid "广告"
+msgstr "الإعلانات"
+
+msgid "归档统计"
+msgstr "إحصائيات الأرشيف"
+
+msgid "归档面包屑"
+msgstr "مسار التنقل للأرشيف"
+
+msgid "微信"
+msgstr "WeChat"
+
+msgid "微信:"
+msgstr "WeChat:"
+
+msgid "微信二维码"
+msgstr "رمز QR لـ WeChat"
+
+msgid "微信公众号"
+msgstr "حساب WeChat الرسمي"
+
+msgid "必要"
+msgstr "ضرورية"
+
+msgid "快速链接"
+msgstr "روابط سريعة"
+
+msgid "您的姓名"
+msgstr "الاسم الكامل"
+
+msgid "您的电话"
+msgstr "رقم الهاتف"
+
+msgid "您的邮箱"
+msgstr "البريد الإلكتروني"
+
+msgid "我们期待与您的合作"
+msgstr "نتطلع إلى التعاون معكم"
+
+msgid "打开目录"
+msgstr "فتح الفهرس"
+
+msgid "打开菜单"
+msgstr "فتح القائمة"
+
+msgid "扫码关注公众号"
+msgstr "امسح الرمز لمتابعة الحساب الرسمي"
+
+msgid "扫码关注抖音"
+msgstr "امسح الرمز للمتابعة"
+
+msgid "扫码添加微信"
+msgstr "امسح الرمز للتواصل عبر WeChat"
+
+msgid "抖音"
+msgstr "Douyin"
+
+msgid "抖音二维码"
+msgstr "رمز QR لـ Douyin"
+
+msgid "抱歉，您访问的页面不存在或已被移除。请检查网址是否正确，或返回首页继续浏览。"
+msgstr "عذرًا، الصفحة التي تبحث عنها غير موجودة أو تم نقلها. يرجى التحقق من الرابط أو العودة إلى الرئيسية."
+
+msgid "抱歉，没有找到匹配的内容。请尝试更换关键词或返回首页。"
+msgstr "عذرًا، لم نعثر على محتوى مطابق. جرّب كلمة مفتاحية أخرى أو عد إلى الرئيسية."
+
+msgid "拒绝非必要"
+msgstr "رفض غير الضروري"
+
+msgid "排序："
+msgstr "الترتيب حسب:"
+
+msgid "接受全部"
+msgstr "قبول الكل"
+
+msgid "提交"
+msgstr "إرسال"
+
+msgid "提交搜索"
+msgstr "إرسال البحث"
+
+msgid "提交留言"
+msgstr "إرسال الرسالة"
+
+msgid "搜索"
+msgstr "بحث"
+
+msgid "搜索关键词"
+msgstr "ابحث بالكلمات المفتاحية"
+
+msgid "搜索模式"
+msgstr "وضع البحث"
+
+msgid "搜索结果"
+msgstr "نتائج البحث"
+
+msgid "搜索结果分页"
+msgstr "ترقيم نتائج البحث"
+
+msgid "搜索结果：%s"
+msgstr "نتائج البحث: %s"
+
+msgid "搜索范围"
+msgstr "نطاق البحث"
+
+msgid "操作失败"
+msgstr "فشلت العملية"
+
+msgid "收藏"
+msgstr "حفظ"
+
+msgid "收起目录"
+msgstr "طي الفهرس"
+
+msgid "文章"
+msgstr "المقالات"
+
+msgid "文章上一篇下一篇"
+msgstr "التنقل بين المقالات"
+
+msgid "文章侧边栏"
+msgstr "الشريط الجانبي للمقالات"
+
+msgid "文章分页"
+msgstr "ترقيم المقال"
+
+msgid "文章分页导航"
+msgstr "التنقل بين صفحات المقالات"
+
+msgid "文章海报"
+msgstr "ملصق المقال"
+
+msgid "文章语音朗读"
+msgstr "الاستماع إلى المقال"
+
+msgid "文章面包屑"
+msgstr "مسار التنقل للمقال"
+
+msgid "日期归档"
+msgstr "أرشيف التاريخ"
+
+msgid "时间"
+msgstr "ساعات العمل"
+
+msgid "昵称"
+msgstr "الاسم"
+
+msgid "昵称 *"
+msgstr "الاسم *"
+
+msgid "暂停"
+msgstr "إيقاف مؤقت"
+
+msgid "暂无产品"
+msgstr "لا توجد منتجات حاليًا"
+
+msgid "暂无内容"
+msgstr "لا يوجد محتوى"
+
+msgid "暂无内容。"
+msgstr "لا يوجد محتوى حاليًا."
+
+msgid "暂无可显示的文章。"
+msgstr "لا توجد مقالات للعرض حاليًا."
+
+msgid "暂无图片"
+msgstr "لا توجد صورة"
+
+msgid "暂无常见问题"
+msgstr "لا توجد أسئلة شائعة حاليًا"
+
+msgid "暂无案例"
+msgstr "لا توجد مشاريع حاليًا"
+
+msgid "暂无评论，快来抢沙发吧！"
+msgstr "لا توجد تعليقات بعد، كن أول من يعلّق!"
+
+msgid "暂时没有内容"
+msgstr "لا يوجد محتوى حاليًا"
+
+msgid "更新于 %s"
+msgstr "آخر تحديث في %s"
+
+msgid "更新的评论 &rarr;"
+msgstr "تعليقات أحدث &larr;"
+
+msgid "最新"
+msgstr "الأحدث"
+
+msgid "最新发布"
+msgstr "أحدث المنشورات"
+
+msgid "最新文章"
+msgstr "أحدث المقالات"
+
+msgid "有任何问题？请随时与我们联系"
+msgstr "هل لديك أي استفسار؟ لا تتردد في التواصل معنا"
+
+msgid "朗读文章"
+msgstr "قراءة المقال صوتيًا"
+
+msgid "未找到与 \"%s\" 相关的内容"
+msgstr "لم يتم العثور على نتائج مطابقة لـ \"%s\""
+
+msgid "未找到相关结果"
+msgstr "لم يتم العثور على نتائج"
+
+msgid "未读通知"
+msgstr "إشعارات غير مقروءة"
+
+msgid "本网站使用 Cookie 和类似技术来提升访问体验。"
+msgstr "يستخدم هذا الموقع ملفات تعريف الارتباط وتقنيات مشابهة لتحسين تجربة التصفح."
+
+msgid "本网站使用Cookie和类似技术来提升您的体验。继续使用本网站即表示您同意我们的隐私政策。"
+msgstr "يستخدم هذا الموقع ملفات تعريف الارتباط لتحسين تجربتك. استمرارك في التصفح يعني موافقتك على سياسة الخصوصية."
+
+msgid "查看更多"
+msgstr "عرض المزيد"
+
+msgid "查看最新内容"
+msgstr "عرض أحدث المحتوى"
+
+msgid "查看详情"
+msgstr "عرض التفاصيل"
+
+msgid "标签"
+msgstr "الوسوم"
+
+msgid "标签归档"
+msgstr "أرشيف الوسوم"
+
+msgid "标签："
+msgstr "الوسوم:"
+
+msgid "标题"
+msgstr "العنوان"
+
+msgid "欢迎联系我们"
+msgstr "يسعدنا تواصلكم معنا"
+
+msgid "欢迎访问网站"
+msgstr "مرحبًا بك في موقعنا"
+
+msgid "正在加载..."
+msgstr "جاري التحميل..."
+
+msgid "正文"
+msgstr "المحتوى"
+
+msgid "此处暂无发布内容，请稍后再来查看。"
+msgstr "لا يوجد محتوى منشور هنا بعد، يرجى العودة لاحقًا."
+
+msgid "浏览"
+msgstr "المشاهدات"
+
+msgid "添加官方微信"
+msgstr "أضف حساب WeChat الرسمي"
+
+msgid "点赞"
+msgstr "إعجاب"
+
+msgid "热门"
+msgstr "الأكثر شيوعًا"
+
+msgid "热门搜索"
+msgstr "عمليات البحث الشائعة"
+
+msgid "热门文章"
+msgstr "المقالات الشائعة"
+
+msgid "版权所有"
+msgstr "جميع الحقوق محفوظة"
+
+msgid "生成海报"
+msgstr "إنشاء ملصق"
+
+msgid "用于其他第三方代码，请按实际用途谨慎开启。"
+msgstr "تُستخدم لأكواد الطرف الثالث الأخرى، يرجى تفعيلها حسب الحاجة."
+
+msgid "用于广告追踪、再营销和投放转化，例如 Meta Pixel。"
+msgstr "تُستخدم لتتبع الإعلانات وإعادة الاستهداف وقياس التحويلات."
+
+msgid "用于网站安全、基础功能和偏好保存，始终启用。"
+msgstr "تُستخدم لأمان الموقع والوظائف الأساسية وحفظ التفضيلات، وتكون مفعّلة دائمًا."
+
+msgid "用于营销自动化、转化分析和客户互动工具。"
+msgstr "تُستخدم لأتمتة التسويق وتحليل التحويلات وأدوات التفاعل مع العملاء."
+
+msgid "电子邮箱"
+msgstr "البريد الإلكتروني"
+
+msgid "电话"
+msgstr "الهاتف"
+
+msgid "电话:"
+msgstr "الهاتف:"
+
+msgid "留言内容"
+msgstr "نص الرسالة"
+
+msgid "登出"
+msgstr "تسجيل الخروج"
+
+msgid "登录"
+msgstr "تسجيل الدخول"
+
+msgid "目录"
+msgstr "الفهرس"
+
+msgid "相关文章"
+msgstr "مقالات ذات صلة"
+
+msgid "相册分页"
+msgstr "ترقيم المعرض"
+
+msgid "私信"
+msgstr "رسالة خاصة"
+
+msgid "移动端导航"
+msgstr "التنقل عبر الجوال"
+
+msgid "移动端菜单"
+msgstr "قائمة الجوال"
+
+msgid "立即在线咨询"
+msgstr "استشارة فورية عبر الإنترنت"
+
+msgid "立即登录"
+msgstr "تسجيل الدخول الآن"
+
+msgid "立即登录 / 注册"
+msgstr "تسجيل الدخول / إنشاء حساب"
+
+msgid "立即联系我们，获取专业咨询"
+msgstr "تواصل معنا الآن للحصول على استشارة احترافية"
+
+msgid "管理后台"
+msgstr "لوحة التحكم"
+
+msgid "类型归档"
+msgstr "أرشيف الأنواع"
+
+msgid "统计"
+msgstr "إحصائيات"
+
+msgid "继续"
+msgstr "متابعة"
+
+msgid "继续搜索..."
+msgstr "متابعة البحث..."
+
+msgid "综合搜索"
+msgstr "بحث شامل"
+
+msgid "网站地址"
+msgstr "الموقع الإلكتروني"
+
+msgid "网络错误，请稍后再试"
+msgstr "خطأ في الشبكة، يرجى المحاولة لاحقًا"
+
+msgid "联系信息"
+msgstr "معلومات التواصل"
+
+msgid "联系地址"
+msgstr "العنوان"
+
+msgid "联系微信"
+msgstr "WeChat للتواصل"
+
+msgid "联系我们"
+msgstr "اتصل بنا"
+
+msgid "联系方式"
+msgstr "اتصل بنا"
+
+msgid "联系电话"
+msgstr "رقم الهاتف"
+
+msgid "联系邮箱"
+msgstr "البريد الإلكتروني"
+
+msgid "自定义"
+msgstr "مخصص"
+
+msgid "自定义设置"
+msgstr "تخصيص الإعدادات"
+
+msgid "营销"
+msgstr "التسويق"
+
+msgid "访问中断"
+msgstr "تعذّر الوصول"
+
+msgid "评论"
+msgstr "التعليقات"
+
+msgid "评论内容"
+msgstr "محتوى التعليق"
+
+msgid "评论已关闭"
+msgstr "التعليقات مغلقة"
+
+msgid "该作者暂未发布任何文章"
+msgstr "لم ينشر هذا الكاتب أي مقالات بعد"
+
+msgid "该分类下暂无文章"
+msgstr "لا توجد مقالات في هذا التصنيف حاليًا"
+
+msgid "语言切换"
+msgstr "تغيير اللغة"
+
+msgid "请先登录后发表评论"
+msgstr "يرجى تسجيل الدخول أولًا لإضافة تعليق"
+
+msgid "请输入关键词开始搜索"
+msgstr "أدخل كلمة مفتاحية لبدء البحث"
+
+msgid "请输入关键词搜索..."
+msgstr "أدخل كلمات البحث..."
+
+msgid "读者评论"
+msgstr "تعليقات القراء"
+
+msgid "资质荣誉"
+msgstr "الشهادات والجوائز"
+
+msgid "输入关键词搜索..."
+msgstr "أدخل كلمات البحث..."
+
+msgid "返回上页"
+msgstr "العودة للصفحة السابقة"
+
+msgid "返回首页"
+msgstr "العودة إلى الرئيسية"
+
+msgid "这个人很懒，什么都没有留下..."
+msgstr "لا توجد نبذة تعريفية بعد."
+
+msgid "这个归档下暂时还没有公开文章，可以换个关键词或返回首页继续浏览。"
+msgstr "لا توجد مقالات منشورة في هذا الأرشيف حاليًا. يمكنك تجربة البحث أو العودة إلى الرئيسية."
+
+msgid "这条路径暂时不可达"
+msgstr "هذا الرابط غير متاح حاليًا"
+
+msgid "这里汇总了 %s 发布的内容。"
+msgstr "فيما يلي جميع المحتويات المنشورة بواسطة %s."
+
+msgid "退出登录"
+msgstr "تسجيل الخروج"
+
+msgid "选择语言"
+msgstr "اختر اللغة"
+
+msgid "邮箱"
+msgstr "البريد الإلكتروني"
+
+msgid "邮箱 *"
+msgstr "البريد الإلكتروني *"
+
+msgid "邮箱:"
+msgstr "البريد الإلكتروني:"
+
+msgid "重试加载"
+msgstr "إعادة المحاولة"
+
+msgid "长按二维码识别添加客服微信"
+msgstr "اضغط مطولًا على رمز QR للتواصل عبر WeChat"
+
+msgid "阅读更多 →"
+msgstr "اقرأ المزيد ←"
+
+msgid "阅读进度"
+msgstr "تقدم القراءة"
+
+msgid "随机"
+msgstr "عشوائي"
+
+msgid "随机文章"
+msgstr "مقالات مختارة"
+
+msgid "面包屑导航"
+msgstr "مسار التنقل"
+
+msgid "页面侧边栏"
+msgstr "الشريط الجانبي للصفحات"
+
+msgid "页面分页"
+msgstr "ترقيم الصفحات"
+
+msgid "页面未找到"
+msgstr "الصفحة غير موجودة"
+
+msgid "首页"
+msgstr "الرئيسية"
+
+msgid "（无标题）"
+msgstr "(بدون عنوان)"

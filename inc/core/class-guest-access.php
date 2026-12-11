@@ -56,6 +56,10 @@ class Guest_Access {
     }
 
     private function get_login_url() {
+        if ( function_exists( 'developer_starter_is_auth_modal_only_enabled' ) && developer_starter_is_auth_modal_only_enabled() ) {
+            return '';
+        }
+
         $redirect_path = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( (string) $_SERVER['REQUEST_URI'] ) ) : '';
         $redirect = $redirect_path ? home_url( $redirect_path ) : home_url( '/' );
         $login_page_id = developer_starter_get_option( 'login_page_id', '' );
@@ -66,9 +70,14 @@ class Guest_Access {
     }
 
     private function get_allowed_page_ids() {
-        $login_page_id = (int) developer_starter_get_option( 'login_page_id', '' );
-        $register_page_id = (int) developer_starter_get_option( 'register_page_id', '' );
-        $forgot_page_id = (int) developer_starter_get_option( 'forgot_password_page_id', '' );
+        $modal_only = function_exists( 'developer_starter_is_auth_modal_only_enabled' ) && developer_starter_is_auth_modal_only_enabled();
+        $forgot_enabled = function_exists( 'developer_starter_is_forgot_password_enabled' )
+            ? developer_starter_is_forgot_password_enabled()
+            : true;
+
+        $login_page_id = $modal_only ? 0 : (int) developer_starter_get_option( 'login_page_id', '' );
+        $register_page_id = $modal_only ? 0 : (int) developer_starter_get_option( 'register_page_id', '' );
+        $forgot_page_id = $forgot_enabled ? (int) developer_starter_get_option( 'forgot_password_page_id', '' ) : 0;
         $allowed = array_filter( array( $login_page_id, $register_page_id, $forgot_page_id ) );
         return array_values( $allowed );
     }

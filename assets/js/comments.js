@@ -17,7 +17,8 @@
             return true;
         }
 
-        if (loginUrl) {
+        var modalOnly = !!(window.developerStarterData && window.developerStarterData.loginModal && window.developerStarterData.loginModal.modalOnly);
+        if (!modalOnly && loginUrl && loginUrl.charAt(0) !== '#') {
             window.location.href = loginUrl;
             return true;
         }

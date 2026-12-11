@@ -62,7 +62,7 @@
             var spacer = document.createTextNode(' ');
             var link = document.createElement('a');
             link.href = loginUrl;
-            link.setAttribute('data-login-url', loginUrl);
+            link.setAttribute('data-login-url', loginUrl.charAt(0) === '#' ? '' : loginUrl);
             link.setAttribute('data-ds-login-trigger', 'modal');
             link.textContent = contactLoginNowText;
             link.style.marginLeft = '6px';

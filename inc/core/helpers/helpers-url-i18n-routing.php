@@ -1538,6 +1538,7 @@ if ( ! function_exists( 'developer_starter_get_multilingual_languages' ) ) {
                     'de' => 'de_DE',
                     'es' => 'es_ES',
                     'ru' => 'ru_RU',
+                    'ar' => 'ar',
                 );
                 $locale = isset( $locale_map[ $code ] ) ? $locale_map[ $code ] : 'zh_CN';
             }
@@ -1966,6 +1967,7 @@ if ( ! function_exists( 'developer_starter_get_frontend_locale_by_lang' ) ) {
             'de' => 'de_DE',
             'es' => 'es_ES',
             'ru' => 'ru_RU',
+            'ar' => 'ar',
         );
 
         return isset( $locale_map[ $lang ] ) ? $locale_map[ $lang ] : 'zh_CN';

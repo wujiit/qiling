@@ -775,11 +775,11 @@ trait Admin_Settings_Field_Render_Tools_Trait {
 
                 function doPush(action, nonceEl, button) {
                     if (!textarea.value.trim()) {
-                        if (msg) msg.textContent = '请先输入要推送的URL';
+                        if (msg) msg.textContent = <?php echo wp_json_encode( __( '请先输入要推送的URL', 'qiling' ) ); ?>;
                         return;
                     }
                     if (button) button.disabled = true;
-                    if (msg) msg.textContent = '正在推送...';
+                    if (msg) msg.textContent = <?php echo wp_json_encode( __( '正在推送...', 'qiling' ) ); ?>;
                     var data = new FormData();
                     data.append('action', action);
                     data.append('nonce', nonceEl ? nonceEl.value : '');
@@ -788,14 +788,14 @@ trait Admin_Settings_Field_Render_Tools_Trait {
                         .then(function(res) { return res.json(); })
                         .then(function(res) {
                             if (msg) {
-                                msg.textContent = res && res.data && res.data.message ? res.data.message : (res && res.success ? '推送成功' : '推送失败');
+                                msg.textContent = res && res.data && res.data.message ? res.data.message : (res && res.success ? <?php echo wp_json_encode( __( '推送成功', 'qiling' ) ); ?> : <?php echo wp_json_encode( __( '推送失败', 'qiling' ) ); ?>);
                             }
                             if (res && res.success) {
                                 textarea.value = '';
                             }
                         })
                         .catch(function() {
-                            if (msg) msg.textContent = '推送失败，请稍后再试';
+                            if (msg) msg.textContent = <?php echo wp_json_encode( __( '推送失败，请稍后再试', 'qiling' ) ); ?>;
                         })
                         .finally(function() {
                             if (button) button.disabled = false;
@@ -804,7 +804,7 @@ trait Admin_Settings_Field_Render_Tools_Trait {
 
                 function doHistory(mode, button) {
                     if (button) button.disabled = true;
-                    if (historyMsg) historyMsg.textContent = mode === 'failed' ? '正在重试失败内容...' : '正在推送历史内容...';
+                    if (historyMsg) historyMsg.textContent = mode === 'failed' ? <?php echo wp_json_encode( __( '正在重试失败内容...', 'qiling' ) ); ?> : <?php echo wp_json_encode( __( '正在推送历史内容...', 'qiling' ) ); ?>;
                     var data = new FormData();
                     data.append('action', 'ds_seo_push_history');
                     data.append('nonce', historyNonce ? historyNonce.value : '');
@@ -816,11 +816,11 @@ trait Admin_Settings_Field_Render_Tools_Trait {
                         .then(function(res) { return res.json(); })
                         .then(function(res) {
                             if (historyMsg) {
-                                historyMsg.textContent = res && res.data && res.data.message ? res.data.message : (res && res.success ? '批量推送完成' : '批量推送失败');
+                                historyMsg.textContent = res && res.data && res.data.message ? res.data.message : (res && res.success ? <?php echo wp_json_encode( __( '批量推送完成', 'qiling' ) ); ?> : <?php echo wp_json_encode( __( '批量推送失败', 'qiling' ) ); ?>);
                             }
                         })
                         .catch(function() {
-                            if (historyMsg) historyMsg.textContent = '批量推送失败，请稍后再试';
+                            if (historyMsg) historyMsg.textContent = <?php echo wp_json_encode( __( '批量推送失败，请稍后再试', 'qiling' ) ); ?>;
                         })
                         .finally(function() {
                             if (button) button.disabled = false;

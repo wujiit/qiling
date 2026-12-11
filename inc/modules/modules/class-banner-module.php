@@ -758,7 +758,7 @@ class Banner_Module extends Module_Base {
                         ?>
                         </div>
                     <?php endif; ?>
-                    <div class="stat-text" style="color: <?php echo esc_attr( $color ); ?>; text-align: left;">
+                    <div class="stat-text" style="color: <?php echo esc_attr( $color ); ?>; text-align: start;">
                         <div class="stat-number" style="font-size: var(--qiling-text-rem-1p5); font-weight: 700; line-height: 1.1;"><?php echo esc_html( $number ); ?></div>
                         <div class="stat-label" style="font-size: var(--qiling-text-rem-0p85); opacity: 0.8; color: <?php echo esc_attr( $label_color ); ?>;"><?php echo esc_html( $label ); ?></div>
                     </div>

@@ -227,6 +227,183 @@
     line-height: 1.4;
 }
 
+.ds-search-math-wrap {
+    margin-top: var(--qiling-space-6);
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--qiling-space-10);
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-visual {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-img-box {
+    position: relative;
+    flex: 1;
+    height: 48px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: 10px;
+    background: var(--color-neutral-100);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-img-box.is-loading .ds-math-captcha-img {
+    opacity: 0;
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-skeleton {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(var(--qiling-font-size-base) * 0.8);
+    color: var(--color-neutral-500);
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-img-box.is-loading .ds-math-captcha-skeleton {
+    display: flex;
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-refresh {
+    width: 44px;
+    height: 48px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: 10px;
+    background: var(--color-neutral-0);
+    color: var(--color-neutral-600);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-refresh:hover:not(:disabled) {
+    border-color: var(--color-primary, var(--color-info));
+    color: var(--color-primary-dark);
+    background: var(--qiling-color-eff6ff);
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-refresh.is-spinning svg {
+    animation: dsSearchMathSpin 0.8s linear infinite;
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-input {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    padding: 0 var(--qiling-space-12);
+    border: 1.5px solid var(--color-neutral-200);
+    border-radius: 10px;
+    background: var(--color-neutral-0);
+    color: var(--color-neutral-800);
+    font-size: calc(var(--qiling-font-size-base) * 0.92);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-input:focus {
+    outline: none;
+    border-color: var(--color-primary, var(--color-info));
+    box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.14);
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-verify-btn {
+    flex-shrink: 0;
+    min-width: 78px;
+    height: 42px;
+    padding: 0 var(--qiling-space-14);
+    border-radius: 10px;
+    border: 1px solid var(--qiling-color-bfdbfe);
+    background: var(--qiling-color-eff6ff);
+    color: var(--color-primary-dark);
+    font-size: calc(var(--qiling-font-size-base) * 0.85);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-verify-btn:hover:not(:disabled) {
+    background: var(--qiling-color-dbeafe);
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-status {
+    font-size: calc(var(--qiling-font-size-base) * 0.8125);
+    color: var(--color-neutral-500);
+    text-align: left;
+    line-height: 1.4;
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-status.is-success {
+    color: var(--color-success-dark);
+    font-weight: 600;
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-status.is-error {
+    color: var(--color-error);
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math.is-error .ds-math-captcha-input {
+    border-color: var(--color-error);
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math.verified .ds-math-captcha-input {
+    border-color: var(--color-success);
+    background: rgba(var(--color-success-rgb), 0.08);
+}
+
+.ds-search-math-wrap .slider-captcha.ds-captcha-provider-math.verified .ds-math-captcha-verify-btn {
+    border-color: var(--color-success);
+    background: var(--color-success);
+    color: var(--color-neutral-0);
+}
+
+@keyframes dsSearchMathSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 /* 暗黑模式适配 */
 .dark-mode .ds-search-captcha-modal,
 [data-theme='dark'] .ds-search-captcha-modal {
@@ -278,4 +455,45 @@
 :is(html.dark-mode, [data-theme='dark']) .ds-search-aliyun-wrap .slider-captcha.ds-captcha-provider-aliyun .ds-aliyun-captcha-button:hover {
     background: rgba(var(--color-primary-rgb), 0.24);
     border-color: rgba(var(--qiling-rgb-147-197-253), 0.52);
+}
+
+:is(html.dark-mode, [data-theme='dark']) .ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-img-box {
+    border-color: var(--dm-border, var(--color-neutral-700));
+    background: var(--color-neutral-200);
+}
+
+:is(html.dark-mode, [data-theme='dark']) .ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-refresh {
+    background: var(--color-neutral-900);
+    border-color: var(--dm-border, var(--color-neutral-700));
+    color: var(--dm-text-muted, var(--color-neutral-400));
+}
+
+:is(html.dark-mode, [data-theme='dark']) .ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-input {
+    background: var(--color-neutral-900);
+    border-color: var(--dm-border, var(--color-neutral-700));
+    color: var(--color-neutral-100);
+}
+
+:is(html.dark-mode, [data-theme='dark']) .ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-verify-btn {
+    background: rgba(var(--color-primary-rgb), 0.16);
+    border-color: rgba(var(--qiling-rgb-147-197-253), 0.36);
+    color: var(--qiling-color-bfdbfe);
+}
+
+:is(html.dark-mode, [data-theme='dark']) .ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-status {
+    color: var(--dm-text-muted, var(--color-neutral-400));
+}
+
+:is(html.dark-mode, [data-theme='dark']) .ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-status.is-success {
+    color: var(--qiling-color-86efac);
+}
+
+:is(html.dark-mode, [data-theme='dark']) .ds-search-math-wrap .slider-captcha.ds-captcha-provider-math .ds-math-captcha-status.is-error {
+    color: var(--qiling-color-fca5a5);
+}
+
+:is(html.dark-mode, [data-theme='dark']) .ds-search-math-wrap .slider-captcha.ds-captcha-provider-math.verified .ds-math-captcha-verify-btn {
+    background: var(--color-success);
+    border-color: var(--color-success);
+    color: var(--color-neutral-0);
 }

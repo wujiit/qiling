@@ -1224,6 +1224,235 @@
     font-weight: 600;
 }
 
+.modal-captcha .ds-math-captcha-loading {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    padding: 0 var(--qiling-space-12);
+    border-radius: 8px;
+    border: 1px dashed var(--color-neutral-200);
+    background: var(--color-neutral-50);
+    color: var(--color-neutral-500);
+    font-size: var(--qiling-text-13);
+}
+
+.modal-captcha.ds-captcha-provider-math .ds-math-captcha-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.modal-captcha.ds-captcha-provider-math .ds-math-captcha-row {
+    display: flex;
+    align-items: center;
+    gap: var(--qiling-space-8);
+    flex-wrap: nowrap;
+}
+
+.modal-captcha.ds-captcha-provider-math .ds-math-captcha-visual {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.modal-captcha.ds-captcha-provider-math .ds-math-captcha-img-box {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 138px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: 8px;
+    background: var(--color-neutral-100);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.modal-captcha.ds-captcha-provider-math .ds-math-captcha-img-box:hover:not(:disabled) {
+    border-color: var(--color-primary, var(--color-info));
+}
+
+.modal-captcha.ds-captcha-provider-math .ds-math-captcha-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-captcha.ds-captcha-provider-math .ds-math-captcha-img-box.is-loading .ds-math-captcha-img {
+    opacity: 0;
+}
+
+.modal-captcha.ds-captcha-provider-math .ds-math-captcha-skeleton {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    font-size: var(--qiling-text-12, 12px);
+    color: var(--color-neutral-500);
+    white-space: nowrap;
+}
+
+.modal-captcha.ds-captcha-provider-math .ds-math-captcha-img-box.is-loading .ds-math-captcha-skeleton {
+    display: flex;
+}
+
+.modal-captcha.ds-captcha-provider-math .ds-math-captcha-refresh {
+    width: 38px;
+    height: 40px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: 8px;
+    background: var(--color-neutral-0);
+    color: var(--color-neutral-500);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.modal-captcha.ds-captcha-provider-math .ds-math-captcha-refresh:hover:not(:disabled) {
+    border-color: var(--color-primary, var(--color-info));
+    color: var(--color-primary-hover);
+    background: var(--qiling-color-eff6ff);
+}
+
+.modal-captcha.ds-captcha-provider-math .ds-math-captcha-refresh:disabled,
+.modal-captcha.ds-captcha-provider-math .ds-math-captcha-img-box:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.modal-captcha.ds-captcha-provider-math .ds-math-captcha-refresh.is-spinning svg {
+    animation: dsModalMathSpin 0.8s linear infinite;
+}
+
+.modal-captcha.ds-captcha-provider-math .ds-math-captcha-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.login-modal-form .modal-captcha.ds-captcha-provider-math .ds-math-captcha-input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 40px;
+    padding: 0 var(--qiling-space-10);
+    border: 1.5px solid var(--color-neutral-200);
+    border-radius: 8px;
+    background: var(--color-neutral-0);
+    color: var(--color-neutral-800);
+    font-size: var(--qiling-text-13);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.modal-captcha.ds-captcha-provider-math .ds-math-captcha-verify-btn {
+    flex-shrink: 0;
+    height: 40px;
+    padding: 0 var(--qiling-space-12);
+    border: 1px solid var(--qiling-color-bfdbfe);
+    border-radius: 8px;
+    background: var(--qiling-color-eff6ff);
+    color: var(--color-primary-hover);
+    font-size: var(--qiling-text-13);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.modal-captcha.ds-captcha-provider-math .ds-math-captcha-verify-btn:hover:not(:disabled) {
+    background: var(--qiling-color-dbeafe);
+}
+
+.modal-captcha.ds-captcha-provider-math .ds-math-captcha-verify-btn:disabled {
+    opacity: 0.68;
+    cursor: default;
+}
+
+.modal-captcha.ds-captcha-provider-math .ds-math-captcha-status {
+    color: var(--color-neutral-500);
+    font-size: var(--qiling-text-12, 12px);
+    line-height: 1.4;
+}
+
+.modal-captcha.ds-captcha-provider-math .ds-math-captcha-status.is-success {
+    color: var(--qiling-color-059669);
+    font-weight: 600;
+}
+
+.modal-captcha.ds-captcha-provider-math .ds-math-captcha-status.is-error {
+    color: var(--color-error);
+}
+
+.login-modal-form .modal-captcha.ds-captcha-provider-math.is-error .ds-math-captcha-input {
+    border-color: var(--color-error);
+}
+
+.login-modal-form .modal-captcha.ds-captcha-provider-math.verified .ds-math-captcha-input {
+    border-color: var(--color-success);
+    background: rgba(var(--color-success-rgb, 22, 163, 74), 0.08);
+}
+
+.modal-captcha.ds-captcha-provider-math.verified .ds-math-captcha-verify-btn {
+    border-color: var(--color-success);
+    background: var(--color-success);
+    color: var(--color-neutral-0);
+    opacity: 1;
+}
+
+@keyframes dsModalMathSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-captcha.ds-captcha-provider-math .ds-math-captcha-row {
+        flex-wrap: wrap;
+    }
+
+    .modal-captcha.ds-captcha-provider-math .ds-math-captcha-visual {
+        width: 100%;
+    }
+
+    .modal-captcha.ds-captcha-provider-math .ds-math-captcha-img-box {
+        flex: 1;
+        width: auto;
+        height: 44px;
+    }
+
+    .modal-captcha.ds-captcha-provider-math .ds-math-captcha-refresh {
+        min-width: 44px;
+        height: 44px;
+    }
+
+    .modal-captcha.ds-captcha-provider-math .ds-math-captcha-controls {
+        width: 100%;
+    }
+
+    .login-modal-form .modal-captcha.ds-captcha-provider-math .ds-math-captcha-input,
+    .modal-captcha.ds-captcha-provider-math .ds-math-captcha-verify-btn {
+        height: 44px;
+    }
+}
+
 /* ----------------------------------------
    Dark Mode Support
    ---------------------------------------- */
@@ -1314,6 +1543,53 @@ html.dark-mode .modal-agreement-label {
 
 html.dark-mode .modal-captcha .captcha-track {
     background: var(--dm-bg, var(--color-neutral-900));
+}
+
+:is(html.dark-mode, [data-theme="dark"]) .modal-captcha .ds-math-captcha-loading {
+    background: rgba(var(--qiling-rgb-15-23-42), 0.82);
+    border-color: var(--dm-border, var(--color-neutral-700));
+    color: var(--dm-text-muted, var(--color-neutral-400));
+}
+
+:is(html.dark-mode, [data-theme="dark"]) .modal-captcha.ds-captcha-provider-math .ds-math-captcha-img-box {
+    border-color: var(--dm-border, var(--color-neutral-700));
+    background: var(--color-neutral-200);
+}
+
+:is(html.dark-mode, [data-theme="dark"]) .modal-captcha.ds-captcha-provider-math .ds-math-captcha-refresh {
+    background: rgba(var(--qiling-rgb-15-23-42), 0.82);
+    border-color: var(--dm-border, var(--color-neutral-700));
+    color: var(--dm-text-muted, var(--color-neutral-400));
+}
+
+:is(html.dark-mode, [data-theme="dark"]) .login-modal-form .modal-captcha.ds-captcha-provider-math .ds-math-captcha-input {
+    background: rgba(var(--qiling-rgb-15-23-42), 0.82);
+    border-color: var(--dm-border, var(--color-neutral-700));
+    color: var(--dm-text, var(--color-neutral-200));
+}
+
+:is(html.dark-mode, [data-theme="dark"]) .modal-captcha.ds-captcha-provider-math .ds-math-captcha-verify-btn {
+    background: rgba(var(--color-primary-rgb, 37, 99, 235), 0.16);
+    border-color: rgba(var(--color-primary-rgb, 37, 99, 235), 0.36);
+    color: var(--qiling-color-bfdbfe);
+}
+
+:is(html.dark-mode, [data-theme="dark"]) .modal-captcha.ds-captcha-provider-math .ds-math-captcha-status {
+    color: var(--dm-text-muted, var(--color-neutral-400));
+}
+
+:is(html.dark-mode, [data-theme="dark"]) .modal-captcha.ds-captcha-provider-math .ds-math-captcha-status.is-success {
+    color: var(--qiling-color-86efac);
+}
+
+:is(html.dark-mode, [data-theme="dark"]) .modal-captcha.ds-captcha-provider-math .ds-math-captcha-status.is-error {
+    color: var(--qiling-color-fca5a5);
+}
+
+:is(html.dark-mode, [data-theme="dark"]) .modal-captcha.ds-captcha-provider-math.verified .ds-math-captcha-verify-btn {
+    background: var(--color-success);
+    border-color: var(--color-success);
+    color: var(--color-neutral-0);
 }
 
 html.dark-mode .login-modal .qiling-weixin-box .qiling-weixin-qr-wrap,

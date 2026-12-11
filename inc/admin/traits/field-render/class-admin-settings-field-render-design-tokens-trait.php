@@ -632,6 +632,89 @@ trait Admin_Settings_Field_Render_Design_Tokens_Trait {
                 'riskEmpty'          => __( '当前分区没有对应项目：%s。', 'qiling' ),
                 'ratioPrefix'        => __( 'Ratio ', 'qiling' ),
                 'coverageCommand'    => __( '可在下方查看详细检查结果。', 'qiling' ),
+                'workbenchTitle'     => __( '当前预设：%s', 'qiling' ),
+                'snapshotTypographyPrefix' => __( '排版 ', 'qiling' ),
+                'snapshotLayoutPrefix'     => __( '布局 ', 'qiling' ),
+                'snapshotComponentsPrefix' => __( '组件 ', 'qiling' ),
+                'bodyLabel'          => __( 'Body 正文', 'qiling' ),
+                'desktopLabel'       => __( '桌面端', 'qiling' ),
+                'tabletLabel'        => __( '平板端', 'qiling' ),
+                'mobileDeviceLabel'  => __( '手机端', 'qiling' ),
+                'fontSizeLabel'      => __( '字号', 'qiling' ),
+                'lineHeightLabel'    => __( '行高', 'qiling' ),
+                'containerWidthLabel' => __( '容器宽度', 'qiling' ),
+                'sectionSpacingLabel' => __( '区块上下间距', 'qiling' ),
+                'gridGapLabel'       => __( '栅格间距', 'qiling' ),
+                'breakpointsLabel'   => __( '响应断点', 'qiling' ),
+                'layoutModeLabel'    => __( '布局模式', 'qiling' ),
+                'scopeLabels'        => array(
+                    '品牌'       => __( '品牌', 'qiling' ),
+                    '按钮'       => __( '按钮', 'qiling' ),
+                    '导航'       => __( '导航', 'qiling' ),
+                    '交互'       => __( '交互', 'qiling' ),
+                    '品牌辅助'   => __( '品牌辅助', 'qiling' ),
+                    '区块'       => __( '区块', 'qiling' ),
+                    '高亮'       => __( '高亮', 'qiling' ),
+                    '入口'       => __( '入口', 'qiling' ),
+                    '正文'       => __( '正文', 'qiling' ),
+                    '整站可读性' => __( '整站可读性', 'qiling' ),
+                    '辅助信息'   => __( '辅助信息', 'qiling' ),
+                    '说明文字'   => __( '说明文字', 'qiling' ),
+                    '标题'       => __( '标题', 'qiling' ),
+                    '整站背景'   => __( '整站背景', 'qiling' ),
+                    '首屏'       => __( '首屏', 'qiling' ),
+                    '卡片'       => __( '卡片', 'qiling' ),
+                    '表单'       => __( '表单', 'qiling' ),
+                    '浅色区块'   => __( '浅色区块', 'qiling' ),
+                    '标签页'     => __( '标签页', 'qiling' ),
+                    '边框'       => __( '边框', 'qiling' ),
+                    '分隔'       => __( '分隔', 'qiling' ),
+                    '暗色'       => __( '暗色', 'qiling' ),
+                    '全局设计'   => __( '全局设计', 'qiling' ),
+                    '导语'       => __( '导语', 'qiling' ),
+                    '转化'       => __( '转化', 'qiling' ),
+                    '主标题'     => __( '主标题', 'qiling' ),
+                    '区块标题'   => __( '区块标题', 'qiling' ),
+                    '卡片标题'   => __( '卡片标题', 'qiling' ),
+                    '次级标题'   => __( '次级标题', 'qiling' ),
+                    '微标题'     => __( '微标题', 'qiling' ),
+                    '排版'       => __( '排版', 'qiling' ),
+                    '移动端'     => __( '移动端', 'qiling' ),
+                    '桌面导航'   => __( '桌面导航', 'qiling' ),
+                    '布局'       => __( '布局', 'qiling' ),
+                    '容器'       => __( '容器', 'qiling' ),
+                    '节奏'       => __( '节奏', 'qiling' ),
+                    '栅格'       => __( '栅格', 'qiling' ),
+                    '响应式'     => __( '响应式', 'qiling' ),
+                    '整站'       => __( '整站', 'qiling' ),
+                    '布局模式'   => __( '布局模式', 'qiling' ),
+                    '平板端'     => __( '平板端', 'qiling' ),
+                    '页头'       => __( '页头', 'qiling' ),
+                    '桌面端'     => __( '桌面端', 'qiling' ),
+                    '底部导航'   => __( '底部导航', 'qiling' ),
+                    '搜索'       => __( '搜索', 'qiling' ),
+                    '内容卡片'   => __( '内容卡片', 'qiling' ),
+                    '页脚'       => __( '页脚', 'qiling' ),
+                    '导航下拉'   => __( '导航下拉', 'qiling' ),
+                    '交互组件'   => __( '交互组件', 'qiling' ),
+                    '弹层'       => __( '弹层', 'qiling' ),
+                    '侧栏'       => __( '侧栏', 'qiling' ),
+                    '分页'       => __( '分页', 'qiling' ),
+                    '面包屑'     => __( '面包屑', 'qiling' ),
+                    '折叠面板'   => __( '折叠面板', 'qiling' ),
+                    '徽标'       => __( '徽标', 'qiling' ),
+                    '商城'       => __( '商城', 'qiling' ),
+                    '商品卡片'   => __( '商品卡片', 'qiling' ),
+                    '模块标题'   => __( '模块标题', 'qiling' ),
+                    '整站底部'   => __( '整站底部', 'qiling' ),
+                    '可读性'     => __( '可读性', 'qiling' ),
+                    '价格'       => __( '价格', 'qiling' ),
+                    '字体族'     => __( '字体族', 'qiling' ),
+                    '圆角'       => __( '圆角', 'qiling' ),
+                    '阴影'       => __( '阴影', 'qiling' ),
+                    '轻层级'     => __( '轻层级', 'qiling' ),
+                    '组件'       => __( '组件', 'qiling' ),
+                ),
             ),
         );
 
@@ -1388,26 +1471,32 @@ trait Admin_Settings_Field_Render_Design_Tokens_Trait {
                 }
                 componentDefinitionMap[definition.key] = definition;
             });
+            function tScope(label) {
+                return (messages.scopeLabels && messages.scopeLabels[label]) ? messages.scopeLabels[label] : label;
+            }
+            function mapScopes(list) {
+                return (Array.isArray(list) ? list : []).map(tScope);
+            }
             var riskZoneDefinitions = [
                 {
                     key: "header_nav",
                     label: messages.riskHeaderNav || "页头 / 导航风险",
                     description: messages.riskHeaderNavDescription || "优先检查页头、桌面导航和下拉主入口。",
-                    scopeKeywords: ["页头", "导航", "桌面导航", "导航下拉"],
+                    scopeKeywords: mapScopes(["页头", "导航", "桌面导航", "导航下拉"]),
                     textKeywords: ["header", "nav", "dropdown", "menu", "breadcrumb"]
                 },
                 {
                     key: "mobile",
                     label: messages.riskMobile || "移动端风险",
                     description: messages.riskMobileDescription || "优先检查手机排版、移动导航和断点联动。",
-                    scopeKeywords: ["移动端", "底部导航", "平板端"],
+                    scopeKeywords: mapScopes(["移动端", "底部导航", "平板端"]),
                     textKeywords: ["mobile", "tablet", "phone"]
                 },
                 {
                     key: "dark",
                     label: messages.riskDark || "暗色风险",
                             description: messages.riskDarkDescription || "优先检查暗色全局样式、暗色组件与颜色映射。",
-                    scopeKeywords: ["暗色"],
+                    scopeKeywords: mapScopes(["暗色"]),
                     textKeywords: ["dark"]
                 }
             ];
@@ -1642,7 +1731,8 @@ trait Admin_Settings_Field_Render_Design_Tokens_Trait {
                     dark_text: { score: 96, scopes: ["暗色", "正文"] },
                     dark_border: { score: 78, scopes: ["暗色", "边框"] }
                 };
-                return impactMap[tokenKey] || { score: 68, scopes: ["全局设计"] };
+                var meta = impactMap[tokenKey] || { score: 68, scopes: ["全局设计"] };
+                return { score: meta.score, scopes: mapScopes(meta.scopes) };
             }
             function getTypographyImpactMeta(styleKey, deviceKey, propertyKey) {
                 var styleImpactMap = {
@@ -1681,7 +1771,7 @@ trait Admin_Settings_Field_Render_Design_Tokens_Trait {
                 }
                 return {
                     score: Math.max(48, score),
-                    scopes: scopes
+                    scopes: mapScopes(scopes)
                 };
             }
             function getLayoutImpactMeta(layoutKey, deviceKey) {
@@ -1700,7 +1790,7 @@ trait Admin_Settings_Field_Render_Design_Tokens_Trait {
                 }
                 return {
                     score: Math.max(48, score),
-                    scopes: scopes
+                    scopes: mapScopes(scopes)
                 };
             }
             function getComponentImpactMeta(componentKey) {
@@ -1733,7 +1823,8 @@ trait Admin_Settings_Field_Render_Design_Tokens_Trait {
                     dark_post_card_bg: { score: 82, scopes: ["暗色", "内容卡片"] },
                     dark_form_input_bg: { score: 84, scopes: ["暗色", "表单"] }
                 };
-                return keyOverrides[componentKey] || groupImpactMap[group] || { score: 64, scopes: ["组件"] };
+                var meta = keyOverrides[componentKey] || groupImpactMap[group] || { score: 64, scopes: ["组件"] };
+                return { score: meta.score, scopes: mapScopes(meta.scopes) };
             }
             function getStandaloneTokenImpactMeta(tokenKey, groupKey) {
                 var overrides = {
@@ -1746,16 +1837,16 @@ trait Admin_Settings_Field_Render_Design_Tokens_Trait {
                     shadow_lg: { score: 72, scopes: ["阴影", "弹层"] }
                 };
                 if (overrides[tokenKey]) {
-                    return overrides[tokenKey];
+                    return { score: overrides[tokenKey].score, scopes: mapScopes(overrides[tokenKey].scopes) };
                 }
                 if (groupKey === "typography") {
-                    return { score: 80, scopes: ["排版"] };
+                    return { score: 80, scopes: mapScopes(["排版"]) };
                 }
                 if (groupKey === "layout") {
-                    return { score: 84, scopes: ["布局"] };
+                    return { score: 84, scopes: mapScopes(["布局"]) };
                 }
                 if (groupKey === "component") {
-                    return { score: 70, scopes: ["组件"] };
+                    return { score: 70, scopes: mapScopes(["组件"]) };
                 }
                 return getTokenImpactMeta(tokenKey);
             }
@@ -1765,9 +1856,9 @@ trait Admin_Settings_Field_Render_Design_Tokens_Trait {
                         return {
                             groupKey: "typography",
                             label: [
-                                typographyDefinitions.body && typographyDefinitions.body.label ? typographyDefinitions.body.label : "Body 正文",
-                                responsiveDevices.desktop && responsiveDevices.desktop.label ? responsiveDevices.desktop.label : "桌面端",
-                                typographyPropertyDefinitions.font_size && typographyPropertyDefinitions.font_size.label ? typographyPropertyDefinitions.font_size.label : "字号"
+                                typographyDefinitions.body && typographyDefinitions.body.label ? typographyDefinitions.body.label : (messages.bodyLabel || "Body 正文"),
+                                responsiveDevices.desktop && responsiveDevices.desktop.label ? responsiveDevices.desktop.label : (messages.desktopLabel || "桌面端"),
+                                typographyPropertyDefinitions.font_size && typographyPropertyDefinitions.font_size.label ? typographyPropertyDefinitions.font_size.label : (messages.fontSizeLabel || "字号")
                             ].join(" · "),
                             selector: buildLocatorSelector({
                                 type: "typography",
@@ -1781,9 +1872,9 @@ trait Admin_Settings_Field_Render_Design_Tokens_Trait {
                         return {
                             groupKey: "typography",
                             label: [
-                                typographyDefinitions.body && typographyDefinitions.body.label ? typographyDefinitions.body.label : "Body 正文",
-                                responsiveDevices.desktop && responsiveDevices.desktop.label ? responsiveDevices.desktop.label : "桌面端",
-                                typographyPropertyDefinitions.line_height && typographyPropertyDefinitions.line_height.label ? typographyPropertyDefinitions.line_height.label : "行高"
+                                typographyDefinitions.body && typographyDefinitions.body.label ? typographyDefinitions.body.label : (messages.bodyLabel || "Body 正文"),
+                                responsiveDevices.desktop && responsiveDevices.desktop.label ? responsiveDevices.desktop.label : (messages.desktopLabel || "桌面端"),
+                                typographyPropertyDefinitions.line_height && typographyPropertyDefinitions.line_height.label ? typographyPropertyDefinitions.line_height.label : (messages.lineHeightLabel || "行高")
                             ].join(" · "),
                             selector: buildLocatorSelector({
                                 type: "typography",
@@ -1797,8 +1888,8 @@ trait Admin_Settings_Field_Render_Design_Tokens_Trait {
                         return {
                             groupKey: "layout",
                             label: [
-                                layoutDefinitions.container_width && layoutDefinitions.container_width.label ? layoutDefinitions.container_width.label : "容器宽度",
-                                responsiveDevices.desktop && responsiveDevices.desktop.label ? responsiveDevices.desktop.label : "桌面端"
+                                layoutDefinitions.container_width && layoutDefinitions.container_width.label ? layoutDefinitions.container_width.label : (messages.containerWidthLabel || "容器宽度"),
+                                responsiveDevices.desktop && responsiveDevices.desktop.label ? responsiveDevices.desktop.label : (messages.desktopLabel || "桌面端")
                             ].join(" · "),
                             selector: buildLocatorSelector({
                                 type: "layout",
@@ -1811,8 +1902,8 @@ trait Admin_Settings_Field_Render_Design_Tokens_Trait {
                         return {
                             groupKey: "layout",
                             label: [
-                                layoutDefinitions.section_spacing && layoutDefinitions.section_spacing.label ? layoutDefinitions.section_spacing.label : "区块上下间距",
-                                responsiveDevices.desktop && responsiveDevices.desktop.label ? responsiveDevices.desktop.label : "桌面端"
+                                layoutDefinitions.section_spacing && layoutDefinitions.section_spacing.label ? layoutDefinitions.section_spacing.label : (messages.sectionSpacingLabel || "区块上下间距"),
+                                responsiveDevices.desktop && responsiveDevices.desktop.label ? responsiveDevices.desktop.label : (messages.desktopLabel || "桌面端")
                             ].join(" · "),
                             selector: buildLocatorSelector({
                                 type: "layout",
@@ -1825,8 +1916,8 @@ trait Admin_Settings_Field_Render_Design_Tokens_Trait {
                         return {
                             groupKey: "layout",
                             label: [
-                                layoutDefinitions.grid_gap && layoutDefinitions.grid_gap.label ? layoutDefinitions.grid_gap.label : "栅格间距",
-                                responsiveDevices.desktop && responsiveDevices.desktop.label ? responsiveDevices.desktop.label : "桌面端"
+                                layoutDefinitions.grid_gap && layoutDefinitions.grid_gap.label ? layoutDefinitions.grid_gap.label : (messages.gridGapLabel || "栅格间距"),
+                                responsiveDevices.desktop && responsiveDevices.desktop.label ? responsiveDevices.desktop.label : (messages.desktopLabel || "桌面端")
                             ].join(" · "),
                             selector: buildLocatorSelector({
                                 type: "layout",
@@ -1839,8 +1930,8 @@ trait Admin_Settings_Field_Render_Design_Tokens_Trait {
                         return {
                             groupKey: "layout",
                             label: [
-                                layoutDefinitions.breakpoints && layoutDefinitions.breakpoints.label ? layoutDefinitions.breakpoints.label : "响应断点",
-                                responsiveDevices.tablet && responsiveDevices.tablet.label ? responsiveDevices.tablet.label : "平板端"
+                                layoutDefinitions.breakpoints && layoutDefinitions.breakpoints.label ? layoutDefinitions.breakpoints.label : (messages.breakpointsLabel || "响应断点"),
+                                responsiveDevices.tablet && responsiveDevices.tablet.label ? responsiveDevices.tablet.label : (messages.tabletLabel || "平板端")
                             ].join(" · "),
                             selector: buildLocatorSelector({
                                 type: "layout",
@@ -1853,8 +1944,8 @@ trait Admin_Settings_Field_Render_Design_Tokens_Trait {
                         return {
                             groupKey: "layout",
                             label: [
-                                layoutDefinitions.breakpoints && layoutDefinitions.breakpoints.label ? layoutDefinitions.breakpoints.label : "响应断点",
-                                responsiveDevices.mobile && responsiveDevices.mobile.label ? responsiveDevices.mobile.label : "手机端"
+                                layoutDefinitions.breakpoints && layoutDefinitions.breakpoints.label ? layoutDefinitions.breakpoints.label : (messages.breakpointsLabel || "响应断点"),
+                                responsiveDevices.mobile && responsiveDevices.mobile.label ? responsiveDevices.mobile.label : (messages.mobileDeviceLabel || "手机端")
                             ].join(" · "),
                             selector: buildLocatorSelector({
                                 type: "layout",
@@ -1866,7 +1957,7 @@ trait Admin_Settings_Field_Render_Design_Tokens_Trait {
                     case "layout_mode":
                         return {
                             groupKey: "layout",
-                            label: layoutDefinitions.layout_mode && layoutDefinitions.layout_mode.label ? layoutDefinitions.layout_mode.label : "布局模式",
+                            label: layoutDefinitions.layout_mode && layoutDefinitions.layout_mode.label ? layoutDefinitions.layout_mode.label : (messages.layoutModeLabel || "布局模式"),
                             selector: buildLocatorSelector({
                                 type: "layout",
                                 layoutKey: "layout_mode"
@@ -2757,22 +2848,22 @@ trait Admin_Settings_Field_Render_Design_Tokens_Trait {
                 var defaults = state.defaults && state.defaults.layout ? state.defaults.layout : {};
                 var items = [
                     {
-                        label: payload.layoutDefinitions && payload.layoutDefinitions.container_width ? payload.layoutDefinitions.container_width.label : "容器宽度",
+                        label: payload.layoutDefinitions && payload.layoutDefinitions.container_width ? payload.layoutDefinitions.container_width.label : (messages.containerWidthLabel || "容器宽度"),
                         value: [state.layoutSystem.container_width && state.layoutSystem.container_width.desktop, state.layoutSystem.container_width && state.layoutSystem.container_width.tablet, state.layoutSystem.container_width && state.layoutSystem.container_width.mobile].filter(Boolean).join(" / "),
                         diff: countNestedDifference(state.layoutSystem.container_width || {}, defaults.container_width || {})
                     },
                     {
-                        label: payload.layoutDefinitions && payload.layoutDefinitions.section_spacing ? payload.layoutDefinitions.section_spacing.label : "区块上下间距",
+                        label: payload.layoutDefinitions && payload.layoutDefinitions.section_spacing ? payload.layoutDefinitions.section_spacing.label : (messages.sectionSpacingLabel || "区块上下间距"),
                         value: [state.layoutSystem.section_spacing && state.layoutSystem.section_spacing.desktop, state.layoutSystem.section_spacing && state.layoutSystem.section_spacing.tablet, state.layoutSystem.section_spacing && state.layoutSystem.section_spacing.mobile].filter(Boolean).join(" / "),
                         diff: countNestedDifference(state.layoutSystem.section_spacing || {}, defaults.section_spacing || {})
                     },
                     {
-                        label: payload.layoutDefinitions && payload.layoutDefinitions.grid_gap ? payload.layoutDefinitions.grid_gap.label : "栅格间距",
+                        label: payload.layoutDefinitions && payload.layoutDefinitions.grid_gap ? payload.layoutDefinitions.grid_gap.label : (messages.gridGapLabel || "栅格间距"),
                         value: [state.layoutSystem.grid_gap && state.layoutSystem.grid_gap.desktop, state.layoutSystem.grid_gap && state.layoutSystem.grid_gap.tablet, state.layoutSystem.grid_gap && state.layoutSystem.grid_gap.mobile].filter(Boolean).join(" / "),
                         diff: countNestedDifference(state.layoutSystem.grid_gap || {}, defaults.grid_gap || {})
                     },
                     {
-                        label: payload.layoutDefinitions && payload.layoutDefinitions.breakpoints ? payload.layoutDefinitions.breakpoints.label : "响应断点",
+                        label: payload.layoutDefinitions && payload.layoutDefinitions.breakpoints ? payload.layoutDefinitions.breakpoints.label : (messages.breakpointsLabel || "响应断点"),
                         value: [
                             state.layoutSystem.breakpoints && state.layoutSystem.breakpoints.tablet ? (messages.tabletPrefix || "Tablet ") + state.layoutSystem.breakpoints.tablet : "",
                             state.layoutSystem.breakpoints && state.layoutSystem.breakpoints.mobile ? (messages.mobileLabel || "Mobile ") + state.layoutSystem.breakpoints.mobile : ""
@@ -2780,7 +2871,7 @@ trait Admin_Settings_Field_Render_Design_Tokens_Trait {
                         diff: countNestedDifference(state.layoutSystem.breakpoints || {}, defaults.breakpoints || {})
                     },
                     {
-                        label: payload.layoutDefinitions && payload.layoutDefinitions.layout_mode ? payload.layoutDefinitions.layout_mode.label : "布局模式",
+                        label: payload.layoutDefinitions && payload.layoutDefinitions.layout_mode ? payload.layoutDefinitions.layout_mode.label : (messages.layoutModeLabel || "布局模式"),
                         value: normalizeValue(state.layoutSystem.layout_mode),
                         diff: normalizeValue(state.layoutSystem.layout_mode) === normalizeValue(defaults.layout_mode) ? 0 : 1
                     }
@@ -3167,7 +3258,7 @@ trait Admin_Settings_Field_Render_Design_Tokens_Trait {
                 var totalDiff = state.paletteDiffCount + state.typographyDiffCount + state.layoutDiffCount + state.componentDiffCount;
                 var titleNode = root.querySelector("[data-ds-workbench-title='1']");
                 if (titleNode) {
-                    titleNode.textContent = "当前预设：" + presetLabel;
+                    titleNode.textContent = formatTemplate(messages.workbenchTitle || "当前预设：%s", [presetLabel]);
                 }
                 root.querySelectorAll("[data-ds-workbench-enabled-badge='1']").forEach(function(node){
                     node.textContent = enabled ? (messages.enabled || "") : (messages.disabled || "");

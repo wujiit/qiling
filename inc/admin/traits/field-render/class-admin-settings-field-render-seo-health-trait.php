@@ -406,14 +406,14 @@ trait Admin_Settings_Field_Render_SEO_Health_Trait {
                             .then(function(res) { return res.json(); })
                             .then(function(res) {
                                 if (msg) {
-                                    msg.textContent = res && res.data && res.data.message ? res.data.message : (res && res.success ? '操作完成' : '操作失败');
+                                    msg.textContent = res && res.data && res.data.message ? res.data.message : (res && res.success ? <?php echo wp_json_encode( __( '操作完成', 'qiling' ) ); ?> : <?php echo wp_json_encode( __( '操作失败', 'qiling' ) ); ?>);
                                 }
                                 if (res && res.success) {
                                     window.setTimeout(function(){ window.location.reload(); }, 700);
                                 }
                             })
                             .catch(function() {
-                                if (msg) msg.textContent = '操作失败，请稍后再试';
+                                if (msg) msg.textContent = <?php echo wp_json_encode( __( '操作失败，请稍后再试', 'qiling' ) ); ?>;
                             })
                             .finally(function() {
                                 setBusy(button, false);
@@ -421,12 +421,12 @@ trait Admin_Settings_Field_Render_SEO_Health_Trait {
                     }
                     if (scanBtn) {
                         scanBtn.addEventListener('click', function() {
-                            request('developer_starter_seo_health_scan', scanBtn, '正在执行轻量体检...');
+                            request('developer_starter_seo_health_scan', scanBtn, <?php echo wp_json_encode( __( '正在执行轻量体检...', 'qiling' ) ); ?>);
                         });
                     }
                     if (clearBtn) {
                         clearBtn.addEventListener('click', function() {
-                            request('developer_starter_seo_health_clear', clearBtn, '正在清除临时结果...');
+                            request('developer_starter_seo_health_clear', clearBtn, <?php echo wp_json_encode( __( '正在清除临时结果...', 'qiling' ) ); ?>);
                         });
                     }
                 });

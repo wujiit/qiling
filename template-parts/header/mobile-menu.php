@@ -131,7 +131,7 @@ $drawer_classes[] = 'mobile-menu--' . sanitize_html_class( $drawer_direction );
                     </div>
                     <div class="mobile-guest-action">
                         <span class="mobile-guest-tip"><?php esc_html_e( '欢迎访问网站', 'qiling' ); ?></span>
-                        <button type="button" class="mobile-guest-login-btn ds-login-modal-toggle" id="mobile-drawer-login-btn">
+                        <button type="button" class="mobile-guest-login-btn ds-login-modal-toggle" id="mobile-drawer-login-btn" data-ds-login-trigger="modal">
                             <?php esc_html_e( '立即登录 / 注册', 'qiling' ); ?>
                         </button>
                     </div>
@@ -202,7 +202,7 @@ $drawer_classes[] = 'mobile-menu--' . sanitize_html_class( $drawer_direction );
         <?php if ( $show_phone && $phone && $phone_tel ) : ?>
             <a href="tel:<?php echo esc_attr( $phone_tel ); ?>" class="mobile-phone-btn">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                <span><?php echo esc_html( $phone ); ?></span>
+                <span dir="ltr"><?php echo esc_html( $phone ); ?></span>
             </a>
         <?php else : ?>
             <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="mobile-phone-btn mobile-home-btn">

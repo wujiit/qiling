@@ -5662,7 +5662,12 @@
                 return;
             }
             var fields = schema.fields || [];
-            var html = '<div class="qfb-module-settings-title">' + escapeHtml(schema.name || selectedModuleType) + '设置</div>';
+            var titleTemplate = getText('moduleSettingsTitlePattern', '%s设置');
+            var moduleTitleName = String(schema.name || selectedModuleType);
+            var settingsTitleText = titleTemplate.indexOf('%s') !== -1
+                ? titleTemplate.replace('%s', moduleTitleName)
+                : (moduleTitleName + titleTemplate);
+            var html = '<div class="qfb-module-settings-title">' + escapeHtml(settingsTitleText) + '</div>';
             var currentFieldGroup = '';
 
             for (var i = 0; i < fields.length; i++) {
@@ -5671,7 +5676,7 @@
                 if (fieldGroup !== currentFieldGroup) {
                     if (currentFieldGroup) html += '</div></section>';
                     currentFieldGroup = fieldGroup;
-                    html += '<section class="qfb-module-settings-card" data-qfb-module-settings-card="' + escapeHtml(fieldGroup) + '"><div class="qfb-module-settings-card__header"><span class="qfb-module-settings-card__rule"></span><h3>' + escapeHtml(field.builderGroupLabel || '模块设置') + '</h3><span class="qfb-module-settings-card__rule"></span></div><div class="qfb-module-settings-card__body">';
+                    html += '<section class="qfb-module-settings-card" data-qfb-module-settings-card="' + escapeHtml(fieldGroup) + '"><div class="qfb-module-settings-card__header"><span class="qfb-module-settings-card__rule"></span><h3>' + escapeHtml(field.builderGroupLabel || getText('settingsPanelTitle', '模块设置')) + '</h3><span class="qfb-module-settings-card__rule"></span></div><div class="qfb-module-settings-card__body">';
                 }
                 var value = '';
                 if (field.id && current.data && Object.prototype.hasOwnProperty.call(current.data, field.id)) {
@@ -5814,7 +5819,7 @@
         }
 
         var html = '<div class="qfb-ai-content-context">';
-        html += '<div><strong>' + escapeHtml(getText('contentModelSummaryTitle', '内容模型')) + '</strong><span>' + escapeHtml(modelList.length + ' 个可用') + '</span></div>';
+        html += '<div><strong>' + escapeHtml(getText('contentModelSummaryTitle', '内容模型')) + '</strong><span>' + escapeHtml(formatCountText(getText('contentModelAvailableCount', '%d 个可用'), modelList.length)) + '</span></div>';
         html += '<p>' + escapeHtml(getText('aiContentModelContextTip', 'AI 将参考已启用的内容模型生成更贴近行业内容库的页面结构。')) + '</p>';
         html += '<div class="qfb-content-model-pills">';
         modelList.forEach(function(model) {
@@ -6767,8 +6772,21 @@
     function getAiLocalizationConfig() {
         if (!aiBuilderService || typeof aiBuilderService.getLocalizationConfig !== 'function') {
             return {
-                languages: { en: '英文', ja: '日文', ko: '韩文', fr: '法文', de: '德文', es: '西班牙文' },
-                tones: { professional: '专业可信', friendly: '自然友好', concise: '简洁直接', premium: '高端克制', technical: '技术清晰' },
+                languages: {
+                    en: getText('aiLangEn', '英文'),
+                    ja: getText('aiLangJa', '日文'),
+                    ko: getText('aiLangKo', '韩文'),
+                    fr: getText('aiLangFr', '法文'),
+                    de: getText('aiLangDe', '德文'),
+                    es: getText('aiLangEs', '西班牙文')
+                },
+                tones: {
+                    professional: getText('aiToneProfessional', '专业可信'),
+                    friendly: getText('aiToneFriendly', '自然友好'),
+                    concise: getText('aiToneConcise', '简洁直接'),
+                    premium: getText('aiTonePremium', '高端克制'),
+                    technical: getText('aiToneTechnical', '技术清晰')
+                },
                 defaultCurrency: 'USD',
                 preserveLayout: true
             };
@@ -7802,7 +7820,7 @@
             modules: [
                 {
                     type: String(currentModule.type || ''),
-                    goal: prompt || '优化当前模块'
+                    goal: prompt || getText('aiOptimizeModuleGoal', '优化当前模块')
                 }
             ]
         };

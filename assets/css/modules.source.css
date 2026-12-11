@@ -9809,13 +9809,12 @@ html.dark-mode .module-micro-journal-stream .qil-mjs-card {
   align-items: center;
 }
 
-.mit-container.layout-right {
-  direction: rtl;
+.mit-container.layout-right .mit-image-area {
+  order: 2;
 }
 
-.mit-container.layout-right .mit-image-area,
 .mit-container.layout-right .mit-text-area {
-  direction: ltr;
+  order: 1;
 }
 
 /* 图片区域 (Image Area) */
@@ -9953,8 +9952,12 @@ html.dark-mode .module-micro-journal-stream .qil-mjs-card {
   .mit-container,
   .mit-container.layout-right {
     grid-template-columns: 1fr;
-    direction: ltr;
     gap: var(--qiling-space-40);
+  }
+
+  .mit-container.layout-right .mit-image-area,
+  .mit-container.layout-right .mit-text-area {
+    order: initial;
   }
 
   .mit-item-inner {

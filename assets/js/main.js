@@ -279,7 +279,7 @@
             var globalData = getGlobalData();
             var captchaData = globalData.captcha || {};
             var provider = String(captchaData.provider || 'theme');
-            if (provider !== 'aliyun') {
+            if (provider !== 'aliyun' && provider !== 'math') {
                 return Promise.resolve(false);
             }
 
@@ -721,6 +721,7 @@ document.addEventListener('DOMContentLoaded', function () {
         ? developerStarterData.loginModal
         : {};
     var loginModalEnabled = !!loginModalConfig.enabled;
+    var loginModalOnly = !!loginModalConfig.modalOnly;
     var loginModalEndpoint = String(loginModalConfig.endpoint || '');
     var loginModalStyle = String(loginModalConfig.style || '');
     var loginModalAuthFlowScript = String(loginModalConfig.authFlowScript || '');
@@ -892,7 +893,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var lazyLoginModalProxy = function (view, fallbackUrl) {
         pendingLoginModalView = view === 'register' ? 'register' : 'login';
-        pendingLoginModalFallbackUrl = String(fallbackUrl || loginModalFallbackUrl || '');
+        pendingLoginModalFallbackUrl = loginModalOnly ? '' : String(fallbackUrl || loginModalFallbackUrl || '');
 
         if (!loginModalEnabled) {
             return false;
@@ -917,7 +918,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
-            var modalFallbackUrl = pendingLoginModalFallbackUrl || loginModalFallbackUrl;
+            var modalFallbackUrl = loginModalOnly ? '' : (pendingLoginModalFallbackUrl || loginModalFallbackUrl);
             if (modalFallbackUrl) {
                 window.location.href = modalFallbackUrl;
             }
@@ -936,14 +937,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
     document.addEventListener('click', function (event) {
         var trigger = event.target && event.target.closest
-            ? event.target.closest('[data-ds-login-trigger="modal"], .contact-form-login-hint a')
+            ? event.target.closest('[data-ds-login-trigger="modal"], .ds-login-modal-toggle, .contact-form-login-hint a')
             : null;
 
         if (!trigger || !loginModalEnabled) {
             return;
         }
 
-        var fallbackUrl = trigger.getAttribute('data-login-url') || trigger.getAttribute('href') || loginModalFallbackUrl;
+        var rawUrl = trigger.getAttribute('data-login-url') || trigger.getAttribute('href') || '';
+        var fallbackUrl = loginModalOnly
+            ? ''
+            : ((rawUrl && rawUrl.charAt(0) !== '#') ? rawUrl : loginModalFallbackUrl);
         event.preventDefault();
 
         if (!lazyLoginModalProxy('login', fallbackUrl) && fallbackUrl) {
@@ -962,6 +966,36 @@ document.addEventListener('DOMContentLoaded', function () {
         };
 
         headerLoginToggle.addEventListener('click', headerLoginClickHandler);
+    }
+
+    if (loginModalEnabled && typeof window.URLSearchParams === 'function' && window.location && window.location.search) {
+        try {
+            var authParams = new window.URLSearchParams(window.location.search);
+            var autoAuthView = authParams.get('ds_auth');
+            if (autoAuthView === 'login' || autoAuthView === 'register') {
+                var rawAuthRedirect = authParams.get('redirect_to') || '';
+                if (rawAuthRedirect) {
+                    try {
+                        var parsedRedirect = new URL(rawAuthRedirect, window.location.origin);
+                        if (parsedRedirect.origin === window.location.origin) {
+                            window.__dsPendingLoginRedirectTo = parsedRedirect.href;
+                        }
+                    } catch (e) {}
+                }
+
+                if (window.history && typeof window.history.replaceState === 'function') {
+                    authParams.delete('ds_auth');
+                    authParams.delete('redirect_to');
+                    var cleanedSearch = authParams.toString();
+                    var cleanedUrl = window.location.pathname
+                        + (cleanedSearch ? ('?' + cleanedSearch) : '')
+                        + (window.location.hash || '');
+                    window.history.replaceState(null, '', cleanedUrl);
+                }
+
+                lazyLoginModalProxy(autoAuthView);
+            }
+        } catch (e) {}
     }
 
     var loadSearchCaptchaAssets = function () {

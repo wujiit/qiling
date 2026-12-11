@@ -1486,7 +1486,7 @@ class AI_Decorator {
         if ( $post_id <= 0 ) {
             return array(
                 'success' => false,
-                'provider' => 'xb-aifanyi-translator',
+                'provider' => 'qilingaitranslator',
                 'message' => __( '未找到需要同步的内容。', 'qiling' ),
             );
         }
@@ -1494,7 +1494,7 @@ class AI_Decorator {
         if ( ! function_exists( 'xb_aifanyi_upsert_theme_localization' ) ) {
             return array(
                 'success' => false,
-                'provider' => 'xb-aifanyi-translator',
+                'provider' => 'qilingaitranslator',
                 'message' => __( '启灵AI多语言插件未启用，已仅生成本地化页面包。', 'qiling' ),
             );
         }
@@ -1517,7 +1517,7 @@ class AI_Decorator {
 
         return is_array( $result ) ? $result : array(
             'success' => false,
-            'provider' => 'xb-aifanyi-translator',
+            'provider' => 'qilingaitranslator',
             'message' => __( '多语言服务暂时无法完成同步，请稍后重试。', 'qiling' ),
         );
     }
@@ -1535,7 +1535,7 @@ class AI_Decorator {
         if ( $post_id <= 0 ) {
             return array(
                 'success' => false,
-                'provider' => 'xb-aifanyi-translator',
+                'provider' => 'qilingaitranslator',
                 'message' => __( '未找到需要同步的内容。', 'qiling' ),
             );
         }
@@ -1543,7 +1543,7 @@ class AI_Decorator {
         if ( ! function_exists( 'xb_aifanyi_upsert_theme_localization' ) ) {
             return array(
                 'success' => false,
-                'provider' => 'xb-aifanyi-translator',
+                'provider' => 'qilingaitranslator',
                 'message' => __( '启灵AI多语言插件未启用，已仅生成本地化内容。', 'qiling' ),
             );
         }
@@ -1564,7 +1564,7 @@ class AI_Decorator {
 
         return is_array( $result ) ? $result : array(
             'success' => false,
-            'provider' => 'xb-aifanyi-translator',
+            'provider' => 'qilingaitranslator',
             'message' => __( '多语言服务暂时无法完成同步，请稍后重试。', 'qiling' ),
         );
     }

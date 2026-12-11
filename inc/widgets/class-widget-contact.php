@@ -38,7 +38,7 @@ class Widget_Contact extends \WP_Widget {
             <?php if ( ! empty( $options['company_phone'] ) ) : ?>
                 <div class="contact-widget-item">
                     <strong><?php esc_html_e( '电话:', 'qiling' ); ?></strong>
-                    <a href="tel:<?php echo esc_attr( $options['company_phone'] ); ?>">
+                    <a href="tel:<?php echo esc_attr( $options['company_phone'] ); ?>" dir="ltr">
                         <?php echo esc_html( $options['company_phone'] ); ?>
                     </a>
                 </div>
@@ -48,11 +48,11 @@ class Widget_Contact extends \WP_Widget {
                 <div class="contact-widget-item">
                     <strong><?php esc_html_e( 'QQ:', 'qiling' ); ?></strong>
                     <?php if ( $qq_link ) : ?>
-                        <a href="<?php echo esc_url( $qq_link ); ?>" target="_blank" rel="noopener noreferrer">
+                        <a href="<?php echo esc_url( $qq_link ); ?>" target="_blank" rel="noopener noreferrer" dir="ltr">
                             <?php echo esc_html( $qq ); ?>
                         </a>
                     <?php else : ?>
-                        <?php echo esc_html( $qq ); ?>
+                        <span dir="ltr"><?php echo esc_html( $qq ); ?></span>
                     <?php endif; ?>
                 </div>
             <?php endif; ?>
@@ -70,7 +70,7 @@ class Widget_Contact extends \WP_Widget {
             <?php if ( ! empty( $options['company_email'] ) ) : ?>
                 <div class="contact-widget-item">
                     <strong><?php esc_html_e( '邮箱:', 'qiling' ); ?></strong>
-                    <a href="mailto:<?php echo esc_attr( $options['company_email'] ); ?>">
+                    <a href="mailto:<?php echo esc_attr( $options['company_email'] ); ?>" dir="ltr">
                         <?php echo esc_html( $options['company_email'] ); ?>
                     </a>
                 </div>

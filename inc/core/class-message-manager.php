@@ -281,6 +281,12 @@ class Message_Manager {
     }
 
     private function get_login_url() {
+        if ( function_exists( 'developer_starter_get_frontend_login_url' ) ) {
+            $referer = wp_get_referer();
+            $redirect = is_string( $referer ) && $referer !== '' ? $referer : home_url( '/' );
+            return developer_starter_get_frontend_login_url( $redirect );
+        }
+
         $referer = wp_get_referer();
         $redirect = is_string( $referer ) && $referer !== '' ? $referer : home_url( '/' );
         $custom_login_page = function_exists( 'developer_starter_get_option' ) ? (int) developer_starter_get_option( 'login_page_id', '' ) : 0;

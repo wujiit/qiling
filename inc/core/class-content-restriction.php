@@ -52,6 +52,31 @@ class Developer_Starter_Content_Restriction {
     }
 
     /**
+     * 生成受限内容提示区的登录操作按钮/链接 HTML。
+     *
+     * @return string
+     */
+    private function render_login_action_control() {
+        $login_url = function_exists( 'developer_starter_get_frontend_login_url' )
+            ? developer_starter_get_frontend_login_url( get_permalink() )
+            : wp_login_url( get_permalink() );
+
+        $login_modal_enable = function_exists( 'developer_starter_is_login_modal_enabled' )
+            ? developer_starter_is_login_modal_enabled()
+            : (bool) developer_starter_get_option( 'header_login_enable', '' );
+
+        $auth_modal_only = function_exists( 'developer_starter_is_auth_modal_only_enabled' )
+            && developer_starter_is_auth_modal_only_enabled();
+
+        if ( $login_modal_enable ) {
+            $data_login_url = $auth_modal_only ? '' : esc_url( $login_url );
+            return '<button type="button" class="restriction-btn trigger-login-modal" data-ds-login-trigger="modal" data-login-url="' . $data_login_url . '">' . __( '立即登录', 'qiling' ) . '</button>';
+        }
+
+        return '<a href="' . esc_url( $login_url ) . '" class="restriction-btn">' . __( '立即登录', 'qiling' ) . '</a>';
+    }
+
+    /**
      * 登录可见短代码
      */
     public function login_to_view_shortcode( $atts, $content = null ) {
@@ -59,27 +84,11 @@ class Developer_Starter_Content_Restriction {
             return do_shortcode( $content );
         }
         
-        $login_url = wp_login_url( get_permalink() );
-        $login_page_id = developer_starter_get_option( 'login_page_id', '' );
-        if ( $login_page_id ) {
-            $login_url = add_query_arg( 'redirect_to', get_permalink(), get_permalink( $login_page_id ) );
-        }
-        
-        $login_modal_enable = function_exists( 'developer_starter_is_login_modal_enabled' )
-            ? developer_starter_is_login_modal_enabled()
-            : (bool) developer_starter_get_option( 'header_login_enable', '' );
-        
         $html = '<div class="content-restriction-box login-required">';
         $html .= '<div class="restriction-icon">' . $this->get_restriction_icon_svg( 'lock' ) . '</div>';
         $html .= '<div class="restriction-title">' . __( '登录后可见', 'qiling' ) . '</div>';
         $html .= '<div class="restriction-desc">' . __( '此部分内容需要登录后才能查看', 'qiling' ) . '</div>';
-        
-        if ( $login_modal_enable ) {
-            $html .= '<button type="button" class="restriction-btn trigger-login-modal" data-ds-login-trigger="modal" data-login-url="' . esc_url( $login_url ) . '">' . __( '立即登录', 'qiling' ) . '</button>';
-        } else {
-            $html .= '<a href="' . esc_url( $login_url ) . '" class="restriction-btn">' . __( '立即登录', 'qiling' ) . '</a>';
-        }
-        
+        $html .= $this->render_login_action_control();
         $html .= '</div>';
         
         return $html;
@@ -192,27 +201,11 @@ class Developer_Starter_Content_Restriction {
         
         // 全文登录可见 - 必须登录才能看全部内容
         if ( $login_required === '1' && ! is_user_logged_in() ) {
-            $login_url = wp_login_url( get_permalink() );
-            $login_page_id = developer_starter_get_option( 'login_page_id', '' );
-            if ( $login_page_id ) {
-                $login_url = add_query_arg( 'redirect_to', get_permalink(), get_permalink( $login_page_id ) );
-            }
-            
-            $login_modal_enable = function_exists( 'developer_starter_is_login_modal_enabled' )
-                ? developer_starter_is_login_modal_enabled()
-                : (bool) developer_starter_get_option( 'header_login_enable', '' );
-            
             $html = '<div class="content-restriction-box login-required full-post">';
             $html .= '<div class="restriction-icon">' . $this->get_restriction_icon_svg( 'lock' ) . '</div>';
             $html .= '<div class="restriction-title">' . __( '登录后阅读全文', 'qiling' ) . '</div>';
             $html .= '<div class="restriction-desc">' . __( '请登录后查看完整文章内容', 'qiling' ) . '</div>';
-            
-            if ( $login_modal_enable ) {
-                $html .= '<button type="button" class="restriction-btn trigger-login-modal" data-ds-login-trigger="modal" data-login-url="' . esc_url( $login_url ) . '">' . __( '立即登录', 'qiling' ) . '</button>';
-            } else {
-                $html .= '<a href="' . esc_url( $login_url ) . '" class="restriction-btn">' . __( '立即登录', 'qiling' ) . '</a>';
-            }
-            
+            $html .= $this->render_login_action_control();
             $html .= '</div>';
             
             // 完全替换内容，不显示任何正文

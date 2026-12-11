@@ -76,11 +76,14 @@ $categories = get_categories( $cat_args );
             <h2><?php esc_html_e( '请先登录', 'qiling' ); ?></h2>
             <p><?php esc_html_e( '您需要登录后才能投稿文章。', 'qiling' ); ?></p>
             <?php
-            $login_page_id = developer_starter_get_option( 'login_page_id', '' );
-            $login_url = $login_page_id ? get_permalink( $login_page_id ) : wp_login_url( get_permalink() );
+            $login_url = function_exists( 'developer_starter_get_frontend_login_url' )
+                ? developer_starter_get_frontend_login_url( get_permalink() )
+                : ( developer_starter_get_option( 'login_page_id', '' ) ? get_permalink( developer_starter_get_option( 'login_page_id', '' ) ) : wp_login_url( get_permalink() ) );
             $login_modal_enable = function_exists( 'developer_starter_is_login_modal_enabled' )
                 ? developer_starter_is_login_modal_enabled()
                 : (bool) developer_starter_get_option( 'header_login_enable', '' );
+            $auth_modal_only = function_exists( 'developer_starter_is_auth_modal_only_enabled' )
+                && developer_starter_is_auth_modal_only_enabled();
             
             $login_btn_class = 'btn-primary';
             
@@ -88,7 +91,7 @@ $categories = get_categories( $cat_args );
                 $login_btn_class .= ' trigger-login-modal';
             }
             ?>
-            <a href="<?php echo esc_url( $login_url ); ?>" class="<?php echo esc_attr( $login_btn_class ); ?>"<?php echo $login_modal_enable ? ' data-ds-login-trigger="modal"' : ''; ?>><?php esc_html_e( '立即登录', 'qiling' ); ?></a>
+            <a href="<?php echo esc_url( $login_url ); ?>" class="<?php echo esc_attr( $login_btn_class ); ?>"<?php echo $login_modal_enable ? ' data-ds-login-trigger="modal"' : ''; ?><?php echo $auth_modal_only ? ' data-login-url=""' : ''; ?>><?php esc_html_e( '立即登录', 'qiling' ); ?></a>
         </div>
         
     <?php else : ?>
@@ -245,7 +248,7 @@ $categories = get_categories( $cat_args );
                         <span><?php echo esc_html( $submit_btn_text ); ?></span>
                     </button>
                     <?php if ( $post_to_edit ) : ?>
-                    <a href="javascript:history.back()" class="btn-cancel" style="margin-left: var(--qiling-space-10); padding: var(--qiling-space-10) var(--qiling-space-20); text-decoration: none; color: var(--color-text-muted);"><?php esc_html_e( '取消', 'qiling' ); ?></a>
+                    <a href="javascript:history.back()" class="btn-cancel" style="margin-inline-start: var(--qiling-space-10); padding: var(--qiling-space-10) var(--qiling-space-20); text-decoration: none; color: var(--color-text-muted);"><?php esc_html_e( '取消', 'qiling' ); ?></a>
                     <?php endif; ?>
                 </div>
                 

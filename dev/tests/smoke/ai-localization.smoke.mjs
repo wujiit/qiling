@@ -15,8 +15,8 @@ export async function run() {
     'assets/js/ai-builder-service.js',
     'assets/js/frontend-builder.js',
     'assets/css/frontend-builder.css',
-    '../plugins/xb-aifanyi-translator/xb-aifanyi-translator.php',
-    '../plugins/xb-aifanyi-translator/includes/class-xb-aifanyi-translation-engine-trait.php',
+    '../qilingaitranslator/qilingaitranslator.php',
+    '../qilingaitranslator/includes/class-xb-aifanyi-translation-engine-trait.php',
   ].forEach((file) => {
     assertFileExists(file, `AI localization missing required file: ${file}`);
   });
@@ -170,7 +170,7 @@ export async function run() {
     assertContains(frontendCss, needle, `AI localization CSS contract missing: ${needle}`);
   });
 
-  const pluginMainPhp = readThemeFile('../plugins/xb-aifanyi-translator/xb-aifanyi-translator.php');
+  const pluginMainPhp = readThemeFile('../qilingaitranslator/qilingaitranslator.php');
   [
     'function xb_aifanyi_upsert_theme_localization',
     '主题只传结构化 payload，不直接查询或写入插件表',
@@ -178,7 +178,7 @@ export async function run() {
     assertContains(pluginMainPhp, needle, `AI localization xb-aifanyi wrapper missing: ${needle}`);
   });
 
-  const pluginEnginePhp = readThemeFile('../plugins/xb-aifanyi-translator/includes/class-xb-aifanyi-translation-engine-trait.php');
+  const pluginEnginePhp = readThemeFile('../qilingaitranslator/includes/class-xb-aifanyi-translation-engine-trait.php');
   [
     'public function xb_aifanyi_upsert_theme_localization',
     'create_language_page',

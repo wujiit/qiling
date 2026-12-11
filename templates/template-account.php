@@ -6,8 +6,16 @@
  * @package Developer_Starter
  */
 
-// 未登录用户跳转到登录页或首页
+// 未登录用户跳转到登录页或首页弹窗登录
 if ( ! is_user_logged_in() ) {
+    if ( function_exists( 'developer_starter_is_auth_modal_only_enabled' ) && developer_starter_is_auth_modal_only_enabled() ) {
+        $modal_redirect = function_exists( 'developer_starter_get_modal_auth_redirect_url' )
+            ? developer_starter_get_modal_auth_redirect_url( 'login', get_permalink() )
+            : add_query_arg( 'ds_auth', 'login', home_url( '/' ) );
+        wp_safe_redirect( $modal_redirect );
+        exit;
+    }
+
     $login_page = developer_starter_get_option( 'login_page_id', '' );
     if ( $login_page ) {
         wp_redirect( get_permalink( $login_page ) );
@@ -907,7 +915,7 @@ $user_public_profile_id = function_exists( 'developer_starter_get_user_public_pr
                                             <td class="post-title">
                                                 <a href="<?php echo esc_url( get_permalink() ); ?>" target="_blank"><?php echo esc_html( get_the_title() ); ?></a>
                                                 <?php if ( $status == 'pending' ) : ?>
-                                                    <span class="badge" style="background:var(--color-warning);color:var(--color-neutral-0);font-size:var(--qiling-text-12);padding:var(--qiling-space-2) var(--qiling-space-6);border-radius:4px;margin-left:var(--qiling-space-5);"><?php esc_html_e( '审核中', 'qiling' ); ?></span>
+                                                    <span class="badge" style="background:var(--color-warning);color:var(--color-neutral-0);font-size:var(--qiling-text-12);padding:var(--qiling-space-2) var(--qiling-space-6);border-radius:4px;margin-inline-start:var(--qiling-space-5);"><?php esc_html_e( '审核中', 'qiling' ); ?></span>
                                                 <?php endif; ?>
                                             </td>
                                             <td><span class="post-status <?php echo esc_attr( $status_class ); ?>"><?php echo esc_html( $status_label ); ?></span></td>
@@ -1521,7 +1529,7 @@ $user_public_profile_id = function_exists( 'developer_starter_get_user_public_pr
                                         color: var(--color-neutral-0);
                                         font-size: var(--qiling-text-12);
                                         border-radius: 4px;
-                                        margin-left: var(--qiling-space-8);
+                                        margin-inline-start: var(--qiling-space-8);
                                     ">
                                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
                                         <?php esc_html_e( '已验证', 'qiling' ); ?>
@@ -1961,7 +1969,7 @@ $user_public_profile_id = function_exists( 'developer_starter_get_user_public_pr
                                             color: var(--color-text-inverse);
                                             font-size: var(--qiling-text-12);
                                             border-radius: 4px;
-                                            margin-left: var(--qiling-space-8);
+                                            margin-inline-start: var(--qiling-space-8);
                                         ">
                                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
                                             <?php esc_html_e( '已验证', 'qiling' ); ?>
@@ -2307,7 +2315,7 @@ $user_public_profile_id = function_exists( 'developer_starter_get_user_public_pr
                                 '    </button>' +
                                 '</div>' +
                             '</form>' +
-                            '<div style="margin-top: var(--qiling-space-20); padding: var(--qiling-space-16); background: var(--color-surface-alt); border-radius: 8px; border-left: 4px solid var(--account-field-focus-color);">' +
+                            '<div style="margin-top: var(--qiling-space-20); padding: var(--qiling-space-16); background: var(--color-surface-alt); border-radius: 8px; border-inline-start: 4px solid var(--account-field-focus-color);">' +
                             '    <p style="margin: 0; color: var(--color-gray-600); font-size: var(--qiling-text-rem-0p875);">' +
                             '        <strong><?php echo esc_js( __( '温馨提示：', 'qiling' ) ); ?></strong><?php echo esc_js( __( '请确保输入的姓名、手机号与身份证信息一致，系统将通过运营商数据进行三要素核验。', 'qiling' ) ); ?>' +
                             '    </p>' +

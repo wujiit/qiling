@@ -233,16 +233,17 @@
   display: block;
   position: relative;
   overflow: hidden;
-}.qiling-module-scope-work_library .mit-container.layout-right {
-  direction: rtl;
-}.qiling-module-scope-work_library .mit-container.layout-right .mit-image-area,
-.qiling-module-scope-work_library .mit-container.layout-right .mit-text-area {
-  direction: ltr;
+}.qiling-module-scope-work_library .mit-container.layout-right .mit-image-area {
+  order: 2;
+}.qiling-module-scope-work_library .mit-container.layout-right .mit-text-area {
+  order: 1;
 }/* 响应式 (Responsive) */
 @media (max-width: 991px){.qiling-module-scope-work_library .mit-container.layout-right {
     grid-template-columns: 1fr;
-    direction: ltr;
     gap: var(--qiling-space-40);
+  }.qiling-module-scope-work_library .mit-container.layout-right .mit-image-area,
+.qiling-module-scope-work_library .mit-container.layout-right .mit-text-area {
+    order: initial;
   }}.qiling-module-scope-work_library /* ===== 新闻模块 (Module News) ===== */
 .qiling-module-admin-notice.notice.notice-warning {
   margin: var(--qiling-space-12) 0;
@@ -294,6 +295,341 @@
   border: 1px solid var(--qiling-component-post-card-border);
   border-radius: var(--qiling-card-radius);
   box-shadow: var(--qiling-component-post-card-shadow);
+}.qiling-module-scope-work_library /* 暗黑模式切换按钮与图标状态控制 */
+.qhs-action-btn.theme-toggle-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}.qiling-module-scope-work_library .theme-toggle-icon,
+.qiling-module-scope-work_library .theme-toggle-btn .icon-sun,
+.qiling-module-scope-work_library .theme-toggle-btn .icon-moon {
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}.qiling-module-scope-work_library /* 浅色/默认模式：显示白天图标，隐藏夜间图标 */
+.theme-toggle-icon--dark,
+.qiling-module-scope-work_library .theme-toggle-btn .icon-moon {
+  display: none !important;
+}.qiling-module-scope-work_library .theme-toggle-icon--light,
+.qiling-module-scope-work_library .theme-toggle-btn .icon-sun {
+  display: inline-flex !important;
+}.qiling-module-scope-work_library /* 深色模式：显示夜间月亮图标，隐藏白天太阳图标 */
+html.dark-mode .theme-toggle-icon--dark,
+html.dark-mode .qiling-module-scope-work_library .theme-toggle-btn .icon-moon,
+.qiling-module-scope-work_library [data-theme='dark'] .theme-toggle-icon--dark,
+.qiling-module-scope-work_library [data-theme='dark'] .theme-toggle-btn .icon-moon {
+  display: inline-flex !important;
+}html.dark-mode .qiling-module-scope-work_library .theme-toggle-icon--light,
+html.dark-mode .qiling-module-scope-work_library .theme-toggle-btn .icon-sun,
+.qiling-module-scope-work_library [data-theme='dark'] .theme-toggle-icon--light,
+.qiling-module-scope-work_library [data-theme='dark'] .theme-toggle-btn .icon-sun {
+  display: none !important;
+}.qiling-module-scope-work_library /* 2. 前台装修自定义变量全面强力覆写 (Visual & Advanced Customizer CSS Variable Overrides) */
+html.dark-mode [data-qds-visual="1"],
+html.dark-mode .qiling-module-scope-work_library [data-qds-advanced="1"],
+html.dark-mode .qiling-module-scope-work_library .qds-visual-wrapper,
+html.dark-mode .qiling-module-scope-work_library .module-wrapper,
+html.dark-mode .qiling-module-scope-work_library .qiling-builder-module,
+.qiling-module-scope-work_library [data-theme='dark'] [data-qds-visual="1"],
+.qiling-module-scope-work_library [data-theme='dark'] [data-qds-advanced="1"],
+.qiling-module-scope-work_library [data-theme='dark'] .qds-visual-wrapper,
+.qiling-module-scope-work_library [data-theme='dark'] .module-wrapper,
+.qiling-module-scope-work_library [data-theme='dark'] .qiling-builder-module {
+  --qds-background-color: var(--dm-bg, #0b0f19) !important;
+  --qds-hover-background-color: var(--dm-bg-secondary, #111827) !important;
+  --qds-border-color: var(--dm-border, rgba(255, 255, 255, 0.08)) !important;
+  --qds-hover-border-color: var(--dm-border-hover, rgba(255, 255, 255, 0.16)) !important;
+  --qds-title-color: var(--dm-text-heading, #f8fafc) !important;
+  --qds-hover-title-color: var(--color-primary, #60a5fa) !important;
+  --qds-subtitle-color: var(--dm-text-muted, #94a3b8) !important;
+  --qds-text-color: var(--dm-text, #cbd5e1) !important;
+  --qiling-module-bg: var(--dm-bg, #0b0f19) !important;
+  --qiling-page-bg: var(--dm-bg, #0b0f19) !important;
+  --color-background: var(--dm-bg, #0b0f19) !important;
+  --qiling-module-title: var(--dm-text-heading, #f8fafc) !important;
+  --qiling-component-module-title-color: var(--dm-text-heading, #f8fafc) !important;
+  --qiling-module-subtitle: var(--dm-text-muted, #94a3b8) !important;
+  --qiling-module-text: var(--dm-text, #cbd5e1) !important;
+  --qiling-module-muted: var(--dm-text-muted, #94a3b8) !important;
+  --qiling-module-card-bg: var(--dm-bg-card, #1e293b) !important;
+  --qiling-card-bg: var(--dm-bg-card, #1e293b) !important;
+  --qiling-component-card-bg: var(--dm-bg-card, #1e293b) !important;
+  --qiling-module-card-border: var(--dm-border, rgba(255, 255, 255, 0.08)) !important;
+  --qiling-card-border: var(--dm-border, rgba(255, 255, 255, 0.08)) !important;
+  --qiling-component-card-border: var(--dm-border, rgba(255, 255, 255, 0.08)) !important;
+  --qiling-component-card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4) !important;
+  --qiling-component-post-card-bg: var(--dm-bg-card, #1e293b) !important;
+  --qiling-component-post-card-border: var(--dm-border, rgba(255, 255, 255, 0.08)) !important;
+  --qiling-component-post-card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4) !important;
+  --qiling-module-card-title: var(--dm-text-heading, #f8fafc) !important;
+  --qiling-module-card-text: var(--dm-text, #cbd5e1) !important;
+}.qiling-module-scope-work_library html.dark-mode :is(
+  [data-qds-visual="1"],
+  [data-qds-advanced="1"],
+  .qds-visual-wrapper,
+  .module-wrapper,
+  .developer-starter-module-wrapper
+) > :is(.module, section[class*="module-"], .developer-starter-module):not(.has-custom-dark-bg):not([class*="banner"]):not(.module-brand_banner_pro):not(.module-fullscreen_video):not(.qhs-wrapper),
+html.dark-mode .qiling-module-scope-work_library .module:not(.has-custom-dark-bg):not([class*="banner"]):not(.module-brand_banner_pro):not(.module-fullscreen_video):not(.qhs-wrapper),
+.qiling-module-scope-work_library [data-theme='dark'] :is(
+  [data-qds-visual="1"],
+  [data-qds-advanced="1"],
+  .qds-visual-wrapper,
+  .module-wrapper,
+  .developer-starter-module-wrapper
+) > :is(.module, section[class*="module-"], .developer-starter-module):not(.has-custom-dark-bg):not([class*="banner"]):not(.module-brand_banner_pro):not(.module-fullscreen_video):not(.qhs-wrapper),
+.qiling-module-scope-work_library [data-theme='dark'] .module:not(.has-custom-dark-bg):not([class*="banner"]):not(.module-brand_banner_pro):not(.module-fullscreen_video):not(.qhs-wrapper) {
+  background: var(--dm-bg, #0b0f19) !important;
+  background-color: var(--dm-bg, #0b0f19) !important;
+  background-image: none !important;
+  color: var(--dm-text, #cbd5e1) !important;
+}.qiling-module-scope-work_library /* 4. 全局标题与主文字自动高反差反转 (Auto Contrast Inversion for Titles & Headings) */
+html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  h1, h2, h3, h4, h5, h6,
+  .section-title, .module-title, .block-title, .entry-title,
+  [class*="-title"], [class*="-heading"], [class*="-name"]
+):not(.btn):not([class*="-btn"]):not([class*="-badge"]):not([class*="-tag"]),
+.qiling-module-scope-work_library html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  h1, h2, h3, h4, h5, h6,
+  .section-title, .module-title, .block-title, .entry-title,
+  [class*="-title"], [class*="-heading"], [class*="-name"]
+) > a,
+.qiling-module-scope-work_library [data-theme='dark'] :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  h1, h2, h3, h4, h5, h6,
+  .section-title, .module-title, .block-title, .entry-title,
+  [class*="-title"], [class*="-heading"], [class*="-name"]
+):not(.btn):not([class*="-btn"]):not([class*="-badge"]):not([class*="-tag"]),
+.qiling-module-scope-work_library [data-theme='dark'] :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  h1, h2, h3, h4, h5, h6,
+  .section-title, .module-title, .block-title, .entry-title,
+  [class*="-title"], [class*="-heading"], [class*="-name"]
+) > a {
+  color: #f8fafc !important;
+}.qiling-module-scope-work_library /* 5. 全局副标题与正文灰度文字可读性自适应 (Auto Readable Contrast for Subtitles & Body) */
+html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  .subtitle, .section-subtitle, .module-subtitle, .section-desc, .module-desc,
+  [class*="-desc"], [class*="-subtitle"], [class*="-description"], [class*="-excerpt"],
+  p, li
+):not(.btn):not([class*="-btn"]):not([class*="-badge"]):not([class*="-tag"]):not([class*="-price"]):not([class*="-amount"]):not(.price):not(.amount),
+.qiling-module-scope-work_library [data-theme='dark'] :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  .subtitle, .section-subtitle, .module-subtitle, .section-desc, .module-desc,
+  [class*="-desc"], [class*="-subtitle"], [class*="-description"], [class*="-excerpt"],
+  p, li
+):not(.btn):not([class*="-btn"]):not([class*="-badge"]):not([class*="-tag"]):not([class*="-price"]):not([class*="-amount"]):not(.price):not(.amount) {
+  color: #94a3b8 !important;
+}.qiling-module-scope-work_library /* 6. 全局卡片、模块列表项、内容面板自适应深色立体质感 (Card & Panel Surface Upgrades) */
+html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  [class*="-card"],
+  [class*="_card"],
+  .card,
+  .feature-item,
+  .service-item,
+  .testimonial-item,
+  .team-item,
+  .pricing-item,
+  .case-item,
+  .portfolio-item,
+  .gallery-item,
+  .timeline-item,
+  .branch-item,
+  .doctor-item,
+  .room-item,
+  .stat-item,
+  .metric-item,
+  .faq-item,
+  .contact-card,
+  .booking-card,
+  .blog-post-item,
+  .news-card,
+  .qw-lib-card,
+  .fp-list-item,
+  .cat-tab-post-item,
+  .ql-testimonial-summary,
+  .ql-hotel-booking-form-box,
+  .qfs-qr-card
+),
+.qiling-module-scope-work_library [data-theme='dark'] :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  [class*="-card"],
+  [class*="_card"],
+  .card,
+  .feature-item,
+  .service-item,
+  .testimonial-item,
+  .team-item,
+  .pricing-item,
+  .case-item,
+  .portfolio-item,
+  .gallery-item,
+  .timeline-item,
+  .branch-item,
+  .doctor-item,
+  .room-item,
+  .stat-item,
+  .metric-item,
+  .faq-item,
+  .contact-card,
+  .booking-card,
+  .blog-post-item,
+  .news-card,
+  .qw-lib-card,
+  .fp-list-item,
+  .cat-tab-post-item,
+  .ql-testimonial-summary,
+  .ql-hotel-booking-form-box,
+  .qfs-qr-card
+) {
+  background: var(--dm-bg-card, #1e293b) !important;
+  background-color: var(--dm-bg-card, #1e293b) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4) !important;
+}.qiling-module-scope-work_library html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  [class*="-card"]:hover,
+  [class*="_card"]:hover,
+  .card:hover,
+  .feature-item:hover,
+  .service-item:hover,
+  .case-item:hover,
+  .pricing-item:hover
+),
+.qiling-module-scope-work_library [data-theme='dark'] :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  [class*="-card"]:hover,
+  [class*="_card"]:hover,
+  .card:hover,
+  .feature-item:hover,
+  .service-item:hover,
+  .case-item:hover,
+  .pricing-item:hover
+) {
+  background: var(--dm-bg-card-hover, #26354a) !important;
+  background-color: var(--dm-bg-card-hover, #26354a) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}.qiling-module-scope-work_library /* 7. 表单与交互输入框暗黑自动适配 (Inputs, Textareas & Form Controls) */
+html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),
+  textarea,
+  select
+),
+.qiling-module-scope-work_library [data-theme='dark'] :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),
+  textarea,
+  select
+) {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}.qiling-module-scope-work_library html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):focus,
+  textarea:focus,
+  select:focus
+),
+.qiling-module-scope-work_library [data-theme='dark'] :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):focus,
+  textarea:focus,
+  select:focus
+) {
+  background-color: rgba(255, 255, 255, 0.09) !important;
+  border-color: var(--color-primary, #60a5fa) !important;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25) !important;
+}html.dark-mode .qiling-module-scope-work_library :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) ::placeholder,
+.qiling-module-scope-work_library [data-theme='dark'] :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) ::placeholder {
+  color: #64748b !important;
+  opacity: 1 !important;
+}.qiling-module-scope-work_library /* 8. 价格、高亮及核心转化元素保持高能醒目 (Vibrant Accents for Prices & Callouts) */
+html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  .price, .amount, .plan-price, .ticket-price, .room-price, .salary-range,
+  [class*="-price"], [class*="-amount"]
+),
+.qiling-module-scope-work_library [data-theme='dark'] :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  .price, .amount, .plan-price, .ticket-price, .room-price, .salary-range,
+  [class*="-price"], [class*="-amount"]
+) {
+  color: var(--color-primary, #38bdf8) !important;
+}.qiling-module-scope-work_library /* 9. 按钮与交互组件保持主色与清晰白色文字 (Buttons & Actions) */
+html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  .btn:not(.btn-outline):not(.btn-ghost):not(.btn-text),
+  [class*="-btn"]:not([class*="-outline"]):not([class*="-ghost"]):not([class*="-text"]):not([class*="-link"]),
+  .banner-cta-btn, .image-text-btn, .ql-ur-more-btn, .btn-download, .contact-submit-btn,
+  .pricing-btn, .btn-load-more, .ps-cta-btn, .ps-small-btn, .pm-inquire-btn,
+  .branch-map-btn, .branch-book-btn, .visual-tabs-panel-cta, .countdown-btn,
+  .hs-search-btn, .qml-button, .sc-more-btn, .sr-more-btn, .qga-repo-link,
+  .rh-btn, .db-btn, .bbp-btn, .rhp-btn, .app-btn, .ql-ih-btn, .qmcc-more-btn,
+  .qvph-play-btn, .qvph-search-submit, .ql-promo-btn, .ql-travel-ticket-btn, .ql-hotel-room-btn
+),
+.qiling-module-scope-work_library [data-theme='dark'] :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  .btn:not(.btn-outline):not(.btn-ghost):not(.btn-text),
+  [class*="-btn"]:not([class*="-outline"]):not([class*="-ghost"]):not([class*="-text"]):not([class*="-link"]),
+  .banner-cta-btn, .image-text-btn, .ql-ur-more-btn, .btn-download, .contact-submit-btn,
+  .pricing-btn, .btn-load-more, .ps-cta-btn, .ps-small-btn, .pm-inquire-btn,
+  .branch-map-btn, .branch-book-btn, .visual-tabs-panel-cta, .countdown-btn,
+  .hs-search-btn, .qml-button, .sc-more-btn, .sr-more-btn, .qga-repo-link,
+  .rh-btn, .db-btn, .bbp-btn, .rhp-btn, .app-btn, .ql-ih-btn, .qmcc-more-btn,
+  .qvph-play-btn, .qvph-search-submit, .ql-promo-btn, .ql-travel-ticket-btn, .ql-hotel-room-btn
+) {
+  color: #ffffff !important;
+}.qiling-module-scope-work_library html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  .btn-outline,
+  [class*="-outline"]
+),
+.qiling-module-scope-work_library [data-theme='dark'] :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  .btn-outline,
+  [class*="-outline"]
+) {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: #f8fafc !important;
+  background-color: transparent !important;
+}.qiling-module-scope-work_library html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  .btn-outline:hover,
+  [class*="-outline"]:hover
+),
+.qiling-module-scope-work_library [data-theme='dark'] :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  .btn-outline:hover,
+  [class*="-outline"]:hover
+) {
+  border-color: var(--color-primary, #60a5fa) !important;
+  color: #ffffff !important;
+  background-color: var(--color-primary, #60a5fa) !important;
+}.qiling-module-scope-work_library /* 10. 标签页与分类筛选控件暗黑自适应 (Tabs & Filter Controls) */
+html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  .nav-tabs, .category-tabs, .visual-tabs-nav, .filter-nav, .tab-triggers
+) :is(button, a, .tab-item):not(.active):not(.is-active):not([aria-selected="true"]),
+.qiling-module-scope-work_library [data-theme='dark'] :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  .nav-tabs, .category-tabs, .visual-tabs-nav, .filter-nav, .tab-triggers
+) :is(button, a, .tab-item):not(.active):not(.is-active):not([aria-selected="true"]) {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+  color: #94a3b8 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}.qiling-module-scope-work_library html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  .nav-tabs, .category-tabs, .visual-tabs-nav, .filter-nav, .tab-triggers
+) :is(button, a, .tab-item):is(.active, .is-active, [aria-selected="true"]),
+.qiling-module-scope-work_library [data-theme='dark'] :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  .nav-tabs, .category-tabs, .visual-tabs-nav, .filter-nav, .tab-triggers
+) :is(button, a, .tab-item):is(.active, .is-active, [aria-selected="true"]) {
+  background-color: var(--color-primary, #3b82f6) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}.qiling-module-scope-work_library /* 11. 边框、分割线及次级徽章暗黑适配 (Borders, Dividers & Neutral Badges) */
+html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  hr, .divider, [class*="-divider"], .separator
+),
+.qiling-module-scope-work_library [data-theme='dark'] :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  hr, .divider, [class*="-divider"], .separator
+) {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}.qiling-module-scope-work_library html.dark-mode :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  .badge:not([class*="-primary"]):not([class*="-danger"]):not([class*="-warning"]):not([class*="-success"]):not([class*="hot"]),
+  .tag:not([class*="-primary"]):not([class*="-danger"]):not([class*="-warning"]):not([class*="-success"]):not([class*="hot"]),
+  [class*="-tag"]:not([class*="-primary"]):not([class*="-danger"]):not([class*="-warning"]):not([class*="-success"]):not([class*="hot"]):not(.badge)
+),
+.qiling-module-scope-work_library [data-theme='dark'] :is(.module, .qiling-module-scope, .qds-visual-wrapper, .module-wrapper, .developer-starter-module-wrapper) :is(
+  .badge:not([class*="-primary"]):not([class*="-danger"]):not([class*="-warning"]):not([class*="-success"]):not([class*="hot"]),
+  .tag:not([class*="-primary"]):not([class*="-danger"]):not([class*="-warning"]):not([class*="-success"]):not([class*="hot"]),
+  [class*="-tag"]:not([class*="-primary"]):not([class*="-danger"]):not([class*="-warning"]):not([class*="-success"]):not([class*="hot"]):not(.badge)
+) {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: #cbd5e1 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
 }.qiling-module-scope-work_library .ql-ih-media-wrapper.anim-float {
   animation:
     ql_ih_fadeLeft 1s ease-out 0.2s forwards,

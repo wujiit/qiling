@@ -224,11 +224,18 @@ class Contact_Module extends Module_Base {
         $address       = ( isset( $data['contact_address'] ) && '' !== trim( (string) $data['contact_address'] ) ) ? trim( (string) $data['contact_address'] ) : developer_starter_get_option( 'company_address', '' );
         $working_hours = developer_starter_get_option( 'company_working_hours', '' );
         $login_required = developer_starter_get_option( 'contact_message_login_required', '' ) === '1';
-        $custom_login_page = (int) developer_starter_get_option( 'login_page_id', '' );
-        $login_url = $custom_login_page ? get_permalink( $custom_login_page ) : wp_login_url( get_permalink() );
-        if ( ! $login_url ) {
-            $login_url = wp_login_url( home_url( '/' ) );
+        if ( function_exists( 'developer_starter_get_frontend_login_url' ) ) {
+            $login_url = developer_starter_get_frontend_login_url( get_permalink() );
+        } else {
+            $custom_login_page = (int) developer_starter_get_option( 'login_page_id', '' );
+            $login_url = $custom_login_page ? get_permalink( $custom_login_page ) : wp_login_url( get_permalink() );
+            if ( ! $login_url ) {
+                $login_url = wp_login_url( home_url( '/' ) );
+            }
         }
+        $login_modal_attr = ( function_exists( 'developer_starter_is_login_modal_enabled' ) && developer_starter_is_login_modal_enabled() )
+            ? ' data-ds-login-trigger="modal"'
+            : '';
         $show_login_hint = $login_required && ! is_user_logged_in();
 
         // 样式参数
@@ -322,7 +329,7 @@ class Contact_Module extends Module_Base {
                                 </div>
                                 <div class="contact-item-content">
                                     <h4><?php esc_html_e( '联系电话', 'qiling' ); ?></h4>
-                                    <p><a href="tel:<?php echo esc_attr( $phone ); ?>"><?php echo esc_html( $phone ); ?></a></p>
+                                    <p><a href="tel:<?php echo esc_attr( $phone ); ?>" dir="ltr"><?php echo esc_html( $phone ); ?></a></p>
                                 </div>
                             </div>
                         <?php endif; ?>
@@ -365,7 +372,7 @@ class Contact_Module extends Module_Base {
                                 </div>
                                 <div class="contact-item-content">
                                     <h4><?php esc_html_e( '电子邮箱', 'qiling' ); ?></h4>
-                                    <p><a href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?></a></p>
+                                    <p><a href="mailto:<?php echo esc_attr( $email ); ?>" dir="ltr"><?php echo esc_html( $email ); ?></a></p>
                                 </div>
                             </div>
                         <?php endif; ?>
@@ -403,8 +410,9 @@ class Contact_Module extends Module_Base {
                                     <?php
                                     printf(
                                         /* translators: %s: login URL */
-                                        wp_kses( __( '当前仅登录用户可提交。<a href="%s">立即登录</a>', 'qiling' ), array( 'a' => array( 'href' => array() ) ) ),
-                                        esc_url( $login_url )
+                                        wp_kses( __( '当前仅登录用户可提交。<a href="%1$s"%2$s>立即登录</a>', 'qiling' ), array( 'a' => array( 'href' => array(), 'data-ds-login-trigger' => array() ) ) ),
+                                        esc_url( $login_url ),
+                                        $login_modal_attr // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                                     );
                                     ?>
                                 </div>

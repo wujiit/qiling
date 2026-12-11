@@ -104,6 +104,28 @@ class Assets {
     }
 
     /**
+     * 获取单个静态资源文件的精确版本号（附加文件修改时间戳以自动穿透缓存）。
+     *
+     * @param string $relative_path    相对于主题根目录的资产路径。
+     * @param string $fallback_version 兜底版本号。
+     * @return string
+     */
+    private function get_asset_file_version( $relative_path, $fallback_version = '' ) {
+        $base_version = '' !== (string) $fallback_version ? (string) $fallback_version : $this->get_version();
+        $relative_path = ltrim( (string) $relative_path, '/\\' );
+        if ( '' === $relative_path || ! defined( 'QILING_DIR' ) ) {
+            return $base_version;
+        }
+
+        $file_path = trailingslashit( QILING_DIR ) . $relative_path;
+        if ( file_exists( $file_path ) ) {
+            return $base_version . '.' . (string) filemtime( $file_path );
+        }
+
+        return $base_version;
+    }
+
+    /**
      * 获取主题内置 Swiper 样式地址
      */
     private function get_default_swiper_style_url() {
@@ -584,7 +606,7 @@ class Assets {
             if ( is_page_template( 'templates/template-login.php' ) || 
                  is_page_template( 'templates/template-register.php' ) || 
                  is_page_template( 'templates/template-forgot-password.php' ) ) {
-                wp_enqueue_style( 'developer-starter-auth', QILING_ASSETS . '/css/auth.css', array(), $version );
+                wp_enqueue_style( 'developer-starter-auth', QILING_ASSETS . '/css/auth.css', array(), $this->get_asset_file_version( 'assets/css/auth.css', $version ) );
                 if ( function_exists( 'developer_starter_get_auth_page_background_css' ) ) {
                     $auth_page_background_css = developer_starter_get_auth_page_background_css();
                     if ( '' !== $auth_page_background_css ) {
@@ -736,7 +758,7 @@ class Assets {
         $main_script = apply_filters( 'developer_starter_main_script_url', QILING_ASSETS . '/js/main.js', $version );
         // $main_deps = $needs_swiper ? array( 'jquery', 'swiper' ) : array( 'jquery' );
         wp_enqueue_script( 'qiling-main', $main_script, 
-            $main_deps, $version, true );
+            $main_deps, $this->get_asset_file_version( 'assets/js/main.js', $version ), true );
         wp_register_script( 'developer-starter-main', false, array( 'qiling-main' ), $version, true ); // Backwards-compatible alias
 
         $search_captcha_enabled = (bool) developer_starter_get_option( 'search_captcha_enable', '' );
@@ -745,7 +767,7 @@ class Assets {
         $captcha_font_size = absint( developer_starter_get_option( 'captcha_font_size', 0 ) );
         $captcha_line_number = absint( developer_starter_get_option( 'captcha_line_number', 0 ) );
         $captcha_provider = (string) developer_starter_get_option( 'captcha_provider', 'theme' );
-        if ( ! in_array( $captcha_provider, array( 'theme', 'aliyun' ), true ) ) {
+        if ( ! in_array( $captcha_provider, array( 'theme', 'math', 'aliyun' ), true ) ) {
             $captcha_provider = 'theme';
         }
         $captcha_aliyun_prefix = trim( (string) developer_starter_get_option( 'aliyun_captcha_prefix', '' ) );
@@ -886,8 +908,12 @@ class Assets {
         }
 
         if ( $login_modal_enabled ) {
+            $auth_modal_only_enabled = function_exists( 'developer_starter_is_auth_modal_only_enabled' )
+                ? developer_starter_is_auth_modal_only_enabled()
+                : ( developer_starter_get_option( 'auth_modal_only_enable', '' ) === '1' );
             $script_data['loginModal'] = array(
                 'enabled' => (bool) $login_modal_enabled,
+                'modalOnly' => (bool) $auth_modal_only_enabled,
                 'endpoint' => add_query_arg(
                     'action',
                     'developer_starter_get_login_modal',
@@ -895,20 +921,20 @@ class Assets {
                 ),
                 'style' => add_query_arg(
                     'ver',
-                    rawurlencode( (string) $version ),
+                    rawurlencode( $this->get_asset_file_version( 'assets/css/login-modal.css', $version ) ),
                     QILING_ASSETS . '/css/login-modal.css'
                 ),
                 'authFlowScript' => add_query_arg(
                     'ver',
-                    rawurlencode( (string) $version ),
+                    rawurlencode( $this->get_asset_file_version( 'assets/js/auth-flow.js', $version ) ),
                     QILING_ASSETS . '/js/auth-flow.js'
                 ),
                 'script' => add_query_arg(
                     'ver',
-                    rawurlencode( (string) $version ),
+                    rawurlencode( $this->get_asset_file_version( 'assets/js/login-modal.js', $version ) ),
                     QILING_ASSETS . '/js/login-modal.js'
                 ),
-                'fallbackUrl' => wp_login_url(),
+                'fallbackUrl' => $auth_modal_only_enabled ? '' : wp_login_url(),
             );
         }
 
@@ -927,11 +953,12 @@ class Assets {
                 ),
                 'captchaProviderScript' => add_query_arg(
                     'ver',
-                    rawurlencode( (string) $version ),
+                    rawurlencode( $this->get_asset_file_version( 'assets/js/captcha-provider.js', $version ) ),
                     QILING_ASSETS . '/js/captcha-provider.js'
                 ),
                 'captcha' => array(
                     'provider' => $captcha_provider,
+                    'challengeAction' => 'developer_starter_captcha_challenge',
                     'verifyAction' => 'developer_starter_captcha_verify',
                     'verifyNonce' => wp_create_nonce( 'developer_starter_auth' ),
                     'aliyunScript' => 'https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js',
@@ -947,6 +974,15 @@ class Assets {
                         'verifyingText' => __( '正在验证...', 'qiling' ),
                         'buttonText' => __( '点击验证', 'qiling' ),
                         'loadFailedText' => __( '验证码脚本加载失败，请检查网络', 'qiling' ),
+                        'mathPlaceholder' => __( '输入计算结果', 'qiling' ),
+                        'mathVerifyButton' => __( '验证', 'qiling' ),
+                        'mathVerifiedButton' => __( '已通过', 'qiling' ),
+                        'mathRefreshLabel' => __( '换一题', 'qiling' ),
+                        'mathLoadingText' => __( '正在加载算术题...', 'qiling' ),
+                        'mathLoadFailedText' => __( '题目加载失败，点击刷新重试', 'qiling' ),
+                        'mathEmptyError' => __( '请输入计算结果', 'qiling' ),
+                        'mathImageAlt' => __( '算术验证码图片', 'qiling' ),
+                        'mathWaitingText' => __( '请输入计算结果并点击验证', 'qiling' ),
                     ),
                 ),
             );
@@ -966,12 +1002,12 @@ class Assets {
             $script_data['searchCaptchaAssets'] = array(
                 'style' => add_query_arg(
                     'ver',
-                    rawurlencode( (string) $version ),
+                    rawurlencode( $this->get_asset_file_version( 'assets/css/search-captcha.css', $version ) ),
                     QILING_ASSETS . '/css/search-captcha.css'
                 ),
                 'script' => add_query_arg(
                     'ver',
-                    rawurlencode( (string) $version ),
+                    rawurlencode( $this->get_asset_file_version( 'assets/js/search-captcha.js', $version ) ),
                     QILING_ASSETS . '/js/search-captcha.js'
                 ),
                 'jquery' => add_query_arg(
@@ -1033,6 +1069,7 @@ class Assets {
         if ( $search_captcha_enabled && $needs_search_runtime ) {
             $script_data['searchCaptcha'] = array(
                 'provider' => $captcha_provider,
+                'challengeAction' => 'developer_starter_captcha_challenge',
                 'verifyNonce' => wp_create_nonce( 'developer_starter_auth' ),
                 'verifyAction' => 'developer_starter_captcha_verify',
                 'aliyunScript' => 'https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js',
@@ -1048,17 +1085,32 @@ class Assets {
                 'aliyunVerifyingText' => __( '正在验证...', 'qiling' ),
                 'aliyunFailedText' => __( '验证失败，请重试', 'qiling' ),
                 'aliyunConfigErrorText' => __( '验证码配置不完整，请联系管理员', 'qiling' ),
+                'mathPlaceholder' => __( '输入计算结果', 'qiling' ),
+                'mathVerifyButton' => __( '验证', 'qiling' ),
+                'mathVerifiedButton' => __( '已通过', 'qiling' ),
+                'mathRefreshLabel' => __( '换一题', 'qiling' ),
+                'mathLoadingText' => __( '正在加载算术题...', 'qiling' ),
+                'mathLoadFailedText' => __( '题目加载失败，点击刷新重试', 'qiling' ),
+                'mathEmptyError' => __( '请输入计算结果', 'qiling' ),
+                'mathImageAlt' => __( '算术验证码图片', 'qiling' ),
+                'mathWaitingText' => __( '请输入计算结果并点击验证', 'qiling' ),
                 'waitSeconds' => $search_captcha_wait,
                 'waitText' => __( '请稍候 %d 秒', 'qiling' ),
             );
         }
 
         if ( $translate_enabled || $language_switcher_enabled ) {
+            $rtl_typography_file = QILING_DIR . '/assets/css/international-typography.css';
+            $rtl_typography_url  = file_exists( $rtl_typography_file )
+                ? add_query_arg( 'ver', rawurlencode( (string) filemtime( $rtl_typography_file ) ), QILING_ASSETS . '/css/international-typography.css' )
+                : '';
+
             $script_data['translate'] = array(
                 'enabled' => $translate_enabled,
                 'mode' => $language_switch_mode,
                 'scriptUrl' => $translate_js_url,
                 'local' => $this->get_translate_local_language(),
+                'rtlTypographyCssUrl' => $rtl_typography_url,
             );
 
             $script_data['languageSwitcher'] = array(
@@ -1088,6 +1140,13 @@ class Assets {
                     QILING_ASSETS . '/js/mobile-menu.js'
                 ),
                 'breakpoint' => 992,
+                'strings' => array(
+                    'openMenu'       => __( '打开菜单', 'qiling' ),
+                    'closeMenu'      => __( '关闭菜单', 'qiling' ),
+                    'expandPrefix'   => __( '展开 ', 'qiling' ),
+                    'collapsePrefix' => __( '收起 ', 'qiling' ),
+                    'submenu'        => __( '子菜单', 'qiling' ),
+                ),
             );
         }
 
@@ -1150,7 +1209,7 @@ class Assets {
                 'developer-starter-auth-flow',
                 QILING_ASSETS . '/js/auth-flow.js',
                 array( 'qiling-main' ),
-                $version,
+                $this->get_asset_file_version( 'assets/js/auth-flow.js', $version ),
                 true
             );
 
@@ -1158,7 +1217,7 @@ class Assets {
                 'developer-starter-auth-pages',
                 QILING_ASSETS . '/js/auth-pages.js',
                 array( 'developer-starter-auth-flow' ),
-                $version,
+                $this->get_asset_file_version( 'assets/js/auth-pages.js', $version ),
                 true
             );
         }
