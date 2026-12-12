@@ -56,7 +56,7 @@ Built around a clean architecture combining modular section registration, a live
 - **Content & Role Gating**: Guest access restrictions (sitewide or per-category), VIP category gating, and content restriction shortcodes (`[login_to_view]`, `[reply_to_view]`, `[code]`).
 - **22 Decoupled Settings Tabs**: Organized under `企业主题设置` (`qiling-settings`) covering design tokens, content models, header, footer, article, pages, account styling, content, announcements, submissions, SMTP, AI decoration, advanced, languages, internationalization, optimization, auth, license, documentation, recommended plugins, backup/restore, and builder revisions.
 
-### 6. 🔗 QiLing Ecosystem Integration (45+ Companion Plugins)
+### 6. 🔗 QiLing Ecosystem Integration (~35 Companion Plugins)
 QiLing Theme works cleanly on its own and serves as the foundation of the broader **QiLing Ecosystem**:
 
 - **🌐 3 Internationalized Official Plugins (Recommended for Multilingual & Global Sites)**:
@@ -64,7 +64,7 @@ QiLing Theme works cleanly on its own and serves as the foundation of the broade
   - **[wujiit/qilingshop](https://github.com/wujiit/qilingshop)**: WordPress e-commerce, physical/digital goods & license-key delivery plugin, featuring theme storefront modules, Web multilingual catalog overlay, and PayPal / Stripe support;
   - **[wujiit/qilingsecurity](https://github.com/wujiit/qilingsecurity)**: WordPress security & caching plugin, providing active WAF, malware scanning, GeoIP blocking, REST route isolation, and Redis object caching.
 - **🇨🇳 Other Ecosystem Plugins (Chinese Users Only)**:
-  - The wider QiLing Ecosystem also includes 40+ specialized plugins such as **QiBBS Community (`qibbs-community`)**, **QiLing GEO**, **QiLing Audit Log (`qiling-audit-log`)**, **QiLing Statistics (`qiling-stat`)**, **WeChat Mini Program (`qilingminiapp`)**, **Content Security (`qilingcontentsecurity`)**, software directory, media player, and notification push plugins. **Aside from the 3 internationalized plugins listed above, all other ecosystem plugins are currently intended for Chinese-language users only.**
+  - The wider QiLing Ecosystem also includes 30+ specialized plugins such as **QiBBS Community (`qibbs-community`)**, **QiLing GEO**, **QiLing Audit Log (`qiling-audit-log`)**, **QiLing Statistics (`qiling-stat`)**, **WeChat Mini Program (`qilingminiapp`)**, **Content Security (`qilingcontentsecurity`)**, software directory, media player, and notification push plugins. **Aside from the 3 internationalized plugins listed above, all other ecosystem plugins are currently intended for Chinese-language users only.**
 
 ---
 
@@ -135,13 +135,14 @@ The QiLing full source code is open for learning, evaluation, and technical rese
 * **Eligible Organizations**: Public or non-profit schools, educational institutions, non-profit organizations (NPO / NGO), and charitable foundations.
 * **Policy**: Eligible institutions may use the software free of charge, provided they contact the author to register and obtain an official free license (the authorization process is completely free).
 
-### 3. 💼 Commercial Use & For-Profit Operations (Commercial License Required)
+### 3. 💼 Commercial Use & For-Profit Operations (Commercial License)
 * **Applicable Scenarios**:
   - Corporate websites, sole proprietorships, and commercial brand sites;
   - Freelancers or agencies building and delivering websites for clients;
   - Personal websites with any revenue-generating activity (e.g., paid content, online courses, e-commerce, paid consulting, etc.);
   - Any scenario requiring the removal or modification of the "QiLing / 启灵" footer attribution.
-* **Commercial Benefits**: Legal commercial usage rights, footer attribution removal, access to the 45+ exclusive ecosystem plugin library, and official VIP technical support.
+* **Licensing Note**: Commercial use requires a commercial license, though purchasing is **strictly on the honor system**. There are no technical restrictions—you can use it normally without buying one, just without any official technical support or after-sales service.
+* **Commercial Benefits**: Legal commercial usage rights, footer attribution removal, access to the ~35 exclusive ecosystem plugin library, and official VIP technical support.
 
 ### 4. 🚫 Prohibited Actions
 * **No Resale / Redistribution for Profit**: Reselling, redistributing cracked/modified versions, bundling, or charging for distribution of this project (including source code, modified versions, or derivative packages) on any platform is strictly prohibited.
