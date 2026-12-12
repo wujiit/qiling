@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://www.jingxialai.com"><img src="https://img.shields.io/badge/Version-3.0.0-brightgreen?style=flat-square" alt="Version" /></a>
-  <a href="https://www.jingxialai.com"><img src="https://img.shields.io/badge/WordPress-5.8%2B%20(Tested%206.9)-21759B?style=flat-square&logo=wordpress&logoColor=white" alt="WordPress" /></a>
+  <a href="https://www.jingxialai.com"><img src="https://img.shields.io/badge/WordPress-5.8%2B%20(Tested%207.2)-21759B?style=flat-square&logo=wordpress&logoColor=white" alt="WordPress" /></a>
   <a href="https://www.jingxialai.com"><img src="https://img.shields.io/badge/PHP-8.2.35%2B%20%7C%208.3%2B%20%7C%208.4%2B-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP" /></a>
   <a href="https://www.gnu.org/licenses/gpl-2.0.html"><img src="https://img.shields.io/badge/License-GPLv2%20or%20later-orange?style=flat-square" alt="License" /></a>
   <a href="https://www.jingxialai.com"><img src="https://img.shields.io/badge/Author-Summer-blue?style=flat-square" alt="Author" /></a>
@@ -74,7 +74,7 @@
 
 | 环境项 | 最低要求 | 说明 |
 | :--- | :--- | :--- |
-| **WordPress** | `5.8+` | 已测试兼容至 `6.9` |
+| **WordPress** | `5.8+` | 已测试兼容至 `7.2` |
 | **PHP 8.2** | `8.2.35+` | `style.css` 声明最低版本为 `8.2.35` |
 | **PHP 8.3** | `8.3.36+` | 需满足对应安全补丁版本 |
 | **PHP 8.4** | `8.4.27+` | 需满足对应安全补丁版本 |
