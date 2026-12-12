@@ -56,11 +56,15 @@ Built around a clean architecture combining modular section registration, a live
 - **Content & Role Gating**: Guest access restrictions (sitewide or per-category), VIP category gating, and content restriction shortcodes (`[login_to_view]`, `[reply_to_view]`, `[code]`).
 - **22 Decoupled Settings Tabs**: Organized under `企业主题设置` (`qiling-settings`) covering design tokens, content models, header, footer, article, pages, account styling, content, announcements, submissions, SMTP, AI decoration, advanced, languages, internationalization, optimization, auth, license, documentation, recommended plugins, backup/restore, and builder revisions.
 
-### 6. 🔗 QiLing Ecosystem Integration
-QiLing Theme runs cleanly on its own and provides standard integration contracts for companion QiLing ecosystem plugins:
-- **QiLingShop (`qilingshop`)**: Dedicated storefront blocks and commerce integration;
-- **QiLing AI Translator (`qilingaitranslator`)**: Multilingual routing, content translation, and SEO diagnostic bridge;
-- **QiLing Security (`qilingsecurity`)**, **QiBBS Community (`qibbs-community`)**, **QiLing Audit Log (`qiling-audit-log`)**, etc.
+### 6. 🔗 QiLing Ecosystem Integration (45+ Companion Plugins)
+QiLing Theme works cleanly on its own and serves as the foundation of the broader **QiLing Ecosystem**:
+
+- **🌐 3 Internationalized Official Plugins (Recommended for Multilingual & Global Sites)**:
+  - **[wujiit/qilingaitranslator](https://github.com/wujiit/qilingaitranslator)**: WordPress AI multilingual translation & backend routing plugin, providing content/module translation, glossary rules, and native sitemap integration;
+  - **[wujiit/qilingshop](https://github.com/wujiit/qilingshop)**: WordPress e-commerce, physical/digital goods & license-key delivery plugin, featuring theme storefront modules, Web multilingual catalog overlay, and PayPal / Stripe support;
+  - **[wujiit/qilingsecurity](https://github.com/wujiit/qilingsecurity)**: WordPress security & caching plugin, providing active WAF, malware scanning, GeoIP blocking, REST route isolation, and Redis object caching.
+- **🇨🇳 Other Ecosystem Plugins (Chinese Users Only)**:
+  - The wider QiLing Ecosystem also includes 40+ specialized plugins such as **QiBBS Community (`qibbs-community`)**, **QiLing GEO**, **QiLing Audit Log (`qiling-audit-log`)**, **QiLing Statistics (`qiling-stat`)**, **WeChat Mini Program (`qilingminiapp`)**, **Content Security (`qilingcontentsecurity`)**, software directory, media player, and notification push plugins. **Aside from the 3 internationalized plugins listed above, all other ecosystem plugins are currently intended for Chinese-language users only.**
 
 ---
 

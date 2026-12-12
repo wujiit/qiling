@@ -56,11 +56,15 @@
 - **访问控制**：支持游客全站或指定分类访问控制、VIP 分类访问控制，以及文章局部隐藏短代码（`[login_to_view]`、`[reply_to_view]`、`[code]`）。
 - **22 个解耦设置选项卡**：通过 `企业主题设置` 统一管理全局样式、模型中心、顶部/页脚、文章/页面、个人中心装修、内容、公告、投稿、邮件 SMTP、AI 装修、高级、语言、国际化、优化、认证、授权、主题说明、插件推荐、备份恢复与装修修订。
 
-### 6. 🔗 启灵生态协同（按需联动）
-主题自身保持通用独立，同时为启灵官方生态插件预留了标准契约与联动支持：
-- **启灵商城（`qilingshop`）**：提供商城专属模块渲染与前台店铺接入；
-- **启灵AI多语言（`qilingaitranslator`）**：提供多语言路由、译文替换与 SEO 诊断协同；
-- **启灵安全防护（`qilingsecurity`）**、**启灵社区（`qibbs-community`）**、**启灵日志审计（`qiling-audit-log`）** 等按需协同运行。
+### 6. 🔗 启灵生态协同（45+ 款生态插件按需联动）
+主题自身保持通用独立，同时作为 **启灵生态（Qiling Ecosystem）** 的核心基座，可按需搭配启灵官方生态插件矩阵运行：
+
+- **🌐 已提供国际化支持的 3 款核心开源插件（推荐出海与多语言站点搭配）**：
+  - **[wujiit/qilingaitranslator](https://github.com/wujiit/qilingaitranslator)**：WordPress AI 多语言翻译与后端路由插件，提供多语言译文替换、模块字段解析与原生 Sitemap 协同；
+  - **[wujiit/qilingshop](https://github.com/wujiit/qilingshop)**：WordPress 商城 / 实物 / 虚拟资源 / 发卡插件，提供主题专属商城装修模块接入、Web 端多语言商品叠加与 PayPal / Stripe 等全渠道支付；
+  - **[wujiit/qilingsecurity](https://github.com/wujiit/qilingsecurity)**：WordPress 安全防护插件，提供主动 WAF、恶意代码查杀、GeoIP 地域封控、REST 路由隔离与 Redis 对象缓存。
+- **🇨🇳 其他启灵生态插件（仅限中文用户）**：
+  - 启灵生态还包含 **启灵社区 (`qibbs-community`)**、**启灵 GEO**、**启灵日志审计 (`qiling-audit-log`)**、**启灵统计 (`qiling-stat`)**、**启灵微信小程序 (`qilingminiapp`)**、**启灵内容安全 (`qilingcontentsecurity`)**、**启灵软件库**、**启灵播放器**、**启灵消息推送** 等 40 余款衍生与场景插件。**除上述 3 款插件外，其余生态插件当前均仅面向中文用户提供支持。**
 
 ---
 
