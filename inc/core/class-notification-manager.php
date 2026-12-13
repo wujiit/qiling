@@ -18,7 +18,8 @@ class Notification_Manager {
     const TABLE_MIGRATION_LOCK = 'developer_starter_notification_table_migration_lock';
 
     private $table_name;
-    private $db_version = '1.0.0';
+    private $db_version = '1.0.1';
+    private $table_ready_checked = false;
 
     public static function instance() {
         if ( is_null( self::$instance ) ) {
@@ -30,7 +31,6 @@ class Notification_Manager {
     private function __construct() {
         global $wpdb;
         $this->table_name = $wpdb->prefix . 'qiling_notifications';
-        $this->maybe_migrate_legacy_table();
 
         add_action( 'after_switch_theme', array( $this, 'install_table' ), 10, 0 );
         add_action( 'admin_init', array( $this, 'maybe_create_table' ) );
@@ -49,6 +49,16 @@ class Notification_Manager {
         }
 
         $this->run_table_migration();
+    }
+
+    private function ensure_table_ready() {
+        if ( $this->table_ready_checked ) {
+            return;
+        }
+        $this->table_ready_checked = true;
+        if ( get_option( self::TABLE_VERSION_OPTION, '' ) !== $this->db_version ) {
+            $this->run_table_migration();
+        }
     }
 
     private function run_table_migration( $force = false ) {
@@ -138,6 +148,8 @@ class Notification_Manager {
             return 0;
         }
 
+        $this->ensure_table_ready();
+
         $allowed_types = array( 'info', 'success', 'warning', 'error' );
         $type = isset( $args['type'] ) ? sanitize_key( $args['type'] ) : 'info';
         if ( ! in_array( $type, $allowed_types, true ) ) {
@@ -188,6 +200,7 @@ class Notification_Manager {
             return array();
         }
 
+        $this->ensure_table_ready();
         global $wpdb;
 
         $defaults = array(
@@ -240,6 +253,7 @@ class Notification_Manager {
             $status = 'all';
         }
 
+        $this->ensure_table_ready();
         global $wpdb;
         $where = $wpdb->prepare( 'user_id = %d', $user_id );
         if ( $status === 'unread' ) {

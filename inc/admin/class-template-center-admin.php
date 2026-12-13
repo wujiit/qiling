@@ -1609,6 +1609,7 @@ class Template_Center_Admin {
                 'fields'         => 'ids',
                 'orderby'        => 'modified',
                 'order'          => 'DESC',
+                'no_found_rows'  => true,
                 'meta_query'     => array(
                     array(
                         'key'     => '_wp_page_template',

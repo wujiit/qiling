@@ -543,6 +543,7 @@ class Auth_Pages_Service {
                     ),
                     'posts_per_page' => -1,
                     'fields'         => 'ids',
+                    'no_found_rows'  => true,
                 )
             );
             if ( ! empty( $by_template ) ) {
@@ -556,6 +557,7 @@ class Auth_Pages_Service {
                     'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
                     'posts_per_page' => -1,
                     'fields'         => 'ids',
+                    'no_found_rows'  => true,
                 )
             );
             if ( ! empty( $by_title ) ) {
@@ -641,6 +643,7 @@ class Auth_Pages_Service {
                     ),
                     'posts_per_page' => -1,
                     'fields'         => 'ids',
+                    'no_found_rows'  => true,
                 )
             );
             if ( ! empty( $by_template ) ) {
@@ -655,6 +658,7 @@ class Auth_Pages_Service {
                     'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
                     'posts_per_page' => -1,
                     'fields'         => 'ids',
+                    'no_found_rows'  => true,
                 )
             );
             if ( ! empty( $by_title ) ) {

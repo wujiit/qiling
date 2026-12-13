@@ -373,8 +373,12 @@ function developer_starter_boot_builder_services() {
     Developer_Starter\Core\Dynamic_Data_Manager::get_instance();
 
     new Developer_Starter\Core\Frontend_Builder();
-    Developer_Starter\Core\AI_Decorator::get_instance();
-    Developer_Starter\Core\Template_Preview_Service::get_instance();
+    if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+        Developer_Starter\Core\AI_Decorator::get_instance();
+    }
+    if ( is_admin() || isset( $_GET['qiling_template_preview'] ) ) {
+        Developer_Starter\Core\Template_Preview_Service::get_instance();
+    }
 }
 
 /**

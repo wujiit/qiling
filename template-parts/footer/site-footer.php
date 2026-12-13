@@ -86,7 +86,8 @@ foreach ( $page_region_map as $builder_region => $page_region ) {
     $resolved = isset( $page_footer_regions[ $page_region ] ) && is_array( $page_footer_regions[ $page_region ] )
         ? $page_footer_regions[ $page_region ]
         : array( 'mode' => 'inherit' );
-    if ( 'inherit' !== $resolved['mode'] ) {
+    // “使用当前页内置页脚模块”由页面内容中的页脚模块负责显示，不参与全站页脚的区域覆盖判断。
+    if ( 'inherit' !== $resolved['mode'] && 'page' !== $resolved['mode'] ) {
         $has_page_footer_override = true;
     }
 }
@@ -106,9 +107,19 @@ if ( $global_footer_hidden && ! $has_page_footer_override ) {
     return;
 }
 
-$has_inpage_footer = function_exists( 'developer_starter_page_has_footer_module' ) && developer_starter_page_has_footer_module();
-if ( $has_inpage_footer && ! $has_page_footer_override && ! $footer_builder_enabled ) {
-    // 页面内已包含专属页脚模块（如 footer_suite），自动静默屏蔽兜底页脚，实现所见即所得一体化装修
+$has_inpage_footer = function_exists( 'developer_starter_inpage_footer_is_active' ) && developer_starter_inpage_footer_is_active();
+// 页面明确选择内置页脚时，优先于全站页脚装修；仅装修器预览时仍沿用全站页脚装修的判断。
+$inpage_footer_selected = false;
+if ( function_exists( 'developer_starter_page_region_uses_inpage_module' ) ) {
+    foreach ( array( 'footer_main', 'footer_friend', 'footer_bottom' ) as $inpage_region ) {
+        if ( developer_starter_page_region_uses_inpage_module( $inpage_region ) ) {
+            $inpage_footer_selected = true;
+            break;
+        }
+    }
+}
+if ( $has_inpage_footer && ! $has_page_footer_override && ( ! $footer_builder_enabled || $inpage_footer_selected ) ) {
+    // 当前页选择使用内置页脚模块时，静默屏蔽全站页脚；“跟随全站设置”时照常输出全站页脚
     do_action( 'developer_starter_before_site_footer', $args );
     do_action( 'developer_starter_after_site_footer', $args );
     return;
@@ -158,7 +169,9 @@ $wave_paths   = function_exists( 'developer_starter_get_footer_wave_paths' )
         <?php get_template_part( 'template-parts/footer/custom-builder', null, array_merge( $args, array( 'footer_builder_modules' => $replace_all_modules ) ) ); ?>
     <?php else : ?>
         <?php $page_region = isset( $page_footer_regions['footer_main'] ) ? $page_footer_regions['footer_main'] : array( 'mode' => 'inherit' ); ?>
-        <?php if ( 'custom' === $page_region['mode'] ) : ?>
+        <?php if ( 'page' === $page_region['mode'] ) : ?>
+            <?php do_action( 'developer_starter_page_region_decoration_hidden', 'footer_main' ); ?>
+        <?php elseif ( 'custom' === $page_region['mode'] ) : ?>
             <?php get_template_part( 'template-parts/page-region/decoration', null, array( 'region' => 'footer_main', 'page_id' => $page_region['page_id'], 'modules' => $page_region['modules'] ) ); ?>
         <?php elseif ( 'hidden' === $page_region['mode'] ) : ?>
             <?php do_action( 'developer_starter_page_region_decoration_hidden', 'footer_main' ); ?>
@@ -170,7 +183,9 @@ $wave_paths   = function_exists( 'developer_starter_get_footer_wave_paths' )
             <?php get_template_part( 'template-parts/footer/widgets', null, $args ); ?>
         <?php endif; ?>
         <?php $page_region = isset( $page_footer_regions['footer_friend'] ) ? $page_footer_regions['footer_friend'] : array( 'mode' => 'inherit' ); ?>
-        <?php if ( 'custom' === $page_region['mode'] && is_front_page() ) : ?>
+        <?php if ( 'page' === $page_region['mode'] ) : ?>
+            <?php do_action( 'developer_starter_page_region_decoration_hidden', 'footer_friend' ); ?>
+        <?php elseif ( 'custom' === $page_region['mode'] && is_front_page() ) : ?>
             <?php get_template_part( 'template-parts/page-region/decoration', null, array( 'region' => 'footer_friend', 'page_id' => $page_region['page_id'], 'modules' => $page_region['modules'] ) ); ?>
         <?php elseif ( 'hidden' === $page_region['mode'] ) : ?>
             <?php do_action( 'developer_starter_page_region_decoration_hidden', 'footer_friend' ); ?>
@@ -182,7 +197,9 @@ $wave_paths   = function_exists( 'developer_starter_get_footer_wave_paths' )
             <?php get_template_part( 'template-parts/footer/friend-links', null, $args ); ?>
         <?php endif; ?>
         <?php $page_region = isset( $page_footer_regions['footer_bottom'] ) ? $page_footer_regions['footer_bottom'] : array( 'mode' => 'inherit' ); ?>
-        <?php if ( 'custom' === $page_region['mode'] ) : ?>
+        <?php if ( 'page' === $page_region['mode'] ) : ?>
+            <?php do_action( 'developer_starter_page_region_decoration_hidden', 'footer_bottom' ); ?>
+        <?php elseif ( 'custom' === $page_region['mode'] ) : ?>
             <?php get_template_part( 'template-parts/page-region/decoration', null, array( 'region' => 'footer_bottom', 'page_id' => $page_region['page_id'], 'modules' => $page_region['modules'] ) ); ?>
         <?php elseif ( 'hidden' === $page_region['mode'] ) : ?>
             <?php do_action( 'developer_starter_page_region_decoration_hidden', 'footer_bottom' ); ?>

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-if ( function_exists( 'developer_starter_page_has_header_module' ) && developer_starter_page_has_header_module() ) {
+if ( function_exists( 'developer_starter_inpage_header_is_active' ) && developer_starter_inpage_header_is_active() ) {
     return;
 }
 

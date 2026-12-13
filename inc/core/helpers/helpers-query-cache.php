@@ -355,9 +355,18 @@ add_action( 'deleted_post', 'developer_starter_bump_content_cache_version', 20 )
 add_action( 'created_term', 'developer_starter_bump_content_cache_version', 20 );
 add_action( 'edited_term', 'developer_starter_bump_content_cache_version', 20 );
 add_action( 'delete_term', 'developer_starter_bump_content_cache_version', 20 );
-add_action( 'comment_post', 'developer_starter_bump_content_cache_version', 20 );
-add_action( 'edit_comment', 'developer_starter_bump_content_cache_version', 20 );
-add_action( 'delete_comment', 'developer_starter_bump_content_cache_version', 20 );
+
+/**
+ * 评论变化时仅刷新评论缓存版本，避免清空整站文章列表与搜索缓存。
+ *
+ * @return void
+ */
+function developer_starter_bump_comments_cache_version() {
+    developer_starter_bump_cache_version( 'comments' );
+}
+add_action( 'comment_post', 'developer_starter_bump_comments_cache_version', 20 );
+add_action( 'edit_comment', 'developer_starter_bump_comments_cache_version', 20 );
+add_action( 'delete_comment', 'developer_starter_bump_comments_cache_version', 20 );
 
 /**
  * 主题设置变化时刷新缓存版本
@@ -529,7 +538,7 @@ function developer_starter_cache_store( $key, $value, $ttl, $group = 'default' )
  */
 function developer_starter_optimize_query_args( $args, $options = array() ) {
     $needs_pagination = ! empty( $options['needs_pagination'] );
-    if ( ! developer_starter_get_option( 'query_optimize_enable', '' ) ) {
+    if ( ! developer_starter_get_option( 'query_optimize_enable', '1' ) ) {
         return apply_filters( 'developer_starter_optimized_query_args', $args, $options );
     }
 

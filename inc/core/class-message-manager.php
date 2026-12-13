@@ -13,17 +13,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Message_Manager {
 
-    const TABLE_VERSION = '1.1.0';
+    const TABLE_VERSION = '1.1.1';
     const TABLE_VERSION_OPTION = 'developer_starter_message_table_version';
     const TABLE_MIGRATION_LOCK = 'developer_starter_message_table_migration_lock';
 
     private $table_name;
+    private $table_ready_checked = false;
 
     public function __construct() {
         global $wpdb;
         $this->table_name = $wpdb->prefix . 'qiling_messages';
-        $this->maybe_migrate_legacy_table();
-        
+
         add_action( 'after_switch_theme', array( $this, 'install_table' ), 10, 0 );
         add_action( 'admin_init', array( $this, 'maybe_create_table' ) );
         add_action( 'wp_ajax_ds_submit_message', array( $this, 'handle_message_submit' ) );
@@ -41,6 +41,21 @@ class Message_Manager {
         }
 
         $this->run_table_migration();
+    }
+
+    /**
+     * 确保留言表在首次升级后的早期钩子（如 admin_menu）或前台提交前已迁移就绪。
+     *
+     * @return void
+     */
+    private function ensure_table_ready() {
+        if ( $this->table_ready_checked ) {
+            return;
+        }
+        $this->table_ready_checked = true;
+        if ( get_option( self::TABLE_VERSION_OPTION, '' ) !== self::TABLE_VERSION ) {
+            $this->run_table_migration();
+        }
     }
 
     private function run_table_migration( $force = false ) {
@@ -134,6 +149,7 @@ class Message_Manager {
         }
         
         // 写入数据库
+        $this->ensure_table_ready();
         global $wpdb;
         $result = $wpdb->insert(
             $this->table_name,
@@ -419,6 +435,7 @@ class Message_Manager {
     }
 
     private function get_unread_count() {
+        $this->ensure_table_ready();
         global $wpdb;
         return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM `{$this->table_name}` WHERE is_read = %d", 0 ) );
     }

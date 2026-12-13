@@ -758,19 +758,21 @@ class User_Manager {
             global $wpdb;
 
             $total = $wpdb->get_var( $wpdb->prepare(
-                "SELECT SUM(COALESCE(v.ds_views, v.legacy_views, 0))
-                 FROM {$wpdb->posts} p
-                 LEFT JOIN (
-                     SELECT pm.post_id,
-                            MAX(CASE WHEN pm.meta_key = 'ds_post_views_count' THEN CAST(pm.meta_value AS UNSIGNED) END) AS ds_views,
-                            MAX(CASE WHEN pm.meta_key = 'post_views_count' THEN CAST(pm.meta_value AS UNSIGNED) END) AS legacy_views
-                     FROM {$wpdb->postmeta} pm
-                     WHERE pm.meta_key IN ('ds_post_views_count', 'post_views_count')
-                     GROUP BY pm.post_id
-                 ) v ON v.post_id = p.ID
-                 WHERE p.post_author = %d
-                 AND p.post_status = 'publish'
-                 AND p.post_type = 'post'",
+                "SELECT COALESCE(SUM(per_post.views), 0)
+                 FROM (
+                     SELECT COALESCE(
+                         MAX(CASE WHEN pm.meta_key = 'ds_post_views_count' THEN CAST(pm.meta_value AS UNSIGNED) END),
+                         MAX(CASE WHEN pm.meta_key = 'post_views_count' THEN CAST(pm.meta_value AS UNSIGNED) END),
+                         0
+                     ) AS views
+                     FROM {$wpdb->posts} p
+                     INNER JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID
+                     WHERE p.post_author = %d
+                     AND p.post_status = 'publish'
+                     AND p.post_type = 'post'
+                     AND pm.meta_key IN ('ds_post_views_count', 'post_views_count')
+                     GROUP BY p.ID
+                 ) AS per_post",
                 $author_id
             ) );
 

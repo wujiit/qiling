@@ -113,30 +113,31 @@ $drawer_classes[] = 'mobile-menu--' . sanitize_html_class( $drawer_direction );
     </div>
 
     <?php if ( $show_user ) : ?>
-        <div class="mobile-drawer-user-card">
-            <?php if ( $is_logged_in && $current_user ) : ?>
-                <a href="<?php echo esc_url( $account_url ); ?>" class="mobile-user-link">
-                    <div class="mobile-user-avatar">
+        <div class="mobile-drawer-user-card" id="mobile-drawer-user-card">
+            <a href="<?php echo esc_url( $account_url ); ?>" class="mobile-user-link" id="mobile-drawer-user-link" style="<?php echo ( $is_logged_in && $current_user ) ? '' : 'display:none;'; ?>">
+                <div class="mobile-user-avatar" id="mobile-drawer-user-avatar">
+                    <?php if ( $is_logged_in && $current_user ) : ?>
                         <?php echo get_avatar( $current_user->ID, 44, '', esc_attr( $current_user->display_name ) ); ?>
-                    </div>
-                    <div class="mobile-user-info">
-                        <span class="mobile-user-name"><?php echo esc_html( $current_user->display_name ); ?></span>
-                        <span class="mobile-user-sub"><?php esc_html_e( '个人中心', 'qiling' ); ?> &rarr;</span>
-                    </div>
-                </a>
-            <?php else : ?>
-                <div class="mobile-user-guest">
-                    <div class="mobile-guest-avatar">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                    </div>
-                    <div class="mobile-guest-action">
-                        <span class="mobile-guest-tip"><?php esc_html_e( '欢迎访问网站', 'qiling' ); ?></span>
-                        <button type="button" class="mobile-guest-login-btn ds-login-modal-toggle" id="mobile-drawer-login-btn" data-ds-login-trigger="modal">
-                            <?php esc_html_e( '立即登录 / 注册', 'qiling' ); ?>
-                        </button>
-                    </div>
+                    <?php else : ?>
+                        <img src="" alt="" width="44" height="44" loading="lazy" decoding="async" />
+                    <?php endif; ?>
                 </div>
-            <?php endif; ?>
+                <div class="mobile-user-info">
+                    <span class="mobile-user-name" id="mobile-drawer-user-name"><?php echo ( $is_logged_in && $current_user ) ? esc_html( $current_user->display_name ) : ''; ?></span>
+                    <span class="mobile-user-sub"><?php esc_html_e( '个人中心', 'qiling' ); ?> &rarr;</span>
+                </div>
+            </a>
+            <div class="mobile-user-guest" id="mobile-drawer-guest-card" style="<?php echo ( $is_logged_in && $current_user ) ? 'display:none;' : ''; ?>">
+                <div class="mobile-guest-avatar">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <div class="mobile-guest-action">
+                    <span class="mobile-guest-tip"><?php esc_html_e( '欢迎访问网站', 'qiling' ); ?></span>
+                    <button type="button" class="mobile-guest-login-btn ds-login-modal-toggle" id="mobile-drawer-login-btn" data-ds-login-trigger="modal">
+                        <?php esc_html_e( '立即登录 / 注册', 'qiling' ); ?>
+                    </button>
+                </div>
+            </div>
         </div>
     <?php endif; ?>
 

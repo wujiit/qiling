@@ -58,7 +58,8 @@ class Page_Region_Decoration_Meta_Box {
         ?>
         <div class="qiling-page-region-decoration" data-qiling-page-region-decoration>
             <p><strong><?php esc_html_e( '使用说明', 'qiling' ); ?></strong></p>
-            <p class="description"><?php esc_html_e( '每个区域都可以跟随全站设置、使用一个独立装修页面，或者仅在当前页隐藏。只想改背景和文字颜色时，不需要挂载装修页面，请直接使用“页面视觉风格”中的对应区域配色。', 'qiling' ); ?></p>
+            <p class="description"><?php esc_html_e( '每个区域都可以跟随全站设置、使用当前页内置的页头/页脚模块、使用一个独立装修页面，或者仅在当前页隐藏。只想改背景和文字颜色时，不需要挂载装修页面，请直接使用“页面视觉风格”中的对应区域配色。', 'qiling' ); ?></p>
+            <p class="description"><?php esc_html_e( '“跟随全站设置”使用全站默认的页头和页脚（菜单在“外观 → 菜单”中维护），当前页装修里自带的顶部导航套件、页脚风格模块不会显示。想沿用并修改当前页自带的页头页脚，请选择“使用当前页内置的页头/页脚模块”，再到页面装修中编辑对应的顶部导航套件或页脚风格模块。', 'qiling' ); ?></p>
             <table class="widefat striped" style="margin-top: 14px;">
                 <thead>
                     <tr>
@@ -75,6 +76,7 @@ class Page_Region_Decoration_Meta_Box {
                             <td>
                                 <select name="qiling_page_region_decoration[<?php echo esc_attr( $region ); ?>][mode]" data-qiling-page-region-mode>
                                     <option value="inherit" <?php selected( $region_settings['mode'], 'inherit' ); ?>><?php esc_html_e( '跟随全站设置', 'qiling' ); ?></option>
+                                    <option value="page" <?php selected( $region_settings['mode'], 'page' ); ?>><?php echo esc_html( Page_Region_Decoration::get_inpage_option_label( $region ) ); ?></option>
                                     <option value="custom" <?php selected( $region_settings['mode'], 'custom' ); ?>><?php esc_html_e( '使用指定装修页面', 'qiling' ); ?></option>
                                     <option value="hidden" <?php selected( $region_settings['mode'], 'hidden' ); ?>><?php esc_html_e( '仅在当前页隐藏', 'qiling' ); ?></option>
                                 </select>
@@ -92,7 +94,7 @@ class Page_Region_Decoration_Meta_Box {
                     <?php endforeach; ?>
                 </tbody>
             </table>
-            <p class="description" style="margin-top: 12px;"><?php esc_html_e( '优先级：当前页指定装修 > 当前页隐藏 > 全站装修 > 主题默认结构。装修源页面不能选择当前页面自身，以免循环加载。', 'qiling' ); ?></p>
+            <p class="description" style="margin-top: 12px;"><?php esc_html_e( '优先级：当前页指定装修 > 当前页隐藏 > 当前页内置模块 > 全站装修 > 主题默认结构。装修源页面不能选择当前页面自身，以免循环加载。', 'qiling' ); ?></p>
         </div>
         <script>
         (function() {

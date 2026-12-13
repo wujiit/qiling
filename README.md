@@ -1,201 +1,124 @@
-# ✨ 启灵 (QiLing) - 现代化模块化 WordPress 企业级全能主题
+# 启灵 (QiLing)
+
+[简体中文](README.md) | [English](README.en.md)
 
 <p align="center">
-  <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" alt="QiLing WordPress Theme Banner" width="100%" style="border-radius: 8px;" />
+  <strong>模块化、高性能、支持多语言与 AI 装修的 WordPress 企业级主题</strong>
 </p>
 
 <p align="center">
-  <a href="https://qiling.jingxialai.com/"><img src="https://img.shields.io/badge/官网-qiling.jingxialai.com-7c3aed?style=flat-square" alt="Official Website" /></a>
-  <a href="https://demo.jingxialai.com/"><img src="https://img.shields.io/badge/演示-demo.jingxialai.com-06b6d4?style=flat-square" alt="Live Demo" /></a>
-  <a href="https://www.jingxialai.com/docs/qiling"><img src="https://img.shields.io/badge/文档-官方完整指南-10b981?style=flat-square" alt="Documentation" /></a>
-  <img src="https://img.shields.io/badge/WordPress-5.8%20~%206.9-21759b?style=flat-square&logo=wordpress" alt="WordPress Version" />
-  <img src="https://img.shields.io/badge/PHP-8.2.35+-777bb4?style=flat-square&logo=php" alt="PHP Version" />
-  <img src="https://img.shields.io/badge/版本-v2.6.9-blue?style=flat-square" alt="Version" />
-  <img src="https://img.shields.io/badge/QQ交流群-16966111-f59e0b?style=flat-square" alt="QQ Group" />
+  <a href="https://www.jingxialai.com"><img src="https://img.shields.io/badge/Version-3.0.0-brightgreen?style=flat-square" alt="Version" /></a>
+  <a href="https://www.jingxialai.com"><img src="https://img.shields.io/badge/WordPress-5.8%2B%20(Tested%207.2)-21759B?style=flat-square&logo=wordpress&logoColor=white" alt="WordPress" /></a>
+  <a href="https://www.jingxialai.com"><img src="https://img.shields.io/badge/PHP-8.2.35%2B%20%7C%208.3%2B%20%7C%208.4%2B-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP" /></a>
+  <a href="https://www.gnu.org/licenses/gpl-2.0.html"><img src="https://img.shields.io/badge/License-GPLv2%20or%20later-orange?style=flat-square" alt="License" /></a>
+  <a href="https://www.jingxialai.com"><img src="https://img.shields.io/badge/Author-Summer-blue?style=flat-square" alt="Author" /></a>
 </p>
 
 ---
 
-## 📖 主题简介
+## 📖 项目简介 (Overview)
 
-**启灵 (QiLing)** 是一款专为站长、企业、独立开发者及数字化服务商量身打造的**现代化、高复用、高性能模块化 WordPress 企业级主题**。
+**启灵（`qiling`）** 是一款面向企业官网、产品展示、内容门户与跨境独立站的模块化 WordPress 主题，也是 **启灵生态（Qiling Ecosystem）** 的核心基座。
 
-主题彻底摒弃了传统建站依赖 Elementor 等第三方重型可视化插件导致的臃肿代码与缓慢加载弊端，**从底层构建了一套极简、原生、轻量级的高性能积木式模块化渲染引擎**。无论是构建科技公司品牌站、外贸独立站、工业制造官网、医疗门诊、律所咨询，还是电竞赛事、生活服务、个人作品集与数字商业平台，启灵都能提供极致顺滑、自由灵活且开箱即用的建站体验。
-
-Github上面的版本可能不完整，购买授权之后请单独获取。
+主题采用「模块注册 + 前台可视化搭建 + 后台 Trait 解耦配置」的架构设计，内置 **89 个功能模块**、**128 个页面模板** 与 **114 套官方行业 JSON 模板包**，同时原生整合了全景暗黑模式、SEO 与 Schema 引擎、国际化中心、用户认证与权限体系，以及针对 PHP 8.2+ 安全补丁矩阵的运行环境校验。
 
 ---
 
-## 🌟 核心功能与亮点
+## ✨ 核心功能特性 (Key Features)
 
-### 1. 🧩 80+ 原生专业级业务功能模块（积木式极速拼装）
-- **无臃肿依赖**：基于原生 WordPress 机制开发，无需安装任何额外的大型第三方页面构建器插件，页面毫秒级秒开。
-- **自由拖拽与排版**：支持模块上下拖拽排序、实时显示/隐藏开关、模块复制与独立配置。
-- **全方位视觉定制**：每个模块均支持内边距（Padding）、背景模式（纯色 / 多彩渐变 / 视差背景图片 / 动态视频）、文字排版与动效设置。
-- **滚动视差动画（Scroll Reveal）**：全页模块原生支持流光溢彩的平滑交错入场视差动画，带来媲美顶级 SaaS 官网的动效质感。
+### 1. 🧩 模块化搭建与前台可视化装修
+- **89 个可复用模块**（`inc/modules/modules/`）：覆盖首屏横幅、搜索 Hero、产品展示、解决方案与案例、定价表、FAQ、时间轴、对比评测、数据图表、资源下载、软件排行、视频门户、GitHub 动态及商城联动组件（`qiling-shop-*`）等。
+- **前台可视化装修器（`Frontend_Builder`）**：支持所见即所得模块拖拽/配置，提供装修快照（`Snapshot`）与修订历史回滚（`Builder_Revision_Manager`）。
+- **页面包（Page Package）机制**：支持整页模块化数据（`_developer_starter_modules`）的导出、导入、预览与结构诊断。
+- **AI 装修编排（`AI Decorator`）**：支持配置 OpenAI 兼容模型连接与 Allowlist 校验，辅助生成页面模块包及单模块本地化改写。
 
-### 2. 🎨 108+ 官方行业专属开箱即用模板包（一键装配）
-- **全行业覆盖**：内置 108+ 款涵盖科技制造、医疗门诊、律师事务所、外贸跨境、新能源、教育培训、电竞赛事/酒店/俱乐部、文旅酒店、餐饮加盟、个人简历等全品类官方 JSON 页面数据包。
-- **一键套用与自愈机制**：创建页面选择对应行业模板，一键载入全套精心调校的色彩规范、专业文案、高精配图与模块预设，立即可见完整商业站点。
-- **装修防覆盖安全机制**：智能区分“模板外壳切换”与“全新装修应用”，并自动留存历史装修备份，防止误操作丢失站长辛苦编辑的内容。
+### 2. 🎨 设计系统与全景暗黑模式
+- **CSS Design Tokens**：统一管理品牌色、背景、文本、边框、圆角与页头/页脚局部视觉变量。
+- **暗黑模式与自动切换**：支持手动切换、跟随浏览器系统偏好（`prefers-color-scheme`）以及按访客本地日出/日落时间自动切换，并支持切换过渡动画与正文图片暗色降亮保护。
+- **超级菜单与多布局页头/页脚**：支持多种顶部导航布局、透明头部、移动端侧边抽屉菜单，以及页头/页脚独立可视化接管。
+- **子主题友好（`qiling-child`）**：支持通过 `template-parts/` 进行最小粒度片段覆写（如局部 `header/branding.php`、`footer/`、`single/`），避免母主题升级覆盖定制代码。
 
-### 3. ⚡ 极致性能与深度搜索引擎优化（SEO Ready）
-- **轻量纯净底层**：CSS 与 JS 资源均经过极致压缩与异步按需加载，静态无冗余，PageSpeed 跑分极高。
-- **原生 TDK 智能提取**：支持针对首页、独立页面、分类目录与文章详情页自定义 SEO 标题、关键词与描述。
-- **社交网络与结构化数据**：内嵌 OpenGraph 社交分享卡片（微信/微博/Facebook/Twitter 链接预览友好）以及 Schema JSON-LD 结构化标签，助力搜索引擎收录与排名。
+### 3. 🔍 企业级 SEO、Schema 与性能体检
+- **统一 SEO 管理器（`SEO_Manager`）**：集中管理 `<head>` Meta、Canonical、`hreflang`、`x-default` 与 Open Graph 输出，支持与多语言插件协作避免标签重复冲突。
+- **行业 Schema 结构化数据引擎（`Industry_Schema_Engine`）**：支持站点级组织/币种配置与 JSON-LD `@graph` 预览，支持在文章/页面编辑器进行 `Product`、`Article`、`FAQ`、`Course`、`Event`、`Service`、`Review`、`HowTo`、`JobPosting` 等页面级 Schema 覆盖。
+- **健康自检与优化工具**：内置主题健康自检（`Theme_Doctor_Service`）、SEO 健康扫描、页面性能与无障碍审计（`Page_Performance_A11y_Auditor`）、缩略图优化及 `llms.txt` 支持。
 
-### 4. 📱 全端像素级自适应与暗黑/明亮双主题模式
-- **全设备响应式设计**：深度适配 PC 大屏、笔记本、平板（iPad）及各类移动端手机屏幕，触控交互舒适自然。
-- **暗黑/明亮模式无缝适配**：支持优雅现代的明亮风格与沉浸式暗黑赛博/极客风格，色彩系统可全局统一或单页定制。
+### 4. 🌐 国际化中心与多语言架构
+- **9 种语言包与前台 RTL 支持**：在 `languages/` 目录内置 `zh_CN`、`zh_TW`、`en_US`、`ja_JP`、`ko_KR`、`fr_FR`、`de_DE`、`es_ES`、`ar` 翻译文件（text domain: `qiling`），并配备 `Typography_Engine` 支持前台 RTL 上下文样式切换。
+- **Cookie 合规中心 2.0**：支持 `necessary`、`statistics`、`marketing`、`advertising`、`custom` 五类第三方代码授权管理与地区预设（中国/欧盟/英国/美国/跨境站），未授权前自动延迟统计与广告像素脚本执行，提供 `[qiling_cookie_settings]` 短代码重新唤起设置。
+- **多语言 SEO 诊断与协同**：后台「国际化」面板支持对接 **启灵AI多语言（`qilingaitranslator`）**，提供单篇 SEO 状态矩阵、全站 SEO 缺口扫描、批量补齐缺失 Title/Description 及导出 CSV 诊断报告。
 
-### 5. 🌐 国际化多语言与 AI 全球化出海就绪
-- **遵循 WordPress i18n 标准**：全量代码与后台配置经过标准 `__()`、`_e()` 国际化封装，提供完整的 POT/PO/MO 语言包。
-- **外贸出海无缝支持**：支持 RTL 排版，完美联动多语言翻译工具，可一键将中文内容无损出海，打造多语种跨国品牌门户。
+> [!NOTE]
+> **模板语言说明**：主题内置的 114 套官方行业 JSON 模板与初始化向导示例数据目前以**中文文案和中文示例内容**为主。搭建纯英文或多语言海外站点时，所有模块、区块、暗黑模式与国际化工具均可完整使用，示例文案需自行替换或配合 AI 工具翻译。
 
-### 6. 🔌 45+ 款官方专属生态扩展插件库
-围绕启灵主题构建了覆盖全业务链条的生态插件矩阵，无需折腾第三方兼容性：
-- 🤖 **AI 智能矩阵**：AI 智能客服聊天 (`wp-ai-chat`)、AI 绘图与视频生成 (`xb-ai-image-generator`)、AI 本地化多语言翻译 (`xb-aifanyi-translator`)、AI 智能简历生成 (`qiling-aijianli`)。
-- 💼 **垂直商业应用**：外贸业务协同 (`qilingforeigntrade`)、威客众包悬赏 (`qilingfreetask`)、担保交易平台 (`qilingescrow`)、同城交友与活动 (`qilingfriends` / `qiling-events`)、上门回收与家政 (`qilingrecycling` / `qilinghousekeeping`)。
-- 💬 **社区与营销互动**：问答社区与 BBS (`qibbs-community`)、在线投票活动 (`qivoting`)、互动积分抽奖 (`qiling-lottery`)、优惠券与心愿单 (`qilingcoupon` / `qilingwishlist`)。
-- 🛡️ **安全运维与风控**：内容合规与安全审核 (`qilingcontentsecurity`)、系统安全防御 (`qilingsecurity`)、IP 地理风控 (`qilinggeo`)。
-- 📱 **微信与全域互通**：微信公众号与扫码登录 (`qiling-weixin`)、微信小程序服务端配套 (`qilingminiapp`)。
+### 5. 🔐 用户认证、内容权限与后台设置中心
+- **完整前台认证体系**：内置独立登录、注册、找回密码、个人中心与前台投稿页面模板，支持「仅允许弹窗登录」模式、滑动/图形算术/阿里云验证码 2.0、邮箱注册验证码、QQ/GitHub/Google/微信社交登录及实名认证/账号注销申请流程。
+- **访问控制**：支持游客全站或指定分类访问控制、VIP 分类访问控制，以及文章局部隐藏短代码（`[login_to_view]`、`[reply_to_view]`、`[code]`）。
+- **22 个解耦设置选项卡**：通过 `企业主题设置` 统一管理全局样式、模型中心、顶部/页脚、文章/页面、个人中心装修、内容、公告、投稿、邮件 SMTP、AI 装修、高级、语言、国际化、优化、认证、授权、主题说明、插件推荐、备份恢复与装修修订。
+
+### 6. 🔗 启灵生态协同（35 款左右生态插件按需联动）
+主题自身保持通用独立，同时作为 **启灵生态（Qiling Ecosystem）** 的核心基座，可按需搭配启灵官方生态插件矩阵运行：
+
+- **🌐 已提供国际化支持的 3 款核心开源插件（推荐出海与多语言站点搭配）**：
+  - **[wujiit/qilingaitranslator](https://github.com/wujiit/qilingaitranslator)**：WordPress AI 多语言翻译与后端路由插件，提供多语言译文替换、模块字段解析与原生 Sitemap 协同；
+  - **[wujiit/qilingshop](https://github.com/wujiit/qilingshop)**：WordPress 商城 / 实物 / 虚拟资源 / 发卡插件，提供主题专属商城装修模块接入、Web 端多语言商品叠加与 PayPal / Stripe 等全渠道支付；
+  - **[wujiit/qilingsecurity](https://github.com/wujiit/qilingsecurity)**：WordPress 安全防护插件，提供主动 WAF、恶意代码查杀、GeoIP 地域封控、REST 路由隔离与 Redis 对象缓存。
+- **🇨🇳 其他启灵生态插件（仅限中文用户）**：
+  - 启灵生态还包含 **启灵社区 (`qibbs-community`)**、**启灵 GEO**、**启灵日志审计 (`qiling-audit-log`)**、**启灵统计 (`qiling-stat`)**、**启灵微信小程序 (`qilingminiapp`)**、**启灵内容安全 (`qilingcontentsecurity`)**、**启灵软件库**、**启灵播放器**、**启灵消息推送** 等 30 余款衍生与场景插件。**除上述 3 款插件外，其余生态插件当前均仅面向中文用户提供支持。**
 
 ---
 
-## 🛠️ 主题模块概览（部分精选）
+## 🛠️ 运行环境要求 (Requirements)
 
-| 模块分类 | 包含模块举例 | 功能亮点 |
+主题在 `functions.php` 中内置了严格的 PHP 安全基线检测（防范 PHP < 8.2 高危安全漏洞），低于基线版本的运行环境将被兼容守护程序拦截：
+
+| 环境项 | 最低要求 | 说明 |
 | :--- | :--- | :--- |
-| **视觉与首屏** | `fullscreen_video`, `banner`, `dynamic_banner`, `brand_banner_pro`, `hero_search` | 支持全屏背景视频、多图轮播、动态发光标题、核心快捷入口等 |
-| **产品与服务** | `services`, `service_cards`, `products`, `product_showcase`, `qiling_shop_showcase` | 网格/卡片式服务陈列、多规格商品展示、悬停微动效、一键咨询 |
-| **方案与实力** | `pricing`, `features`, `features_list`, `comparison`, `compliance_trust` | 连体/独立双布局价格表、功能对比表、权威资质背书卡片 |
-| **团队与背书** | `team`, `clients`, `testimonials`, `certificate_honors`, `cases` | 核心成员阵容、赞助商/合作伙伴滚动条、真实客户评价、证书墙 |
-| **数据与历程** | `stats`, `timeline`, `experience_timeline`, `chart`, `countdown` | 数字里程碑跳动、品牌发展史、行业指标图表、活动倒计时 |
-| **内容与线索** | `faq`, `contact`, `cta`, `booking_entry`, `news`, `query_loop` | 手风琴式答疑、线索留资表单、全局行动号召 Banner、动态文章流 |
+| **WordPress** | `5.8+` | 已测试兼容至 `7.2` |
+| **PHP 8.2** | `8.2.35+` | `style.css` 声明最低版本为 `8.2.35` |
+| **PHP 8.3** | `8.3.36+` | 需满足对应安全补丁版本 |
+| **PHP 8.4** | `8.4.27+` | 需满足对应安全补丁版本 |
+| **PHP 8.5** | `8.5.12+` | 需满足对应安全补丁版本 |
 
 ---
 
-## 🚀 快速上手与运行环境
+## 📦 安装与使用 (Installation)
 
-### 运行环境推荐
-- **WordPress 核心版本**：WordPress 5.8 及以上（推荐 WordPress 6.0 ~ 6.9+ 最新稳定版）
-- **PHP 版本**：PHP 8.2.35+ / PHP 8.3.36+ / PHP 8.4.27+（防范 PHP2Shell 核心 RCE 高危漏洞 CVE-2026-109618 / CVE-2026-109619）
-- **数据库**：MySQL 5.7 及以上，或 MariaDB 10.3 及以上
-- **Web 服务器**：Nginx / Apache / LiteSpeed（推荐使用伪静态开启固定链接）
-
-### 安装步骤
-1. **下载或克隆主题代码包**：
-   将本项目源码克隆或上传至 WordPress 网站的 `/wp-content/themes/qiling/` 目录中。
+1. **安装主题**：
+   将 `qiling` 目录上传至 WordPress 站点的 `/wp-content/themes/` 目录（或在 WordPress 后台 `外观 -> 主题 -> 添加` 上传主题压缩包）。
 2. **启用主题**：
-   登录 WordPress 后台，在【外观】->【主题】列表中找到 **启灵 (QiLing)** 并点击【启用】。
-3. **快速装配页面**：
-   进入【页面】->【新建页面】，在右侧【页面属性】中选择您所需的行业模板（如“企业官网”、“科技外贸”、“电竞俱乐部”等），勾选**【保存时应用所选页面模板的默认装修】**后发布，即可一秒获得完整的精美行业站点！
-4. **可视化自由微调**：
-   在页面下方的“功能模块”管理区域，直接对文字、图片、按钮链接进行可视化修改并保存即可。
+   在 `外观 -> 主题` 中启用 **启灵**。首次启用时会自动执行数据表迁移、刷新伪静态规则，并自动创建登录、注册、找回密码、个人中心页面。
+3. **初始化配置**：
+   - 可通过后台 **安装向导** 或 **模板中心** 快速导入行业布局；
+   - 进入 **企业主题设置** 调整品牌主色、页头页脚、SEO、认证与国际化选项；
+   - 如需深度二开定制，建议启用配套子主题 `qiling-child`，仅覆写最小粒度的 `template-parts/` 片段。
 
 ---
 
-## 💻 开发者指南与架构规范 (Developer Guide)
+## 📂 目录结构 (Directory Structure)
 
-启灵主题全面遵循现代 WordPress 与 PHP 8.2+ 工程规范，提供稳定、可拓展且高性能的二次开发支持。
-
-### 1. 规范命名与命名空间体系
-
-| 层次/类型 | 命名规范 | 示例 / 说明 | 兼容说明 |
-| :--- | :--- | :--- | :--- |
-| **全局核心常量** | `QILING_*` (全大写下划线) | `QILING_VERSION`, `QILING_DIR`, `QILING_URI`, `QILING_INC`, `QILING_ASSETS` | 旧版 `DEVELOPER_STARTER_*` 自动映射保留 |
-| **公共辅助函数** | `qiling_*` (全小写下划线) | `qiling_get_option()`, `qiling_render_page_modules()`, `qiling_get_client_ip()` | 旧版 `developer_starter_*` 作为别名无损兼容 |
-| **自建数据库表** | `{$wpdb->prefix}qiling_*` | `wp_qiling_messages`, `wp_qiling_notifications`, `wp_qiling_post_interactions` | 自动执行 RENAME TABLE 热迁移，历史数据 100% 保留 |
-| **静态资源与别名** | `qiling-*` (小写中划线) | `qiling-main` (CSS/JS Handle), `qiling-settings` (后台菜单 Slug) | 注册 `developer-starter-main` 别名；后台旧链接自动 302 重定向 |
-| **前端全局变量** | `window.qilingData` (小驼峰) | 包含 AJAX URL、Nonce、用户状态与本地化字符串 | 同时挂载 `window.developerStarterData` 兼容别名 |
-| **PHP 核心命名空间** | `Qiling\*` (大驼峰) | `\Qiling\Core\Assets`, `\Qiling\Core\Theme_Setup` | Autoloader 双向动态绑定 `Developer_Starter\*` 别名 |
-
----
-
-### 2. 常用核心 API 函数
-
-开发者可以在子主题 `functions.php` 或自定义插件中直接调用以下标准 API：
-
-```php
-// 1. 获取主题设置选项（自动处理缓存与默认值）
-$site_logo = qiling_get_option( 'site_logo', '' );
-$enable_dark_mode = qiling_get_option( 'enable_dark_mode', true );
-
-// 2. 渲染积木式页面模块
-qiling_render_page_modules( $custom_modules_array, $page_id );
-
-// 3. 获取当前页面保存的积木模块配置数据
-$modules = qiling_get_page_modules_data( $post_id );
-
-// 4. 多语言本地化文案提取
-$button_text = qiling_get_locale_text( $text_array_or_json );
-
-// 5. 安全获取访客真实 IP（防伪造、支持受信任反向代理列表）
-$client_ip = qiling_get_client_ip();
-
-// 6. 渲染 SVG / 矢量图标 HTML
-echo qiling_get_icon_html( 'ri-flashlight-line', array( 'class' => 'my-icon' ) );
-
-// 7. 文章特色图像安全提取（自动回退默认占位图）
-$thumb_url = qiling_get_featured_image_url( $post_id, 'medium_large' );
-
-// 8. 通用高频查询对象缓存包装器（显著降低数据库 I/O 负担）
-$data = qiling_run_cached_query( 'my_custom_query_key', function() {
-    return get_posts( array( 'post_type' => 'post', 'posts_per_page' => 5 ) );
-}, 'my_query_group', 300 );
-```
-
----
-
-### 3. 核心动作与过滤器钩子 (Hooks)
-
-#### 动作钩子 (Action Hooks)
-- `qiling_header_actions`: 在顶部导航栏右侧快捷操作区（搜索/登录按钮旁）插入自定义 HTML 或按钮。
-- `qiling_user_dropdown_items`: 在前台登录用户头像下拉菜单中追加自定义菜单项。
-- `qiling_account_tab_content`: 渲染前台用户中心自定义 Tab 的主体内容。
-- `developer_starter_before_site_header`: 在全站 `<header>` 标签之前插入全局 Banner 或通知条。
-- `developer_starter_after_site_footer`: 在全站 `<footer>` 之后插入第三方统计脚本或全局浮动客服。
-- `qiling_forms_submitted`: 启灵表单提交成功后触发（入参: `$entry_id`, `$form_id`, `$form`, `$entry_data`）。
-
-#### 过滤器钩子 (Filter Hooks)
-- `qiling_show_sidebar`: 动态控制当前页面/文章是否显示侧边栏（返回 `true` 或 `false`）。
-- `qiling_show_breadcrumb`: 动态控制当前页面是否显示面包屑导航（返回 `true` 或 `false`）。
-- `qiling_show_page_header`: 控制特定页面是否渲染顶部页面大标题头区。
-- `qiling_account_tabs`: 扩展或修改前台个人中心的标签页配置列表。
-- `qiling_search_modes`: 注册或调整多模式搜索配置（文章/产品/软件/知识库等）。
-- `developer_starter_modules`: 扩展注册自定义积木模块。
-
----
-
-### 4. 自建数据表规范
-
-主题自建数据表均统一采用 WordPress 前缀 `{$wpdb->prefix}qiling_*`，开箱即用：
-
-- `wp_qiling_messages`: 访客与客户在线留言管理表。
-- `wp_qiling_notifications`: 站内系统通知、私信互动与提醒记录表。
-- `wp_qiling_post_interactions`: 文章点赞、收藏、浏览足迹等互动数据表。
-- `wp_qiling_careers_positions`: 企业招聘岗位职位信息表。
-- `wp_qiling_careers_applications`: 应聘者在线投递简历表。
-- `wp_qiling_id_verifications`: 用户实名认证与资质审核表。
-- `wp_qiling_account_deletion_requests`: 用户注销账号合规申请表。
-
----
-
-### 5. 子主题定制 (Child Theme)
-
-推荐使用配套的 `qiling-child` 进行二次开发。子主题 `functions.php` 示例：
-
-```php
-<?php
-// 子主题样式与脚本继承已由主主题自动调度
-add_action( 'wp_enqueue_scripts', function() {
-    wp_enqueue_style( 'qiling-child-style', get_stylesheet_uri(), array( 'qiling-main' ), wp_get_theme()->get( 'Version' ) );
-}, 20 );
-
-// 在顶部导航右侧添加自定义按钮
-add_action( 'qiling_header_actions', function() {
-    echo '<a href="/vip" class="theme-btn theme-btn-sm theme-btn-primary">开通 VIP</a>';
-} );
+```text
+qiling/
+├── style.css                   # 主题元信息与版本声明 (Version: 3.0.0, Requires PHP: 8.2.35)
+├── functions.php               # 安全基线检查、常量定义与核心引导入口
+├── header.php / footer.php     # 通用页头与页脚框架（内部拆分为 template-parts）
+├── index.php / home.php / page.php / single.php / category.php / archive.php / search.php / author.php / 404.php
+├── llms.txt                    # 面向 AI 检索的结构化站点说明
+├── assets/                     # 前端与后台 CSS / JS 资源及图标资源
+├── inc/
+│   ├── admin/                  # 后台设置框架（Trait 解耦）、Meta Boxes、安装向导、模板中心、体检服务
+│   ├── china/                  # 国内网络与本土合规优化特性
+│   ├── core/                   # 认证服务、前端装修器、AI 编排、设计令牌、页面包、访问控制与核心 Helpers
+│   ├── customizer/             # WordPress 外观自定义器扩展
+│   ├── international/          # Cookie 合规 2.0、第三方代码管理与 RTL/多语言排版引擎
+│   ├── modules/                # 模块注册表与 89 个前端功能模块实现
+│   ├── seo/                    # SEO_Manager、Industry_Schema_Engine、SEO 健康检查
+│   ├── template-center/        # 114 套官方行业 JSON 模板包
+│   └── widgets/                # 侧边栏小工具
+├── languages/                  # 9 种语言 .po / .mo 编译包及 qiling.pot 模板
+├── sms/                        # 短信验证集成 SDK
+├── template-parts/             # 可被子主题局部覆写的页面片段（header/footer/blog/single/search 等）
+└── templates/                  # 128 个独立页面模板（认证、个人中心、行业落地页等）
 ```
 
 ---
@@ -205,41 +128,39 @@ add_action( 'qiling_header_actions', function() {
 启灵全量开源代码供学习、体验与技术研究。实际建站与部署上线请遵循以下授权准则：
 
 ### 1. 👤 个人非营利自用（有限免费）
-- **适用场景**：个人非营利技术博客、学习记录、个人作品集/在线简历、学生作业展示等纯自用且无商业盈利行为的场景。
-- **使用要求**：必须完整保留前台页脚原作者版权标识与官网链接（例如：*Powered by 启灵* / *Theme by QiLing*），不得擅自修改、隐藏或删除。
+* **适用场景**：个人非营利技术博客、学习记录、个人作品集/在线简历、学生作业展示等纯自用且无商业盈利行为的场景。
+* **使用要求**：必须完整保留前台页脚原作者版权标识与官网链接（例如：`Powered by 启灵` / `Theme by QiLing`），不得擅自修改、隐藏或删除。
 
 ### 2. 🎓 教育机构与公益组织（免费授权）
-- **适用对象**：公立/非营利性学校、教育机构、非营利组织（NPO / NGO）、公益慈善基金会。
-- **政策说明**：上述机构可免费使用，但仍需联系作者进行登记并获取正式的免费授权许可（授权过程完全免费）。
+* **适用对象**：公立/非营利性学校、教育机构、非营利组织（NPO / NGO）、公益慈善基金会。
+* **政策说明**：上述机构可免费使用，但仍需联系作者进行登记并获取正式的免费授权许可（授权过程完全免费）。
 
-### 3. 💼 商业使用与营利行为（必须购买商业授权）
-- **适用对象**：
+### 3. 💼 商业使用与营利行为（商业授权）
+* **适用对象**：
   - 企业官网、个体工商户、商业品牌站；
   - 自由职业者/建站公司为客户提供外包建站与交付；
   - 具备任何营利性行为的个人站点（如：知识付费、个人卖课、带货商城、商业付费咨询等）；
   - 任何需要去除或修改前台页脚“启灵”版权标识的使用场景。
-- **商业权益**：尊享合法商用许可、去除版权、**45+ 款专属生态插件库**及官方 VIP 技术支持服务。
+* **授权说明**：商业用途需购买商业授权，但是否购买**全凭自觉**。程序本身不做任何技术限制，不买也能正常使用；仅是不提供任何官方技术支持与售后服务。
+* **商业权益**：尊享合法商用许可、去除版权、35 款左右专属生态插件库及官方 VIP 技术支持服务。
 
 ### 4. 🚫 严禁与限制行为
-- **严禁转售/倒卖**：严禁将本项目（包含源码、修改版、打包衍生版）在任何平台进行二次倒卖、破解转售、捆绑销售或收费分发。
-- **保护知识产权**：未经书面许可，不得擅自抹除或伪造作者与版权归属信息。
+* **严禁转售/倒卖**：严禁将本项目（包含源码、修改版、打包衍生版）在任何平台进行二次倒卖、破解转售、捆绑销售或收费分发。
+* **保护知识产权**：未经书面许可，不得擅自抹除或伪造作者与版权归属信息。
 
 ---
 
 ## ⚖️ 免责与法律声明
 
-1. **合法合规承诺**：启灵程序及生态插件仅供合法合规的技术研究、学习交流及正规企业与个人商业展示建站使用。
-2. **严禁非法用途**：严禁任何个人、组织或机构利用本项目及相关衍生程序从事任何违反中华人民共和国法律法规及服务器所在地法律政策的活动，包括但不限于：黄赌毒、电信诈骗、传销、非法集资、发布侵权盗版内容、网络黑灰产等任何违法违规站点。
-3. **责任独立自负**：使用者在使用本程序过程中所发布、传播、运营的全部内容与业务行为，均由使用者本人或实体承担全部法律后果与经济赔偿责任，与本项目作者、开发团队及贡献者无关。
-4. **无连带保证**：本项目作者不对任何因使用者违反法律法规或非合规运营导致的任何直接或间接行政处罚、法律诉讼、经济损失承担任何连带责任。若发现利用本程序从事违法违规活动，作者有权终止其授权并配合相关执法部门调查。
+* **合法合规承诺**：启灵程序及生态插件仅供合法合规的技术研究、学习交流及正规企业与个人商业展示建站使用。
+* **严禁非法用途**：严禁任何个人、组织或机构利用本项目及相关衍生程序从事任何违反中华人民共和国法律法规及服务器所在地法律政策的活动，包括但不限于：黄赌毒、电信诈骗、传销、非法集资、发布侵权盗版内容、网络黑灰产等任何违法违规站点。
+* **责任独立自负**：使用者在使用本程序过程中所发布、传播、运营的全部内容与业务行为，均由使用者本人或实体承担全部法律后果与经济赔偿责任，与本项目作者、开发团队及贡献者无关。
+* **无连带保证**：本项目作者不对任何因使用者违反法律法规或非合规运营导致的任何直接或间接行政处罚、法律诉讼、经济损失承担任何连带责任。若发现利用本程序从事违法违规活动，作者有权终止其授权并配合相关执法部门调查。
 
 ---
 
 ## 📞 商业授权与联系交流
 
-如果您需要获取商业授权、申请教育/公益免费授权，或加入站长交流群交流技术：
-
-- 🌐 **官方网站**：[qiling.jingxialai.com](https://qiling.jingxialai.com/)
-- 🖥️ **在线演示**：[demo.jingxialai.com](https://demo.jingxialai.com/)
-- 📚 **官方文档**：[www.jingxialai.com/docs/qiling](https://www.jingxialai.com/docs/qiling)
-- 💬 **官方 QQ 交流群**：**16966111**
+* **作者**：Summer
+* **邮箱**：`iticu@qq.com`
+* **官网**：[https://www.jingxialai.com](https://www.jingxialai.com)

@@ -7,9 +7,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class Post_Interaction_Manager {
-    const TABLE_VERSION = '1.0.0';
+    const TABLE_VERSION = '1.0.1';
     const TABLE_VERSION_OPTION = 'developer_starter_post_interaction_table_version';
     const TABLE_MIGRATION_LOCK = 'developer_starter_post_interaction_table_migration_lock';
+
+    private static $table_ready_checked = false;
 
     private $table_name;
 
@@ -21,7 +23,6 @@ class Post_Interaction_Manager {
     public function __construct( $register_hooks = true ) {
         global $wpdb;
         $this->table_name = self::table_name();
-        self::maybe_migrate_legacy_table();
 
         if ( ! $register_hooks ) {
             return;
@@ -51,6 +52,21 @@ class Post_Interaction_Manager {
     public static function run_locked_migration( $force = false ) {
         $manager = new self( false );
         $manager->run_table_migration( $force );
+    }
+
+    /**
+     * 确保交互数据表已迁移/创建（稳态命中版本缓存零写库开销，仅首次升级触发一次）。
+     *
+     * @return void
+     */
+    private static function ensure_table_ready() {
+        if ( self::$table_ready_checked ) {
+            return;
+        }
+        self::$table_ready_checked = true;
+        if ( get_option( self::TABLE_VERSION_OPTION, '' ) !== self::TABLE_VERSION ) {
+            self::run_locked_migration();
+        }
     }
 
     public function maybe_create_table() {
@@ -112,6 +128,7 @@ class Post_Interaction_Manager {
     }
 
     public static function get_count( $post_id, $type ) {
+        self::ensure_table_ready();
         global $wpdb;
         $table_name = self::table_name();
         return (int) $wpdb->get_var(
@@ -124,6 +141,7 @@ class Post_Interaction_Manager {
     }
 
     public static function has_interaction( $post_id, $user_id, $type ) {
+        self::ensure_table_ready();
         global $wpdb;
         $table_name = self::table_name();
         $id = $wpdb->get_var(
@@ -138,6 +156,7 @@ class Post_Interaction_Manager {
     }
 
     private function toggle_interaction( $post_id, $user_id, $type ) {
+        self::ensure_table_ready();
         global $wpdb;
         $existing_id = $wpdb->get_var(
             $wpdb->prepare(
@@ -208,6 +227,7 @@ class Post_Interaction_Manager {
 	 * @return array 包含 'items' 和 'total' 的数组.
 	 */
 	public static function get_user_interactions( $user_id, $type = 'all', $per_page = 12, $paged = 1 ) {
+		self::ensure_table_ready();
 		global $wpdb;
 		$table_name = self::table_name();
 

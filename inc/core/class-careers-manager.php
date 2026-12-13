@@ -13,9 +13,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Careers_Manager {
 
-    const TABLE_VERSION = '1.1.0';
+    const TABLE_VERSION = '1.1.1';
     const TABLE_VERSION_OPTION = 'developer_starter_careers_table_version';
     const TABLE_MIGRATION_LOCK = 'developer_starter_careers_table_migration_lock';
+
+    private static $tables_ready_checked = false;
 
     private $positions_table;
     private $applications_table;
@@ -39,12 +41,15 @@ class Careers_Manager {
         return (string) $options['module_enabled'] === '1';
     }
 
-    public function __construct() {
+    public function __construct( $register_hooks = true ) {
         global $wpdb;
         $this->positions_table = $wpdb->prefix . 'qiling_careers_positions';
         $this->applications_table = $wpdb->prefix . 'qiling_careers_applications';
-        $this->maybe_migrate_legacy_tables();
-        
+
+        if ( ! $register_hooks ) {
+            return;
+        }
+
         // 数据表创建
         add_action( 'after_switch_theme', array( $this, 'install_tables' ), 10, 0 );
         add_action( 'admin_init', array( $this, 'maybe_create_tables' ) );
@@ -86,6 +91,17 @@ class Careers_Manager {
         }
 
         $this->run_tables_migration();
+    }
+
+    private static function ensure_tables_ready() {
+        if ( self::$tables_ready_checked ) {
+            return;
+        }
+        self::$tables_ready_checked = true;
+        if ( get_option( self::TABLE_VERSION_OPTION, '' ) !== self::TABLE_VERSION ) {
+            $manager = new self( false );
+            $manager->run_tables_migration();
+        }
     }
 
     private function run_tables_migration( $force = false ) {
@@ -401,6 +417,8 @@ class Careers_Manager {
         if ( ! self::is_enabled() && ! is_admin() ) {
             return array();
         }
+
+        self::ensure_tables_ready();
         
         $sql = "SELECT id, title, department, location, job_type, salary, category, description, requirements, sort_order, status, created_at, updated_at FROM {$table} WHERE status = 1";
         if ( ! empty( $category ) && $category !== 'all' ) {

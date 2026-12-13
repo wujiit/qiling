@@ -2,7 +2,8 @@
 /**
  * 页面级区域装修配置。
  *
- * 每个页面可以独立决定页头和页脚三个区域是跟随全局、使用装修页面还是隐藏。
+ * 每个页面可以独立决定页头和页脚区域是跟随全站、使用当前页内置的页头/页脚模块、
+ * 使用装修页面还是隐藏。“跟随全站设置”时不渲染当前页内置的页头页脚模块。
  * 本类只负责区域来源解析，不处理页面视觉皮肤，避免内容装修与配色系统互相覆盖。
  *
  * @package Developer_Starter
@@ -45,7 +46,7 @@ class Page_Region_Decoration {
         foreach ( self::get_regions() as $region => $label ) {
             $region_settings = isset( $settings[ $region ] ) && is_array( $settings[ $region ] ) ? $settings[ $region ] : array();
             $mode = isset( $region_settings['mode'] ) ? sanitize_key( (string) $region_settings['mode'] ) : 'inherit';
-            if ( ! in_array( $mode, array( 'inherit', 'custom', 'hidden' ), true ) ) {
+            if ( ! in_array( $mode, array( 'inherit', 'custom', 'hidden', 'page' ), true ) ) {
                 $mode = 'inherit';
             }
 
@@ -105,6 +106,90 @@ class Page_Region_Decoration {
         } else {
             delete_post_meta( $post_id, self::META_KEY );
         }
+    }
+
+    /**
+     * “使用当前页内置模块”选项在不同区域下的文字。
+     *
+     * @param string $region 区域键。
+     * @return string
+     */
+    public static function get_inpage_option_label( $region ) {
+        if ( 'header' === $region ) {
+            return __( '使用当前页内置的页头模块', 'qiling' );
+        }
+        return __( '使用当前页内置的页脚模块', 'qiling' );
+    }
+
+    /**
+     * 当前页某一区域是否选择了使用页面装修里自带的页头/页脚模块。
+     *
+     * @param string $region 区域键。
+     * @return bool
+     */
+    public static function uses_inpage_module( $region ) {
+        $resolved = self::resolve_current_region( $region );
+        return isset( $resolved['mode'] ) && 'page' === $resolved['mode'];
+    }
+
+    /**
+     * 当前页是否正在前台装修器中预览。装修器需要把内置页头页脚显示出来供编辑。
+     *
+     * @return bool
+     */
+    public static function is_builder_preview() {
+        return class_exists( '\Developer_Starter\Core\Frontend_Builder' )
+            && \Developer_Starter\Core\Frontend_Builder::is_builder_mode();
+    }
+
+    /**
+     * 当前页内置的页头模块（header_suite）是否应替换全站页头。
+     *
+     * 仅当区域选择了“使用当前页内置的页头模块”时生效；“跟随全站设置”一律走全站页头。
+     *
+     * @return bool
+     */
+    public static function inpage_header_is_active() {
+        if ( self::is_builder_preview() ) {
+            return function_exists( 'developer_starter_page_has_header_module' ) && developer_starter_page_has_header_module();
+        }
+        return self::uses_inpage_module( 'header' );
+    }
+
+    /**
+     * 当前页内置的页脚模块（footer_suite）是否应替换全站页脚。
+     *
+     * 页脚在设置框里拆成三个区域，任意一个区域选择了内置页脚即生效。
+     *
+     * @return bool
+     */
+    public static function inpage_footer_is_active() {
+        if ( self::is_builder_preview() ) {
+            return function_exists( 'developer_starter_page_has_footer_module' ) && developer_starter_page_has_footer_module();
+        }
+        foreach ( array( 'footer_main', 'footer_friend', 'footer_bottom' ) as $footer_region ) {
+            if ( self::uses_inpage_module( $footer_region ) ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * 页面内容中的页头/页脚模块在当前区域设置下是否应渲染。
+     *
+     * @param string $module_id 模块类型。
+     * @return bool
+     */
+    public static function inpage_module_is_active( $module_id ) {
+        $module_id = sanitize_key( (string) $module_id );
+        if ( in_array( $module_id, array( 'header_suite', 'header' ), true ) ) {
+            return self::inpage_header_is_active();
+        }
+        if ( in_array( $module_id, array( 'footer_suite', 'footer' ), true ) ) {
+            return self::inpage_footer_is_active();
+        }
+        return true;
     }
 
     /**

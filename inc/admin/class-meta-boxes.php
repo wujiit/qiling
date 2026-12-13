@@ -155,7 +155,7 @@ class Meta_Boxes {
         if ( class_exists( '\Developer_Starter\Modules\Module_Manager' ) ) {
             $module_manager = \Developer_Starter\Modules\Module_Manager::get_instance();
             $module_catalog = method_exists( $module_manager, 'get_module_catalog' )
-                ? $module_manager->get_module_catalog( true )
+                ? $module_manager->get_module_catalog( false )
                 : array();
 
             if ( is_array( $module_catalog ) && ! empty( $module_catalog ) ) {
@@ -553,7 +553,7 @@ class Meta_Boxes {
         $this->init_module_fields();
         $module_manager = \Developer_Starter\Modules\Module_Manager::get_instance();
         $module_catalog = method_exists( $module_manager, 'get_module_catalog' )
-            ? $module_manager->get_module_catalog( true )
+            ? $module_manager->get_module_catalog( false )
             : array();
         $available_module_count = is_array( $module_catalog ) && ! empty( $module_catalog )
             ? count( $module_catalog )
@@ -757,6 +757,9 @@ class Meta_Boxes {
             )
         );
 
+        if ( function_exists( 'developer_starter_maybe_persist_official_header_footer_modules' ) ) {
+            developer_starter_maybe_persist_official_header_footer_modules( $post_id );
+        }
         $modules = function_exists( 'developer_starter_get_raw_page_modules_meta' )
             ? developer_starter_get_raw_page_modules_meta( $post_id )
             : get_post_meta( $post_id, '_developer_starter_modules', true );

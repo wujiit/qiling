@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Account_Deletion_Manager {
 
     const PAGE_SLUG  = 'developer-starter-account-deletion-requests';
-    const DB_VERSION = '1.0.0';
+    const DB_VERSION = '1.0.1';
     const DB_VERSION_OPTION = 'qiling_account_deletion_request_db_version';
     const DB_MIGRATION_LOCK = 'qiling_account_deletion_request_db_migration_lock';
 
@@ -81,7 +81,6 @@ class Account_Deletion_Manager {
         }
 
         $this->run_table_migration();
-        self::maybe_upgrade_table_schema();
     }
 
     /**
@@ -118,6 +117,7 @@ class Account_Deletion_Manager {
     public static function create_table() {
         Database_Schema_Migration_Service::apply_schema( self::get_table_schema() );
         self::$table_exists_cache = null;
+        self::maybe_upgrade_table_schema();
     }
 
     private static function get_table_schema() {

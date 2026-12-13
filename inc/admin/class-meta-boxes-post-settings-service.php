@@ -3029,6 +3029,13 @@ class Meta_Boxes_Post_Settings_Service {
             return array();
         }
 
+        $content_ver = function_exists( 'developer_starter_get_cache_version' ) ? developer_starter_get_cache_version( 'content' ) : '1';
+        $cache_key   = 'ds_pv_usage_' . md5( get_current_user_id() . '|' . $content_ver . '|' . wp_json_encode( array_keys( (array) $custom_presets ) ) );
+        $cached      = get_transient( $cache_key );
+        if ( is_array( $cached ) ) {
+            return $cached;
+        }
+
         $page_ids = get_posts(
             array(
                 'post_type'        => 'page',
@@ -3042,6 +3049,9 @@ class Meta_Boxes_Post_Settings_Service {
             )
         );
         $page_ids = is_array( $page_ids ) ? $page_ids : array();
+        if ( ! empty( $page_ids ) && function_exists( '_prime_post_caches' ) ) {
+            _prime_post_caches( array_slice( array_map( 'absint', $page_ids ), 0, 200 ), false, true );
+        }
         $usage    = array();
 
         foreach ( $page_ids as $page_id ) {
@@ -3069,6 +3079,8 @@ class Meta_Boxes_Post_Settings_Service {
 
             $usage[ $key ]['pages'][] = $this->get_page_visual_usage_page_item( $page_id );
         }
+
+        set_transient( $cache_key, $usage, 10 * MINUTE_IN_SECONDS );
 
         return $usage;
     }

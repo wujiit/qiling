@@ -1186,6 +1186,10 @@ class Frontend_Builder {
         }
 
         $source = 'theme';
+        // 先把官方模板内置的页头/页脚模块写入页面数据，保证装修器模块列表与页面上的模块节点一一对应。
+        if ( function_exists( 'developer_starter_maybe_persist_official_header_footer_modules' ) ) {
+            developer_starter_maybe_persist_official_header_footer_modules( $post_id );
+        }
         $modules = function_exists( 'developer_starter_get_raw_page_modules_meta' )
             ? developer_starter_get_raw_page_modules_meta( $post_id )
             : get_post_meta( $post_id, '_developer_starter_modules', true );

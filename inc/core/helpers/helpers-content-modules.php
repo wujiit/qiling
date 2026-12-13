@@ -2168,7 +2168,8 @@ if ( ! function_exists( 'developer_starter_get_page_modules_data' ) ) {
             if ( ! is_string( $template ) || '' === trim( $template ) ) {
                 $template = get_post_meta( $post->ID, '_wp_page_template', true );
             }
-            if ( is_string( $template ) && '' !== $template && 'default' !== $template ) {
+            if ( is_string( $template ) && '' !== $template && 'default' !== $template
+                && (string) get_post_meta( $post->ID, '_qiling_official_header_footer_template', true ) !== $template ) {
                 if ( ! $has_header ) {
                     $official_header = developer_starter_get_official_template_header_module( $template );
                     if ( ! empty( $official_header ) ) {
@@ -2438,6 +2439,76 @@ if ( ! function_exists( 'developer_starter_get_official_template_footer_module' 
 
         $footer_cache[ $template_path ] = null;
         return null;
+    }
+}
+
+if ( ! function_exists( 'developer_starter_maybe_persist_official_header_footer_modules' ) ) {
+    /**
+     * 把官方模板内置的页头/页脚模块写入当前页的模块数据，使后台编辑器和前台装修器都能看到并编辑。
+     *
+     * 前台输出时会临时补齐这两个模块，但后台读取的是数据库原始数据，导致内置页头页脚无处编辑。
+     * 这里仅补齐到数据库，不改动官方模板 JSON，也不覆盖页面已有的页头页脚模块。
+     *
+     * @param int $post_id 页面 ID。
+     * @return bool 是否写入了数据。
+     */
+    function developer_starter_maybe_persist_official_header_footer_modules( $post_id ) {
+        $post = get_post( $post_id );
+        if ( ! $post instanceof WP_Post || 'page' !== $post->post_type ) {
+            return false;
+        }
+
+        $template = function_exists( 'get_page_template_slug' ) ? get_page_template_slug( $post->ID ) : '';
+        if ( ! is_string( $template ) || '' === trim( $template ) ) {
+            $template = get_post_meta( $post->ID, '_wp_page_template', true );
+        }
+        if ( ! is_string( $template ) || '' === $template || 'default' === $template ) {
+            return false;
+        }
+
+        $modules = developer_starter_get_raw_page_modules_meta( $post->ID );
+        if ( empty( $modules ) || ! is_array( $modules ) ) {
+            return false;
+        }
+
+        // 每个页面模板只补齐一次；用户在编辑器里删除内置页头页脚后不再自动补回，更换页面模板后才会重新补齐。
+        if ( (string) get_post_meta( $post->ID, '_qiling_official_header_footer_template', true ) === $template ) {
+            return false;
+        }
+
+        $has_header = false;
+        $has_footer = false;
+        foreach ( $modules as $module ) {
+            $type = isset( $module['type'] ) ? sanitize_key( (string) $module['type'] ) : '';
+            if ( in_array( $type, array( 'header_suite', 'header' ), true ) ) {
+                $has_header = true;
+            }
+            if ( in_array( $type, array( 'footer_suite', 'footer' ), true ) ) {
+                $has_footer = true;
+            }
+        }
+
+        $changed = false;
+        if ( ! $has_header ) {
+            $official_header = developer_starter_get_official_template_header_module( $template );
+            if ( ! empty( $official_header ) ) {
+                array_unshift( $modules, $official_header );
+                $changed = true;
+            }
+        }
+        if ( ! $has_footer ) {
+            $official_footer = developer_starter_get_official_template_footer_module( $template );
+            if ( ! empty( $official_footer ) ) {
+                $modules[] = $official_footer;
+                $changed = true;
+            }
+        }
+
+        if ( $changed ) {
+            update_post_meta( $post->ID, '_developer_starter_modules', $modules );
+        }
+        update_post_meta( $post->ID, '_qiling_official_header_footer_template', $template );
+        return $changed;
     }
 }
 

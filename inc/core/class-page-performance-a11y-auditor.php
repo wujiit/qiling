@@ -1355,7 +1355,7 @@ class Page_Performance_A11y_Auditor {
         }
 
         $forced = $this->is_query_enabled();
-        $enabled = '1' === (string) developer_starter_get_option( self::OPTION_ENABLE, '1' );
+        $enabled = '1' === (string) developer_starter_get_option( self::OPTION_ENABLE, '0' );
 
         return $forced || $enabled;
     }

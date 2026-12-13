@@ -553,22 +553,63 @@ function developer_starter_get_search_match_fields( $query = null ) {
  * @return string
  */
 function developer_starter_get_search_tag_match_sql( $term ) {
+    static $cache = array();
     global $wpdb;
 
-    $like = '%' . $wpdb->esc_like( $term ) . '%';
+    $term = trim( (string) $term );
+    if ( '' === $term ) {
+        return '1=0';
+    }
 
-    return $wpdb->prepare(
-        "{$wpdb->posts}.ID IN (
-            SELECT tr.object_id
-            FROM {$wpdb->term_relationships} tr
-            INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id
-            INNER JOIN {$wpdb->terms} t ON t.term_id = tt.term_id
-            WHERE tt.taxonomy = 'post_tag'
-            AND (t.name LIKE %s OR t.slug LIKE %s)
-        )",
-        $like,
-        $like
+    if ( array_key_exists( $term, $cache ) ) {
+        return $cache[ $term ];
+    }
+
+    $like = '%' . $wpdb->esc_like( $term ) . '%';
+    $term_taxonomy_ids = $wpdb->get_col(
+        $wpdb->prepare(
+            "SELECT tt.term_taxonomy_id
+             FROM {$wpdb->term_taxonomy} tt
+             INNER JOIN {$wpdb->terms} t ON t.term_id = tt.term_id
+             WHERE tt.taxonomy = 'post_tag'
+               AND (t.name LIKE %s OR t.slug LIKE %s)
+             LIMIT 100",
+            $like,
+            $like
+        )
     );
+
+    if ( empty( $term_taxonomy_ids ) ) {
+        $cache[ $term ] = '1=0';
+        return $cache[ $term ];
+    }
+
+    $tt_ids = array_values( array_filter( array_map( 'absint', (array) $term_taxonomy_ids ) ) );
+    if ( empty( $tt_ids ) ) {
+        $cache[ $term ] = '1=0';
+        return $cache[ $term ];
+    }
+
+    $placeholders = implode( ',', array_fill( 0, count( $tt_ids ), '%d' ) );
+    $post_ids = $wpdb->get_col(
+        $wpdb->prepare(
+            "SELECT DISTINCT tr.object_id
+             FROM {$wpdb->term_relationships} tr
+             WHERE tr.term_taxonomy_id IN ({$placeholders})
+             ORDER BY tr.object_id DESC
+             LIMIT 500",
+            $tt_ids
+        )
+    );
+
+    $post_ids = array_values( array_filter( array_map( 'absint', (array) $post_ids ) ) );
+    if ( empty( $post_ids ) ) {
+        $cache[ $term ] = '1=0';
+        return $cache[ $term ];
+    }
+
+    $cache[ $term ] = "{$wpdb->posts}.ID IN (" . implode( ',', $post_ids ) . ')';
+    return $cache[ $term ];
 }
 
 /**
@@ -888,11 +929,7 @@ function developer_starter_search_weighted_posts_clauses( $clauses, $query ) {
         $score_parts[] = "WHEN {$contains_excerpt} THEN 60";
     }
 
-    if ( in_array( 'content', $match_fields, true ) ) {
-        $contains_content = $wpdb->prepare( "{$wpdb->posts}.post_content LIKE %s", '%' . $wpdb->esc_like( $search_term ) . '%' );
-        $score_parts[] = "WHEN {$contains_content} THEN 35";
-    }
-
+    // 排序阶段不再重复对 LONGTEXT post_content 做二次 LIKE 全文扫描，降低大库文件排序开销
     if ( in_array( 'tag', $match_fields, true ) ) {
         $tag_match_sql = developer_starter_get_search_tag_match_sql( $search_term );
         $score_parts[] = "WHEN {$tag_match_sql} THEN 80";

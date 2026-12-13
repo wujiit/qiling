@@ -79,9 +79,50 @@
             return window.DS_AUTH_STATUS_PROMISE.then(resolveUserStatusResponse);
         }
 
+        function syncMobileDrawerAuth(userData) {
+            var userLink = document.getElementById('mobile-drawer-user-link');
+            var guestCard = document.getElementById('mobile-drawer-guest-card');
+            if (!userLink && !guestCard) {
+                return;
+            }
+
+            if (userData && userData.logged_in) {
+                if (userLink) {
+                    userLink.style.display = '';
+                    if (userData.account_url) {
+                        userLink.href = userData.account_url;
+                    }
+                    var avatarWrap = document.getElementById('mobile-drawer-user-avatar');
+                    var avatarImg = avatarWrap ? avatarWrap.querySelector('img') : null;
+                    if (avatarImg && (userData.avatar_48 || userData.avatar_32)) {
+                        avatarImg.src = userData.avatar_48 || userData.avatar_32;
+                        avatarImg.alt = userData.display_name || '';
+                    }
+                    var nameEl = document.getElementById('mobile-drawer-user-name');
+                    if (nameEl) {
+                        nameEl.textContent = userData.display_name || '';
+                    }
+                }
+                if (guestCard) {
+                    guestCard.style.display = 'none';
+                }
+            } else {
+                if (userLink) {
+                    userLink.style.display = 'none';
+                }
+                if (guestCard) {
+                    guestCard.style.display = '';
+                }
+            }
+        }
+
         function updateHeaderAuth(userData) {
+            if (!userData) {
+                return;
+            }
+            syncMobileDrawerAuth(userData);
             var authWrapper = document.getElementById('header-auth-wrapper');
-            if (!authWrapper || !userData) {
+            if (!authWrapper) {
                 return;
             }
             var loginArea = document.getElementById('header-login-area');

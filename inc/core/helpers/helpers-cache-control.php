@@ -277,7 +277,8 @@ if ( ! function_exists( 'developer_starter_maybe_set_no_cache_cookie_for_reason'
      * @return void
      */
     function developer_starter_maybe_set_no_cache_cookie_for_reason( $reason ) {
-        if ( in_array( $reason, array( 'logged-in', 'shop-page', 'builder', 'single-post' ), true ) ) {
+        // 仅对真实登录/商城/装修状态种下防缓存 Cookie；文章页自身保留 no-store 头，但不再误给纯游客种下登录态防缓存 Cookie
+        if ( in_array( $reason, array( 'logged-in', 'shop-page', 'builder' ), true ) ) {
             developer_starter_set_logged_in_nocache_cookie();
         }
     }

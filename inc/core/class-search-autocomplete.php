@@ -292,10 +292,7 @@ class Search_Autocomplete {
             $contains_excerpt = $wpdb->prepare( "{$wpdb->posts}.post_excerpt LIKE %s", '%' . $wpdb->esc_like( $term ) . '%' );
             $score_parts[] = "WHEN {$contains_excerpt} THEN 70";
         }
-        if ( in_array( 'content', $fields, true ) ) {
-            $contains_content = $wpdb->prepare( "{$wpdb->posts}.post_content LIKE %s", '%' . $wpdb->esc_like( $term ) . '%' );
-            $score_parts[] = "WHEN {$contains_content} THEN 40";
-        }
+        // 自动补全排序阶段跳过 post_content 二次 LIKE 扫描，仅依赖标题/摘要/分类标签与类型权重
         if ( in_array( 'tag', $fields, true ) ) {
             $score_parts[] = 'WHEN ' . $this->get_taxonomy_match_sql( $term ) . ' THEN 90';
         }
@@ -484,6 +481,7 @@ class Search_Autocomplete {
      * @return string
      */
     private function get_taxonomy_match_sql( $term ) {
+        static $cache = array();
         global $wpdb;
 
         $taxonomies = array( 'post_tag', 'product_tag', 'product_cat' );
@@ -492,21 +490,53 @@ class Search_Autocomplete {
             return '1=0';
         }
 
+        $cache_key = md5( $term . '|' . implode( ',', $taxonomies ) );
+        if ( array_key_exists( $cache_key, $cache ) ) {
+            return $cache[ $cache_key ];
+        }
+
         $placeholders = implode( ',', array_fill( 0, count( $taxonomies ), '%s' ) );
         $like = '%' . $wpdb->esc_like( $term ) . '%';
         $args = array_merge( $taxonomies, array( $like, $like ) );
 
-        return $wpdb->prepare(
-            "{$wpdb->posts}.ID IN (
-                SELECT tr.object_id
-                FROM {$wpdb->term_relationships} tr
-                INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id
-                INNER JOIN {$wpdb->terms} t ON t.term_id = tt.term_id
-                WHERE tt.taxonomy IN ({$placeholders})
-                AND (t.name LIKE %s OR t.slug LIKE %s)
-            )",
-            $args
+        $term_taxonomy_ids = $wpdb->get_col(
+            $wpdb->prepare(
+                "SELECT tt.term_taxonomy_id
+                 FROM {$wpdb->term_taxonomy} tt
+                 INNER JOIN {$wpdb->terms} t ON t.term_id = tt.term_id
+                 WHERE tt.taxonomy IN ({$placeholders})
+                   AND (t.name LIKE %s OR t.slug LIKE %s)
+                 LIMIT 80",
+                $args
+            )
         );
+
+        $tt_ids = array_values( array_filter( array_map( 'absint', (array) $term_taxonomy_ids ) ) );
+        if ( empty( $tt_ids ) ) {
+            $cache[ $cache_key ] = '1=0';
+            return $cache[ $cache_key ];
+        }
+
+        $tt_placeholders = implode( ',', array_fill( 0, count( $tt_ids ), '%d' ) );
+        $post_ids = $wpdb->get_col(
+            $wpdb->prepare(
+                "SELECT DISTINCT tr.object_id
+                 FROM {$wpdb->term_relationships} tr
+                 WHERE tr.term_taxonomy_id IN ({$tt_placeholders})
+                 ORDER BY tr.object_id DESC
+                 LIMIT 300",
+                $tt_ids
+            )
+        );
+
+        $post_ids = array_values( array_filter( array_map( 'absint', (array) $post_ids ) ) );
+        if ( empty( $post_ids ) ) {
+            $cache[ $cache_key ] = '1=0';
+            return $cache[ $cache_key ];
+        }
+
+        $cache[ $cache_key ] = "{$wpdb->posts}.ID IN (" . implode( ',', $post_ids ) . ')';
+        return $cache[ $cache_key ];
     }
 
     /**

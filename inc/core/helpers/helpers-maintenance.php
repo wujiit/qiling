@@ -45,8 +45,12 @@ function developer_starter_database_optimizations() {
     }
 
     if ( $schedule === 'disabled' ) {
-        wp_clear_scheduled_hook( 'developer_starter_clean_revisions' );
-        wp_clear_scheduled_hook( 'developer_starter_clean_misc_data' );
+        if ( wp_next_scheduled( 'developer_starter_clean_revisions' ) ) {
+            wp_clear_scheduled_hook( 'developer_starter_clean_revisions' );
+        }
+        if ( wp_next_scheduled( 'developer_starter_clean_misc_data' ) ) {
+            wp_clear_scheduled_hook( 'developer_starter_clean_misc_data' );
+        }
         return;
     }
 
@@ -59,7 +63,9 @@ function developer_starter_database_optimizations() {
             wp_schedule_event( time() + 300, $schedule, 'developer_starter_clean_revisions' );
         }
     } else {
-        wp_clear_scheduled_hook( 'developer_starter_clean_revisions' );
+        if ( wp_next_scheduled( 'developer_starter_clean_revisions' ) ) {
+            wp_clear_scheduled_hook( 'developer_starter_clean_revisions' );
+        }
     }
 
     $auto_clean_misc = developer_starter_maintenance_get_option( 'auto_clean_expired_transients', '' ) || developer_starter_maintenance_get_option( 'auto_clean_spam_comments', '' );
@@ -71,7 +77,9 @@ function developer_starter_database_optimizations() {
             wp_schedule_event( time() + 420, $schedule, 'developer_starter_clean_misc_data' );
         }
     } else {
-        wp_clear_scheduled_hook( 'developer_starter_clean_misc_data' );
+        if ( wp_next_scheduled( 'developer_starter_clean_misc_data' ) ) {
+            wp_clear_scheduled_hook( 'developer_starter_clean_misc_data' );
+        }
     }
 }
 add_action( 'init', 'developer_starter_database_optimizations', 1 );

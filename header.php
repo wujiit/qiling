@@ -250,7 +250,9 @@ $body_classes_array = array_merge(
     '' !== $transparent_header_tone ? array( 'header-tone-' . $transparent_header_tone ) : array()
 );
 
-$has_inpage_header = function_exists( 'developer_starter_page_has_header_module' ) && developer_starter_page_has_header_module( $queried_object_id );
+$has_inpage_header = function_exists( 'developer_starter_inpage_header_is_active' )
+    ? developer_starter_inpage_header_is_active()
+    : ( function_exists( 'developer_starter_page_has_header_module' ) && developer_starter_page_has_header_module( $queried_object_id ) );
 if ( $has_inpage_header ) {
     // 页面内自带专属 header_suite，剥离全局旧版透明页头类，避免负边距与全局样式干扰
     $body_classes_array = array_values( array_filter( $body_classes_array, function( $class_name ) {

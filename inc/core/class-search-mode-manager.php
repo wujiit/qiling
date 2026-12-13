@@ -159,10 +159,17 @@ class Search_Mode_Manager {
             return $this->video_table_available;
         }
 
+        $cached = get_transient( 'qiling_artplayer_table_exists_v1' );
+        if ( false !== $cached ) {
+            $this->video_table_available = ( '1' === (string) $cached );
+            return $this->video_table_available;
+        }
+
         global $wpdb;
         $table = $wpdb->prefix . 'artplayer_video_meta';
         $found = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) );
         $this->video_table_available = ( $table === $found );
+        set_transient( 'qiling_artplayer_table_exists_v1', $this->video_table_available ? '1' : '0', HOUR_IN_SECONDS );
 
         return $this->video_table_available;
     }

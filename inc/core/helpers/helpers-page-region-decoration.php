@@ -30,3 +30,19 @@ function developer_starter_get_current_page_region_decoration_source_ids() {
 function developer_starter_resolve_imported_page_region_decoration( $post_id, $page_key_map ) {
     \Developer_Starter\Core\Page_Region_Decoration::resolve_imported_source_keys( $post_id, $page_key_map );
 }
+
+function developer_starter_page_region_uses_inpage_module( $region ) {
+    return \Developer_Starter\Core\Page_Region_Decoration::uses_inpage_module( $region );
+}
+
+function developer_starter_inpage_header_is_active() {
+    return \Developer_Starter\Core\Page_Region_Decoration::inpage_header_is_active();
+}
+
+function developer_starter_inpage_footer_is_active() {
+    return \Developer_Starter\Core\Page_Region_Decoration::inpage_footer_is_active();
+}
+
+function developer_starter_inpage_module_is_active( $module_id ) {
+    return \Developer_Starter\Core\Page_Region_Decoration::inpage_module_is_active( $module_id );
+}

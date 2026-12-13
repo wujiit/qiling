@@ -1030,6 +1030,14 @@ class Module_Manager {
                 continue;
             }
 
+            // 区域为“跟随全站设置/指定装修页面/隐藏”时，页面内容里自带的页头页脚模块不再输出，避免盖住全站页头页脚。
+            if ( ! $builder_mode && 'page' === $this->render_context
+                && in_array( $module_id, array( 'header_suite', 'header', 'footer_suite', 'footer' ), true )
+                && function_exists( 'developer_starter_inpage_module_is_active' )
+                && ! developer_starter_inpage_module_is_active( $module_id ) ) {
+                continue;
+            }
+
             $module_is_hidden = class_exists( '\Developer_Starter\Core\Module_Advanced_Style_Service' )
                 && \Developer_Starter\Core\Module_Advanced_Style_Service::get_instance()->module_is_hidden( $data );
             if ( $module_is_hidden && ! $builder_mode ) {

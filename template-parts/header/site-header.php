@@ -9,7 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-$has_inpage_header = function_exists( 'developer_starter_page_has_header_module' ) && developer_starter_page_has_header_module();
+// 仅当页面选择使用内置页头模块时才屏蔽全站页头；“跟随全站设置”时照常输出全站页头。
+$has_inpage_header = function_exists( 'developer_starter_inpage_header_is_active' ) && developer_starter_inpage_header_is_active();
 if ( $has_inpage_header ) {
     // 页面内已包含专属页头套件（如 header_suite），自动静默屏蔽兜底页头，实现页面所见即所得一体化装修
     do_action( 'developer_starter_before_site_header', $args );
